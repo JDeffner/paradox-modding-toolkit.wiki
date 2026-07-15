@@ -17,6 +17,7 @@ Concrete bug reports (what you did, what happened, what you expected) are the mo
 
 **Getting the extension running**
 
+- **[[Feature Overview]]** - the visual tour: every major feature with a screenshot.
 - **[[Getting Started]]** - install the extension, open your mod folder, run Setup, and (recommended) upgrade to version-exact data from your own game.
 - **[[Editor Features]]** - the day-to-day guided tour: completion, hover, navigation, diagnostics, ck3-tiger, and the workflow commands.
 - **[[Sidebar Views]]** - the CK3 activity-bar views (mod overview, problems, localization coverage, overrides, event graph, GUI widget tree, tools) and the mod report.

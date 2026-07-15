@@ -1,6 +1,7 @@
 ### Using the extension
 
 - [[Home]]
+- [[Feature Overview]]
 - [[Getting Started]]
 - [[Editor Features]]
 - [[Sidebar Views]]
