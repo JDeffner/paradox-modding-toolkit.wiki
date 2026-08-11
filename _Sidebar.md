@@ -4,8 +4,10 @@
 - [[Home]]
 - [[Feature Overview]]
 - [[Getting Started]]
+- [[Supported Games]]
 - [[Editor Features]]
 - [[Sidebar Views]]
+- [[GUI Editor]]
 - [[DDS and Images]]
 
 </details>
@@ -15,6 +17,8 @@
 
 - [[Configuration]]
 - [[Multi Mod and Translation]]
+- [[Outside VS Code]]
+- [[Upgrading]]
 
 </details>
 

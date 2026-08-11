@@ -1,8 +1,8 @@
 # DDS and Images
 
-CK3's interface uses **DDS** textures. That causes two everyday problems for modders: normal image editors and VS Code cannot preview a `.dds`, so you are editing blind, and if you get a texture's size or format wrong the game usually just shows nothing, with zero error output. This page covers the tooling that fixes both.
+Paradox interfaces use **DDS** textures. That causes two everyday problems for modders: normal image editors and VS Code cannot preview a `.dds`, so you are editing blind, and if you get a texture's size or format wrong the game usually just shows nothing, with zero error output. This page covers the tooling that fixes both.
 
-The extension ships a pure-TypeScript DDS decoder (DXT1/3/5, BC7, and uncompressed A8R8G8B8), so none of this needs external codecs.
+The toolkit ships a pure-TypeScript DDS decoder (DXT1/3/5, BC7, and uncompressed A8R8G8B8), so none of this needs external codecs.
 
 ## Preview a texture inline (hover)
 
@@ -14,26 +14,36 @@ Click any `.dds` file in the Explorer to open a zoomable preview panel. Mouse-wh
 
 ## Convert an image to DDS
 
-Right-click a `.png`, `.jpg` or `.webp` in the Explorer and choose **CK3: Convert Image to DDS** (also on the command palette and in the CK3 Tools view). A format picker appears:
+Right-click a `.png`, `.jpg` or `.webp` in the Explorer and choose **Convert Image to DDS** (also on the command palette as **Paradox: Convert Image to DDS**, and in the Project view's Images group). A format picker appears:
 
 - **Auto (recommended)**: BC3 (DXT5) when the image has transparency, BC1 (DXT1) otherwise,
 - **BC1 / DXT1**: compressed, no alpha, smallest files (photos, illustrations),
 - **BC3 / DXT5**: compressed, with smooth alpha,
 - **uncompressed A8R8G8B8**: exact pixels, the right call for crisp small icons.
 
-The result is written next to the source as `<name>.dds`, with no mipmaps, matching vanilla interface textures.
+The result is written next to the source as `<name>.dds`.
+
+**About mipmaps:** the converter writes none, which matches most vanilla interface textures. The vanilla exceptions that *do* ship a mipmap chain are trait icons, lifestyle perks, coat-of-arms emblems and patterns, and clothing textures. A missing chain still renders fine in the UI; for 3D-mapped textures (clothing) it costs some shimmer at distance.
 
 ## Know the sizes and formats vanilla uses
 
-Run **CK3: Show Image Guidelines (sizes & formats)** for a reference of the dimensions and formats the game actually uses, every number measured from the vanilla files. Match them and your art drops into the UI without scaling artifacts. A few concrete examples from that reference:
+Run **Paradox: Show Image Guidelines (sizes & formats)** for a reference of the dimensions and formats the game actually uses, measured from the vanilla CK3 1.19 files (most common size and format per folder), with the rows the measurement did not cover filled in from the community "Graphical DDS FAQ" (thanks to Sparc). Match them and your art drops into the UI without scaling artifacts.
+
+A few concrete examples from that reference:
 
 - **Trait icons** (`gfx/interface/icons/traits`): 120×120, uncompressed.
+- **Faith icons** (`icons/faith`): 100×100, uncompressed.
+- **Building icons** (`icons/building_types`): 150×130, uncompressed.
+- **Culture tradition cards** (`icons/culture_tradition`): 545×285, uncompressed.
+- **Event theme icons** (`icons/event_types`): 148×148, uncompressed.
 - **Event scene backgrounds** (`illustrations/event_scenes`): 1592×848, DXT1.
 - **Decision illustrations** (`illustrations/decisions`): 1100×440 (2200×880 for hi-res), DXT1.
-- **Faith icons** (`icons/faith`): 100×100, uncompressed.
-- **Coat-of-arms colored emblems** (`coat_of_arms/colored_emblems`): 256×256, DXT5 (and authored as recolor masks).
+- **Loading screens** (`illustrations/loading_screens`): 3840×2160, DXT1.
+- **Coat-of-arms colored emblems** (`coat_of_arms/colored_emblems`): 256×256, DXT5, authored as recolor masks.
 
-The rule of thumb straight from the vanilla data: small icons are uncompressed, big illustrations are BC1, anything with alpha gradients is BC3.
+The rule of thumb straight from the vanilla data: **small icons are uncompressed, big illustrations are BC1, anything with alpha gradients is BC3.**
+
+The measured numbers are CK3's. The decoder, the viewer, the hover previews and the converter work the same in a Victoria 3 or EU5 workspace; only the size table is CK3-specific.
 
 ## Why the exact path matters
 

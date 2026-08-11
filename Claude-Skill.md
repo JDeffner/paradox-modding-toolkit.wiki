@@ -1,6 +1,8 @@
 # Claude Skill
 
-The repository ships a **skill for CK3 modding** aimed at AI agents, not at the editor. It lives under `skills/ck3-modding/` and is **not part of the extension runtime**: the extension never loads it, and it works with any agent that reads `SKILL.md` files (Claude Code and others).
+The repository ships a **skill for CK3 modding** aimed at AI agents, not at the editor. It lives under [`packages/vscode/skills/ck3-modding/`](https://github.com/JDeffner/paradox-modding-toolkit/tree/main/packages/vscode/skills/ck3-modding) and is **not part of the extension runtime**: the extension never loads it, and it works with any agent that reads `SKILL.md` files (Claude Code and others).
+
+The skill is **CK3 content**. Victoria 3 and EU5 are supported by the extension itself (see [[Supported Games]]) but not by this skill.
 
 ## What it is
 
@@ -20,7 +22,7 @@ The skill uses the placeholders `<game>`, `<logs>`, `<mods>`, `<workshop>` and `
 
 ### Option A: copy the folder as-is
 
-Copy the whole `skills/ck3-modding/` folder into your agent's skills directory (for Claude Code, that is `~/.claude/skills/`). No path editing needed: the skill resolves the placeholders itself at the start of each session, in its Step 0, by looking in the usual Steam / Documents locations (and asking you only if detection fails).
+Copy the whole `packages/vscode/skills/ck3-modding/` folder into your agent's skills directory (for Claude Code, that is `~/.claude/skills/`). No path editing needed: the skill resolves the placeholders itself at the start of each session, in its Step 0, by looking in the usual Steam / Documents locations (and asking you only if detection fails).
 
 ### Option B: generate a personalized copy
 
@@ -31,12 +33,12 @@ If you would rather bake your machine's paths in ahead of time, generate a subst
 
    ```
    npx esbuild scripts/gen-skill.ts --bundle --platform=node --outfile=dist/gen-skill.cjs
-   node dist/gen-skill.cjs [destDir]
+   node dist/gen-skill.cjs <destDir>
    ```
 
-   `destDir` defaults to your `~/.claude/skills/ck3-modding`. The `<workshop>` and `<mods>` paths are derived automatically (workshop from `gamePath`, the mod folder as the sibling of `logsPath`), and if you leave `tigerPath` unset the `<tiger>` slot is replaced with a clearly-marked "fill this in" marker.
+   **Pass `destDir` explicitly** (for Claude Code, your `.claude/skills/ck3-modding`); the built-in default is a developer machine path and is not what you want. The `<workshop>` and `<mods>` placeholders are derived automatically (workshop from `gamePath`, the mod folder as the sibling of `logsPath`), and if you leave `tigerPath` unset the `<tiger>` slot is replaced with a clearly-marked "fill this in" marker.
 
-**Never hand-edit a generated copy.** The template under `skills/ck3-modding/` is the single source of truth; edit it and regenerate, or your changes are lost the next time you run the generator.
+**Never hand-edit a generated copy.** The template under `packages/vscode/skills/ck3-modding/` is the single source of truth; edit it and regenerate, or your changes are lost the next time you run the generator.
 
 ## How to use it
 

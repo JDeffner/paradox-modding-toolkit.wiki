@@ -1,119 +1,103 @@
-A visual tour of what the CK3 Modding Toolkit does. Every screenshot below is the extension running on a real mod (*Cultivation: The Path to Immortality*). Each section links to the wiki page with the full details.
+# Feature Overview
 
-## The workspace at a glance
+A tour of what the Paradox Modding Toolkit does. Every screenshot is the extension running on a real mod (*Cultivation: The Path to Immortality*). Each section links to the wiki page with the full details.
 
-Open your mod folder and everything lights up: syntax highlighting for CK3 script, the file tree with per-language icons, localized text inlined next to loc keys, and vanilla format docs one click away.
+Three games are supported: **Crusader Kings III**, **Victoria 3** and **Europa Universalis V**. The feature matrix and what each one gets is on [[Supported Games]].
 
-![Full workspace: mod script on the left, vanilla .info format docs side by side on the right](images/workspace-overview.png)
+## The Project dashboard
+
+The Paradox icon in the activity bar opens the Project view: the detected game, every workspace mod with its own focus and indexing switches, live toggles for the things you turn on and off all day, and the tool launchers grouped by what they do.
+
+![The Project view: active game, workspace mods with focus and index switches, toggles, and the grouped tools](images/project-view.png)
+
+Underneath it sit the mod views: content inventory, Problems by Type, Localization Coverage, Overrides & Conflicts and Dependencies. With several mods open, they show one mod at a time, either following the file you are editing or pinned to the mod you picked. See [[Sidebar Views]].
 
 ## Smart editing
 
-### Scope-aware completion
+**Scope-aware completion.** Key positions offer verbs (triggers, effects, scope targets, your own scripted effects), value positions offer nouns (traits, events, on_actions, loc keys), and prefixes like `scope:`, `culture:` and `title:` complete their referents. Items valid in the current scope rank first by real vanilla frequency; the rest are annotated, never hidden.
 
-Completion knows whether you are in a key or value position and what scope you are in. Effects, triggers, scripted effects, traits, events and loc keys are all offered where they are valid, with documentation for the selected entry.
+**Hover docs, merged.** Documentation from your own `script_docs` dumps and, on CK3, the bundled wiki lists, plus the supported scopes, the live scope chain at the cursor, resolved localization text, your own `#` comments above a definition, a clickable definition link and reference count, and inline `.dds` texture previews.
 
-![Completion filtered to add_: engine effects and scripted effects, with docs for add_stress](images/completion.png)
+**Navigation.** Go to definition, find all references, rename across script and localization at once, workspace symbols, signature help for `$PARAM$`s. It all spans your mod, its parent mods and vanilla.
 
-### Hover docs from your own comments
+### Outlines that go all the way down
 
-Write a `# comment` block above any definition and it becomes hover documentation everywhere that definition is used. The hover also shows a clickable definition link, a clickable reference count, and the scope at the cursor. Engine tokens (effects, triggers, scopes) get merged docs from `script_docs` and the wiki.
+Every multi-line block is an outline entry at any depth, so breadcrumbs and sticky scroll show the real path instead of stopping two levels in.
 
-![Hover on a scripted effect: the comment above its declaration, definition link, 4 references, current scope](images/hover-scripted-effect.png)
+![Breadcrumbs and sticky scroll following the full block chain inside a character interaction](images/sticky-scroll-outline.png)
 
-### Navigation that understands the game
-
-Go to definition, find all references, rename, document outline and workspace symbols all work across script and localization. References are indexed across the whole mod.
-
-![Find all references on a scripted effect, grouped by file](images/find-references.png)
+The same holds in `.gui` files (the nested widget tree, with declarations labeled) and localization files. Folding works in all of them, and `descriptor.mod` and the bundled `_*.info` docs fold and outline too. See [[Editor Features]].
 
 ## Validation
 
-### Structural diagnostics, instantly
+**Structural diagnostics, instantly.** The toolkit catches the silent-failure class as you type: unbalanced braces, missing UTF-8 BOM, localization header and filename mismatches, folder-name traps, unknown event references, missing required loc. These are certain errors with no false positives, so they run live. Every code and its in-game consequence is in [[Configuration]].
 
-The extension catches the silent-failure class of bugs as you type: unbalanced braces, missing UTF-8 BOM, localization header and filename mismatches, folder-name traps, unknown event references. These are certain errors with no false positives, so they run live.
+**tiger, integrated.** Semantic validation is delegated to [tiger](https://github.com/amtep/tiger), as `ck3-tiger` or `vic3-tiger` depending on the game. Run it from the status bar, `Ctrl+Alt+V`, or on every save. Reports land in the native Problems panel with the tiger error key, so `# px:ignore` suppression works on them too. The toolkit downloads and updates the binary, generates a conf, snapshots a baseline so a legacy mod only surfaces *new* problems, and runs tiger's unused-definition scan. Your dependency mods are passed to tiger as `load_mod` entries, so a submod's references into its parents resolve instead of coming back unknown.
 
-### ck3-tiger, integrated
+**The running game, in your editor.** Launch in debug mode and the error.log watcher turns the game's own script errors into squiggles on your files as they happen, multi-line `Script system error!` blocks included.
 
-Semantic validation is delegated to [ck3-tiger](https://github.com/amtep/tiger). You can run it manually with a command or the sidebar button, or automatically on every save (`ck3.tigerRunOn`). Reports land in the native Problems panel with the tiger error key, so inline suppression via `# ck3m:ignore` works too. The extension can download and update the tiger binary for you, generate a `ck3-tiger.conf`, snapshot a baseline so legacy mods only surface new problems, and run tiger's unused-definition scan.
+## Walk an event before you play it
 
-![The CK3 Tiger command family in the command palette](images/tiger-commands.png)
+**Simulate Event** lays an event out in firing order (trigger, immediate, every option, after), with the title, description and option names resolved through your localization and each block printed back as readable script.
 
-![Tiger findings and native diagnostics together in the Problems panel](images/tiger-problems.png)
+![Simulate Event walking an event beside its source](images/event-simulator.png)
+
+Every onward `trigger_event` is a step-into link, so you can walk a whole chain with a breadcrumb and a Back button without opening ten files. Nothing is invented: an unresolvable reference is labeled as one.
+
+## See the chains
+
+**Show Event Graph** draws your events, on_actions and decisions as an interactive graph. Select a node and everything outside its neighborhood dims: blue is what it fires, orange is what fires it.
+
+![Selecting a node in the event graph: blue is what it fires, orange is what fires it](images/event-graph-focus.png)
+
+The inspector edits an event's localized title, description and options in place (written back BOM-correct), scaffolds new options, and jumps to every scope, variable and scripted effect the event references. The query box completes on your mod's real event ids, and the graph exports as SVG.
 
 ## Vanilla knowledge built in
 
 ### Format docs (.info) side by side
 
-When the extension finds a matching `.info` format doc in the vanilla game directory for the file you are editing, a title-bar button opens it side by side. You get Paradox's own schema documentation, syntax highlighted, right next to your file.
+When a matching `.info` format doc exists in the game directory for the file you are editing, a title-bar button opens it side by side: Paradox's own schema documentation, syntax highlighted, right next to your file. (CK3 only, the other two games ship no `.info` docs.)
 
 ![Editing opinion modifiers with the vanilla _opinions.info format doc open beside it](images/info-docs-side-by-side.png)
 
 ### Vanilla examples one click away
 
-Inside an `.info` doc, another title-bar button lists the vanilla files that live in the same folder, so you can jump from the schema straight into real working examples.
+Inside an `.info` doc, another title-bar button lists the vanilla files in the same folder, so you can jump from the schema straight into real working examples.
 
 ![The Vanilla examples picker listing every vanilla file in the same folder](images/vanilla-examples-picker.png)
 
-## DDS textures and images
-
-### Previews everywhere
-
-Hover any `.dds` path in script and the texture is decoded and shown inline. Resolution is mod-first, then parent mods, then vanilla. No external tools, the decoder is pure TypeScript.
-
-![Hovering a trait icon reference shows the decoded DDS texture](images/hover-dds-preview.png)
-
-### A real DDS viewer
-
-Clicking a `.dds` file opens a zoomable viewer showing the format, dimensions and file size. DXT1/3/5, BC7 and uncompressed formats are supported. There is also a converter (right-click a PNG/JPEG/WebP) and a reference page with vanilla's measured image sizes and formats per asset type. See [[DDS and Images]].
-
-![The DDS preview editor: format, dimensions, zoom controls](images/dds-viewer.png)
-
-## GUI (.gui) tooling
+## GUI tooling
 
 ### Widget tree
 
-`CK3: Show GUI Widget Tree` renders any `.gui` file as a collapsible hierarchy: windows, containers, widgets, templates and animation states, with type badges, filtering, click-to-jump and auto-refresh on save.
+**Show GUI Widget Tree** renders any `.gui` file as a collapsible hierarchy: windows, containers, widgets, templates and animation states, with type badges, filtering, click-to-jump (which also flashes the line in the source) and auto-refresh on save. **Focus subtree** pins one branch so you can work inside it without re-narrowing.
 
-![The widget tree for hud.gui, 1399 widgets, side by side with the source](images/gui-widget-tree.png)
+![Focus subtree pins one branch of the widget tree](images/gui-tree-focus-subtree.png)
 
-### Layout preview
+### A visual GUI editor
 
-`CK3: Preview GUI Layout` goes further and renders the file the way the game lays it out, with real DDS textures and the game font. You can hover to inspect widgets, click to select them, and drag widgets whose statement lives in your open document. Edits round-trip as precise text edits to the source.
+**Open GUI Editor** (`Ctrl+Alt+P`) draws your window with the measured layout engine and lets you work in it: click to select the widget you meant, read every property with the template or type it came from, drag and resize on the canvas, multi-select, use layers, guides and a component palette.
 
-![hud.gui rendered in the layout preview next to its source](images/gui-layout-preview.png)
+Three things it does that a preview cannot: it writes **your file** with one surgical edit per gesture (comments, tabs and single-line bodies survive, and it is one Ctrl+Z), it writes **the value rather than the cursor** so anchored widgets land where you dropped them, and it **turns a gesture down before it moves** when the engine would ignore what you asked for. CK3 only. See [[GUI Editor]].
 
-These two views exist because the long-term goal is to make GUI development possible directly inside the preview. That is far in the future. If you want to work on it, contributions are very welcome, see the [GitHub repository](https://github.com/JDeffner/ck3-modding-toolkit).
+## DDS textures and images
 
-## The CK3T sidebar
+Hover any `.dds` path and the texture is decoded and shown inline, mod-first, so you see the file the game will actually load. Click a `.dds` file and it opens in a zoomable viewer with format, dimensions and an alpha checkerboard. DXT1/3/5, BC7 and uncompressed are supported, by a pure-TypeScript decoder with no external codecs.
 
-The CK3T icon in the activity bar opens an overview of the available tools and information about your currently selected mod: a content inventory (Mod Overview), one-click launchers for every workflow (Tools), plus Problems by Type, Localization Coverage, Overrides & Conflicts and Dependencies views. When you work on several mods, Pick Focus Mod pins which one the views show. See [[Sidebar Views]].
+Right-click a PNG, JPEG or WebP to convert it to DDS, and run **Show Image Guidelines** for the sizes and formats vanilla actually uses, measured from the game files. See [[DDS and Images]].
 
-![The CK3T sidebar: mod overview counts and the grouped tools launcher](images/sidebar-tools.png)
+## Localization
 
-### Localization coverage
+Loc text shows inline as inlay hints, a quick fix edits a key's text in place (BOM-correct, routing vanilla overrides to `localization/replace/`), and the coverage view tracks missing, orphaned and untranslated keys per language with a one-click add.
 
-Per-language counts of missing, orphaned and untranslated keys, with quick actions to add or translate them one by one. Translation tooling goes as far as generating a complete standalone translation mod. See [[Multi Mod and Translation]].
-
-![Localization coverage: english, 2180 keys, missing and orphaned breakdown](images/localization-coverage.png)
-
-### Mod report
-
-`CK3: Show Mod Report` builds a one-page dashboard of your mod: definitions by kind, problems, localization coverage and overrides.
-
-![The mod report next to the sidebar views](images/sidebar-views.png)
-
-## Event graph
-
-`CK3: Show Event Graph` draws the chains between events, on_actions and decisions as an interactive graph. Clicking a node shows its localized title, description and options, with jump-to-definition for everything it references, and the graph can be exported as SVG.
-
-![The event graph of the mod: 122 nodes, 101 edges, color-coded by kind](images/event-graph.png)
+Translation tooling goes as far as generating a **complete standalone translation mod** for someone else's mod: descriptor with the dependency, every loc file mirrored and blanked with the original text kept as comments, a playset so it resolves when opened alone, and a `TRANSLATE.md` with a ready-made AI translation prompt. See [[Multi Mod and Translation]].
 
 ## And more
 
-- **Content scaffolding**: `CK3: New Content` generates events, decisions, interactions, on_action hooks and scripted effects/triggers that are correct by construction (right folder, BOM, namespace, APPEND-style on_actions).
-- **Live debugging**: launch CK3 in debug mode and tail the game's `error.log` while you play; new entries appear as diagnostics on your files.
-- **Setup and health check**: detects your game install, mod folder and logs, and can upgrade the bundled data to your exact game patch from your own `script_docs` dumps. See [[Getting Started]].
-- **Multi-mod workspaces**: every CK3 mod in the workspace is indexed together, with read-only parent mods for submods and compatibility patches. See [[Multi Mod and Translation]].
+- **Content scaffolding**: **New Content** generates events, decisions, interactions and on_action hooks that are correct by construction (right folder, BOM, namespace declared, on_actions written as appends).
+- **Multi-mod workspaces**: every mod in the workspace is indexed together, with read-only parent mods for submods and compatibility patches, and no primary mod to configure.
+- **Setup and health check**: detects the game, the install, the mod folder and the dump folder, and tells you what is missing.
+- **Not tied to VS Code**: the language server is standard LSP over `--stdio` and runs from neovim, Zed, Helix or your own application. See [[Outside VS Code]].
 - **AI agent skill**: a bundled `SKILL.md` that teaches Claude (or any agent that reads skills) CK3 modding end to end. See [[Claude Skill]].
 
 For the full guided tour of the editor features, continue with [[Editor Features]].
