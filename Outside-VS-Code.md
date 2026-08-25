@@ -14,10 +14,11 @@ What stays VS Code only: tiger diagnostics, the webview UIs (Project dashboard, 
 
 ## Install
 
-Grab an artifact from the [releases page](https://github.com/JDeffner/paradox-modding-toolkit/releases):
+Three ways to the same server:
 
-- **`px-lsp-server-<version>.tar.gz`** needs Node.js 18+ on your PATH.
-- **`px-lsp-win-x64-<version>.zip`** is the same payload plus an unmodified official Node build and a `px-lsp.cmd` launcher, so nothing has to be installed first. Point your client at `px-lsp.cmd` and pass no arguments.
+- **npm** (Node.js 18+): `npm install -g @px-lsp/server`, then point your client at the `px-lsp` bin. `--stdio` is the default transport, `px-lsp --version` answers without a handshake, and the bundled data cannot get lost. Details: [[npm Packages]].
+- **`px-lsp-server-<version>.tar.gz`** from the [releases page](https://github.com/JDeffner/paradox-modding-toolkit/releases), needs Node.js 18+ on your PATH.
+- **`px-lsp-win-x64-<version>.zip`** from the same page is the tarball payload plus an unmodified official Node build and a `px-lsp.cmd` launcher, so nothing has to be installed first. Point your client at `px-lsp.cmd` and pass no arguments.
 
 Extract it anywhere and **do not flatten it**. The server finds its bundled data at `../data/<gameId>/` relative to `dist/server.js`, so `dist/` and `data/` must stay siblings. A lone `server.js` still starts and still answers requests, it just silently loses the bundled wiki tokens and the completion frequency tables; the startup log line tells you which of the two you have.
 
@@ -50,4 +51,4 @@ Wiring the server into a mod manager or a custom editor is a supported, document
 - [`docs/EMBEDDING.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/EMBEDDING.md) covers the process contract, the initialization options an application should send, and URI and document-sync conventions.
 - [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PROTOCOL.md) is the method-by-method reference for the custom `paradox/*` requests beyond standard LSP: the mod overview, the event graph and event detail, GUI layout and the `paradox/guiSourceEdit` writer, scope inference. A plain editor client can ignore all of them.
 
-The npm packages are `@px-lsp/server` (the server, with its bundled per-game data) and `@px-lsp/protocol` (the wire contract, payload types, settings shapes and pure helpers, with zero dependencies and no `vscode` import).
+The npm packages are `@px-lsp/server` (the server, with its bundled per-game data) and `@px-lsp/protocol` (the wire contract, payload types, settings shapes and pure helpers, with zero dependencies and no `vscode` import). [[npm Packages]] has the install, the package layout and a complete, tested embedding example.

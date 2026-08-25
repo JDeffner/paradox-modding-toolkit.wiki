@@ -20,6 +20,7 @@
 - [[Configuration]]
 - [[Multi Mod and Translation]]
 - [[Outside VS Code]]
+- [[npm Packages]]
 - [[Upgrading]]
 
 </details>
