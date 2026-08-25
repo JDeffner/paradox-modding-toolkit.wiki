@@ -1,4 +1,4 @@
-﻿# GUI Editor
+# GUI Editor
 
 A `.gui` file, drawn by the measured layout engine and editable with a mouse. Open it with **Paradox: Open GUI Editor**, `Ctrl+Alt+P`, or the preview icon on a `.gui` editor title.
 

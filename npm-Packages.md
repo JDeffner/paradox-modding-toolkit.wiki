@@ -1,4 +1,4 @@
-﻿# The npm packages
+# The npm packages
 
 Two packages let you use the toolkit's engine without VS Code and without the release tarballs: **`@px-lsp/server`** (the language server) and **`@px-lsp/protocol`** (the wire contract and shared helpers). They version independently of the extension, starting at **0.1.0**; each ships its own `CHANGELOG.md`.
 
@@ -63,7 +63,7 @@ const connection = createMessageConnection(
   new StreamMessageWriter(server.stdin)
 );
 connection.onNotification(statusNotification, (status) => {
-  console.log("status:", status); // tokens, definitions, indexing 窶・the "is it alive" mirror
+  console.log("status:", status); // tokens, definitions, indexing: the "is it alive" mirror
 });
 connection.listen();
 
@@ -73,7 +73,7 @@ const init = await connection.sendRequest("initialize", {
   capabilities: {},
   initializationOptions: {
     settings: {
-      gameId: "ck3", // "ck3" | "vic3" | "eu5" 窶・one game per server instance
+      gameId: "ck3", // "ck3" | "vic3" | "eu5", one game per server instance
       gamePath: null, // "<steam>/steamapps/common/Crusader Kings III/game"
       logsPath: null, // your script_docs dump folder
       locLanguage: "english",
