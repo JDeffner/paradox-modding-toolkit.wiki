@@ -12,7 +12,8 @@ The toolkit covers three Jomini-engine games. CK3 is the game it grew up on and 
 | Deep validation | ck3-tiger, auto-download | vic3-tiger, auto-download | none exists yet |
 | Sidebar views, event graph, event simulator, mod report, coverage | yes | yes | yes |
 | `.gui` language support and Widget Tree | yes | yes | yes |
-| `.gui` visual editor (drag, resize, inspector writes) | yes | no (the layout engine is calibrated against CK3) | no |
+| `.gui` visual editor (drag, resize, inspector writes) | yes | yes (since 0.3.1) | no |
+| Flag Builder (visual coat-of-arms editor) | no | yes | yes |
 | Bundled AI modding skill | yes | no (CK3 content) | no (CK3 content) |
 
 **No CK3 behavior was traded away for the other two games.** Same schema, same bundled wiki data, same tiger integration, byte-identical completion ranking.
@@ -55,8 +56,10 @@ First-class as of 0.3.0, verified against a live install rather than assumed:
 - **vic3-tiger** auto-downloads and runs like ck3-tiger does. error.log diagnostics are sourced `vic3-game`, structural ones `vic3-script`.
 - **Simulate Event reads Vic3 events properly**: the `flavor` line (present on 2,073 of 2,261 vanilla events) resolves through your localization and shows under the description, and `cancellation_trigger` is walked as its own step right after the trigger it re-checks.
 - Vic3 reads the **plural** `common/on_actions` folder, unlike CK3. The schema knows.
+- Since 0.3.1, the **[[GUI Editor]] opens Vic3 files** (declared types preview without an instance, multi-line data functions parse), completion ranking and scope inference are Vic3-native (audited on 1215 real cursor positions across three workshop mods), and the error.log watcher reports in-game script and GUI errors.
+- The **[[Flag Builder]]** composes and saves Vic3 coats of arms, verified against the full vanilla flag set (1694 flags parse and render).
 
-Permanently absent for Vic3, because the game does not ship them: the `_*.info` format-docs layer, a wiki fallback, and the pixel-accurate GUI editor (its layout engine was calibrated against CK3 in-game screenshots).
+Permanently absent for Vic3, because the game does not ship them: the `_*.info` format-docs layer and a wiki fallback.
 
 ## Europa Universalis V
 
@@ -74,6 +77,8 @@ Two EU5 specifics the toolkit models:
 
 - Content sits under **load-stage roots** (`in_game/`, `main_menu/`, `loading_screen/`) at the mod root, and schema paths carry that prefix.
 - Database keys carry **entry modes**: `REPLACE:my_law = { … }`, plus `INJECT`, `TRY_INJECT`, `TRY_REPLACE`, `INJECT_OR_CREATE`, `REPLACE_OR_CREATE`. Those are indexed as the definitions they are.
+
+The **[[Flag Builder]]** is enabled for EU5 too, stage roots included.
 
 **No eu5-tiger exists** (amtep/tiger covers ck3, vic3 and imperator), so tiger integration is absent for EU5 and the toolkit says so instead of pretending.
 

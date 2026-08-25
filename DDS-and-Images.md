@@ -6,11 +6,18 @@ The toolkit ships a pure-TypeScript DDS decoder (DXT1/3/5, BC7, and uncompressed
 
 ## Preview a texture inline (hover)
 
-Hover any `.dds` path in your script and the texture renders right there in the hover card. Path resolution is **mod-first**: if your mod overrides a vanilla texture, you see your version, matching what the game will actually load. This is the fastest way to confirm an `icon = ...` or `texture = "gfx/..."` points where you think it does.
+Hover any `.dds` path in your script and the texture renders right there in the hover card, with its dimensions and encoding named. Path resolution is **mod-first**: if your mod overrides a vanilla texture, you see your version, matching what the game will actually load. This is the fastest way to confirm an `icon = ...` or `texture = "gfx/..."` points where you think it does.
 
 ## Open a texture in a full preview
 
-Click any `.dds` file in the Explorer to open a zoomable preview panel. Mouse-wheel zooms at the cursor, middle-mouse drag pans, pixels stay crisp past 100%, and the toolbar has fit and 1:1 buttons plus format and size info and an alpha checkerboard. No more "unsupported text encoding" dead end when you open a texture.
+Click any `.dds` file in the Explorer to open a zoomable preview panel. No more "unsupported text encoding" dead end when you open a texture.
+
+![The DDS viewer: alpha checkerboard, format and size info, and the Copy path / Reveal / Save PNG bar](images/dds-viewer.png)
+
+- Mouse-wheel zooms at the cursor (5% to 3200%), drag pans, and there are fit and recenter buttons.
+- A **pixelated toggle** switches to nearest-neighbour scaling for inspecting single pixels; off matches how the game samples the texture.
+- The **alpha checkerboard** makes transparency visible, and the corner readout names the dimensions, format and file size.
+- **Copy path** copies the path from the `gfx/` root, exactly as script references it. **Reveal** shows the file in the system file explorer. **Save PNG** decodes the texture and saves it as a `.png` for editing. Clicking the file name copies it.
 
 ## Convert an image to DDS
 

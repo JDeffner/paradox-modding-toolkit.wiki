@@ -1,6 +1,6 @@
 # Feature Overview
 
-A tour of what the Paradox Modding Toolkit does. Every screenshot is the extension running on a real mod (*Cultivation: The Path to Immortality*). Each section links to the wiki page with the full details.
+A tour of what the Paradox Modding Toolkit does. Every screenshot is the extension running on a real mod (*Cultivation: The Path to Immortality* for CK3, a workshop workspace for Victoria 3). Each section links to the wiki page with the full details.
 
 Three games are supported: **Crusader Kings III**, **Victoria 3** and **Europa Universalis V**. The feature matrix and what each one gets is on [[Supported Games]].
 
@@ -46,11 +46,11 @@ Every onward `trigger_event` is a step-into link, so you can walk a whole chain 
 
 ## See the chains
 
-**Show Event Graph** draws your events, on_actions and decisions as an interactive graph. Select a node and everything outside its neighborhood dims: blue is what it fires, orange is what fires it.
+![A card selected in the event graph, with the structured inspector open](images/event-graph.png)
 
-![Selecting a node in the event graph: blue is what it fires, orange is what fires it](images/event-graph-focus.png)
+**Show Event Graph** draws your events, on_actions and decisions as an interactive graph where **left to right means "happens after"**: every card's column is its distance from the chain's start, cycles draw as return arcs, and each event card grows a row per phase (trigger, immediate, options, after) so an edge attaches to the option that fires it. Select a card and everything outside its neighborhood dims: blue is what it fires, orange is what fires it, and **Chain** cuts the graph to one card's story at an adjustable depth.
 
-The inspector edits an event's localized title, description and options in place (written back BOM-correct), scaffolds new options, and jumps to every scope, variable and scripted effect the event references. The query box completes on your mod's real event ids, and the graph exports as SVG.
+The inspector shows the selected event as a structured editor that reads as words, not script: localized title, description and options edit in place (written back BOM-correct), values turn into typed inputs when clicked, and edits collect as pending changes you save in one go. The query box completes on your mod's real event ids, and the graph exports as SVG. The full tour is on [[Event Graph]].
 
 ## Vanilla knowledge built in
 
@@ -76,13 +76,23 @@ Inside an `.info` doc, another title-bar button lists the vanilla files in the s
 
 ### A visual GUI editor
 
-**Open GUI Editor** (`Ctrl+Alt+P`) draws your window with the measured layout engine and lets you work in it: click to select the widget you meant, read every property with the template or type it came from, drag and resize on the canvas, multi-select, use layers, guides and a component palette.
+**Open GUI Editor** (`Ctrl+Alt+P`) draws your window with the measured layout engine and lets you work in it: click to select the widget you meant, read every property with the template or type it came from, drag and resize on the canvas, multi-select, use layers and guides, and insert from an element library where every element is previewed as the game draws it. Localization renders resolved by default, so the canvas reads like the game rather than like key soup.
 
-Three things it does that a preview cannot: it writes **your file** with one surgical edit per gesture (comments, tabs and single-line bodies survive, and it is one Ctrl+Z), it writes **the value rather than the cursor** so anchored widgets land where you dropped them, and it **turns a gesture down before it moves** when the engine would ignore what you asked for. CK3 only. See [[GUI Editor]].
+![The GUI editor on a full mod panel](images/gui-editor-overview.png)
+
+Three things it does that a preview cannot: it writes **your file** with one surgical edit per gesture (comments, tabs and single-line bodies survive), it writes **the value rather than the cursor** so anchored widgets land where you dropped them, and it **turns a gesture down before it moves** when the engine would ignore what you asked for. CK3 and Victoria 3. See [[GUI Editor]].
+
+### A flag editor
+
+**Open Flag Builder** (Victoria 3 and EU5) composes a coat of arms from the game's and your mods' patterns and emblems, recolored exactly as the game does it. Drag emblems on the canvas, scrub positions and scales, pick colors in the game's own formats, browse every existing flag as a live preview, and save the result as script into the mod you choose. See [[Flag Builder]].
+
+![The Flag Builder editing a Victoria 3 flag](images/flag-editor.png)
 
 ## DDS textures and images
 
-Hover any `.dds` path and the texture is decoded and shown inline, mod-first, so you see the file the game will actually load. Click a `.dds` file and it opens in a zoomable viewer with format, dimensions and an alpha checkerboard. DXT1/3/5, BC7 and uncompressed are supported, by a pure-TypeScript decoder with no external codecs.
+Hover any `.dds` path and the texture is decoded and shown inline, mod-first, with its dimensions and encoding named, so you see the file the game will actually load. Click a `.dds` file and it opens in a zoomable viewer with an alpha checkerboard, format and size info, and one-click **Copy path** (as script references it), **Reveal** and **Save PNG**. DXT1/3/5, BC7 and uncompressed are supported, by a pure-TypeScript decoder with no external codecs.
+
+![The DDS viewer: alpha checkerboard, format and size, Copy path / Reveal / Save PNG](images/dds-viewer.png)
 
 Right-click a PNG, JPEG or WebP to convert it to DDS, and run **Show Image Guidelines** for the sizes and formats vanilla actually uses, measured from the game files. See [[DDS and Images]].
 

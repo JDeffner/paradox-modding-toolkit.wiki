@@ -18,7 +18,7 @@ The dashboard at the top of the container, and the first thing to look at. Three
 
 **Toggles.** Live switches for the tiger new-problems-only filter (hidden for games with no tiger), the game error.log watcher, vanilla diagnostics and scope inlay hints. A **Clear Game Problems (N)** row appears while there is something to clear.
 
-**Tools.** The launchers, grouped by Create, Localization, Images, Inspect, and Test & Troubleshoot. Only commands that have no button elsewhere are listed, so nothing is duplicated; tiger runs live in the status bar and setup is the toolkit status-bar item. Everything has an info tooltip on hover, and the view reflects state changes from anywhere (settings, commands, status bar) immediately.
+**Tools.** The launchers, grouped by what they do: **Open** (the event graph, widget tree, GUI editor, format docs, event simulator, and where the game supports it the Flag Builder), **Create**, **Localization**, **Images**, and the inspect and troubleshoot rows. Rows are customizable with **Paradox: Customize Project Panel Rows**; tiger runs live in the status bar and setup is the toolkit status-bar item. Everything has an info tooltip on hover, and the view reflects state changes from anywhere (settings, commands, status bar) immediately.
 
 ## Mod Overview
 
@@ -58,20 +58,11 @@ The dashboard at the top of the container, and the first thing to look at. Three
 
 ## Event Graph
 
-**What it shows:** your events wired to each other through `trigger_event` and on_actions, as an interactive graph. Open it with **Paradox: Show Event Graph**, or the button on the editor title of an events / on_action / decisions file.
+**What it shows:** your events, on_actions and decisions wired to each other, laid out so left to right means "happens after", with an inspector that edits events as words rather than script. Open it with **Paradox: Show Event Graph** (`Ctrl+Alt+G`), or the button on the editor title of an events / on_action / decisions file.
 
-![Selecting a node in the event graph: blue is what it fires, orange is what fires it](images/event-graph-focus.png)
+**Why you care:** event chains get tangled fast, and a picture of who triggers whom (plus a place to edit the events themselves) beats scrolling files.
 
-**Why you care:** event chains get tangled fast, and a picture of who triggers whom (plus a place to edit event text) beats scrolling files.
-
-**How to use it:**
-
-- **Select a node** and everything outside its neighborhood dims. What it fires goes blue, what fires it goes orange, and its edge labels appear. (Labels show everywhere only in sparse graphs, which keeps a big graph from turning into label soup.)
-- The **legend is clickable** to dim whole kinds. Esc deselects, so does clicking empty canvas.
-- **Zoom** with the +/−/fit controls or the keyboard (`+`, `−`, `0`). Middle-mouse drag pans.
-- The **query box completes** on your mod's real event ids and namespaces as you type, from the same index that draws the graph.
-- The **inspector** shows the event's localized title, description and options (all editable inline, written back BOM-correct), per-section summaries, and every referenced scope, variable and scripted effect with jump-to-definition. **+ Add option** scaffolds a new option straight into the file, and **Center graph here** re-roots the view.
-- A selected node offers **Simulate** next to **Open source**. Ctrl+click opens the source, and the graph exports as SVG.
+It is a full workbench with its own page: **[[Event Graph]]** covers the time-axis layout, step rows, chain focus, the structured inspector and the pending-edit save model.
 
 ## GUI Widget Tree
 

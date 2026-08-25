@@ -4,9 +4,9 @@ This page gets the extension installed and pointed at your game in about five mi
 
 ## 1. Install the extension
 
-The extension is **Paradox Modding Toolkit**, id `JDeffner.px-toolkit`.
+The extension is **Paradox Modding Toolkit**, id `JDeffner.px-toolkit`. The Marketplace listing is live and carries the current **0.3.x beta**.
 
-- **From the Marketplace:** search for "Paradox Modding Toolkit" in the Extensions view (Ctrl+Shift+X) and install it.
+- **From the Marketplace:** search for "Paradox Modding Toolkit" in the Extensions view (Ctrl+Shift+X) and install it, or run `ext install JDeffner.px-toolkit` from Quick Open (Ctrl+P).
 - **From a `.vsix` file:** open the Extensions view, open the `...` menu at the top of the view, choose **Install from VSIX...**, and pick the downloaded file. Releases are attached to the [GitHub releases page](https://github.com/JDeffner/paradox-modding-toolkit/releases).
 
 > Already using the old **CK3 Modding Toolkit** (`JDeffner.ck3-modding-toolkit`)? That is a different Marketplace listing and it will not update into this one. See [[Upgrading]] for the (short) migration.

@@ -83,6 +83,10 @@ Nothing is simulated that the files do not say: a reference to an event that is 
 
 - **Paradox: Open Vanilla Examples**, from inside an `.info` doc, lists the vanilla files in the same folder so you can jump from the schema straight into working examples.
 
+## Color picker
+
+Every `rgb { }`, `hsv { }`, `hsv360 { }`, `hex { }` and `color = { }` value in script and `.gui` files gets a swatch. Click it for the color picker, click the label to cycle formats. The conversions are measured against vanilla: Jomini `hsv` hue runs 0..1, not 0..360, which other tools get wrong. It ships over standard LSP, so it works in every editor, not just VS Code.
+
 ## Snippets, formatter, and inline suppression
 
 Snippets cover the common blocks, and a deliberately conservative formatter handles indentation only (it will not reflow your script). To silence a specific diagnostic on one line, drop a `# px:ignore <code>` comment on it (or `# px:ignore-next-line <code>` above it); a bare `# px:ignore` silences the whole line, and a trailing `-- reason` documents why. This works for both the toolkit's structural checks and tiger's reports. Full details and the code list are in [[Configuration]].

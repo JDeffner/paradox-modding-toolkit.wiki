@@ -8,6 +8,8 @@
 - [[Editor Features]]
 - [[Sidebar Views]]
 - [[GUI Editor]]
+- [[Event Graph]]
+- [[Flag Builder]]
 - [[DDS and Images]]
 
 </details>
