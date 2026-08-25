@@ -1,4 +1,4 @@
-# GUI Editor
+﻿# GUI Editor
 
 A `.gui` file, drawn by the measured layout engine and editable with a mouse. Open it with **Paradox: Open GUI Editor**, `Ctrl+Alt+P`, or the preview icon on a `.gui` editor title.
 
@@ -140,4 +140,4 @@ The gesture layer is a documented wire method, `paradox/guiSourceEdit`: one requ
 
 `paradox/guiWidgetEdit` still works as a deprecated alias over the same core, with one behavior change: a property it has to insert lands on its own line before the closing brace, where the writer puts every new property, instead of first in the body.
 
-See [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PROTOCOL.md) and [[Outside VS Code]].
+See the [[Protocol Reference]] and [[Outside VS Code]].

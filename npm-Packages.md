@@ -1,4 +1,4 @@
-# The npm packages
+﻿# The npm packages
 
 Two packages let you use the toolkit's engine without VS Code and without the release tarballs: **`@px-lsp/server`** (the language server) and **`@px-lsp/protocol`** (the wire contract and shared helpers). They version independently of the extension, starting at **0.1.0**; each ships its own `CHANGELOG.md`.
 
@@ -63,7 +63,7 @@ const connection = createMessageConnection(
   new StreamMessageWriter(server.stdin)
 );
 connection.onNotification(statusNotification, (status) => {
-  console.log("status:", status); // tokens, definitions, indexing — the "is it alive" mirror
+  console.log("status:", status); // tokens, definitions, indexing 窶・the "is it alive" mirror
 });
 connection.listen();
 
@@ -73,7 +73,7 @@ const init = await connection.sendRequest("initialize", {
   capabilities: {},
   initializationOptions: {
     settings: {
-      gameId: "ck3", // "ck3" | "vic3" | "eu5" — one game per server instance
+      gameId: "ck3", // "ck3" | "vic3" | "eu5" 窶・one game per server instance
       gamePath: null, // "<steam>/steamapps/common/Crusader Kings III/game"
       logsPath: null, // your script_docs dump folder
       locLanguage: "english",
@@ -97,6 +97,6 @@ Do not set the `client` capability object: it is how the VS Code client announce
 ## Versioning and support
 
 - The packages version independently of the extension and of each other; a package bumps only when it changes. First release: **0.1.0** for both.
-- Wire-contract changes are treated as API changes: they bump `@px-lsp/protocol` and land in `docs/PROTOCOL.md` in the same release.
+- Wire-contract changes are treated as API changes: they bump `@px-lsp/protocol` and land in the [[Protocol Reference]] in the same release.
 - License: GPL-3.0-or-later. The server package bundles third-party data with its own terms (`THIRD-PARTY-NOTICES.md`, `data/ck3/wikidocs/ATTRIBUTION.md`).
 - Something broken or missing? [Open an issue](https://github.com/JDeffner/paradox-modding-toolkit/issues).
