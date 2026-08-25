@@ -34,9 +34,56 @@ EU5 is the trap here: its content lives under a load-stage folder (`in_game/`, `
 
 **3. The game.** The server serves **one game per instance** and there is **no auto-detection outside VS Code**: set `gameId` explicitly to `"ck3"` (the default), `"vic3"` or `"eu5"`. `gamePath` and `logsPath` then describe that game, and Vic3 and EU5 write their `script_docs` to `docs/`, not `logs/`. See [[Supported Games]].
 
-Initialization options mirror the VS Code settings: `gameId`, `gamePath`, `logsPath`, `locLanguage`, `parentPaths`, `diagnosticsIgnore`, `diagnosticsIgnorePatterns`, `scopeInlayHints`.
+Initialization options mirror the VS Code settings: `gameId`, `gamePath`, `logsPath`, `locLanguage`, `parentPaths`, `diagnosticsIgnore`, `diagnosticsIgnorePatterns`, `scopeInlayHints`. The full settings shape with every field explained is in the [[Protocol Reference]].
 
-A copy-paste neovim configuration (0.11+, with a note for 0.10) is in the server README. It was verified hands-on against neovim 0.12 on a real mod; the committed parity harness in `scripts/nvim-parity/` re-checks it.
+## Neovim, copy-paste (0.11+)
+
+Verified hands-on against neovim 0.12 on a real mod; the committed parity harness in `scripts/nvim-parity/` re-checks it before releases.
+
+**1. Filetypes** — teach neovim which files are which (anchor the patterns to your mod folders if the generic ones are too broad):
+
+```lua
+vim.filetype.add({
+  extension = {
+    gui = "paradox-gui",
+  },
+  pattern = {
+    [".*/common/.*%.txt"] = "paradox",
+    [".*/events/.*%.txt"] = "paradox",
+    [".*/history/.*%.txt"] = "paradox",
+    [".*/localization/.*%.yml"] = "paradox-loc",
+  },
+})
+```
+
+(If a builtin pattern wins over one of these, move the rules to `after/ftdetect/paradox.lua`. The patterns are suffix matches, so they also catch EU5's `in_game/common/...` layout.)
+
+**2. The server** — with the npm install the `cmd` is just the bin; adjust paths and the game id:
+
+```lua
+vim.lsp.config("px_lsp", {
+  cmd = { "px-lsp" },  -- from `npm install -g @px-lsp/server`; or { "node", "/path/to/dist/server.js" }
+  filetypes = { "paradox", "paradox-loc", "paradox-gui" },
+  -- The mod root: the folder holding descriptor.mod (CK3) or .metadata/ (Vic3, EU5).
+  root_markers = { "descriptor.mod", ".metadata", ".git" },
+  init_options = {
+    settings = {
+      -- "ck3" (default) | "vic3" | "eu5".
+      gameId = "ck3",
+      -- The game's data folder ("<steam>/steamapps/common/<Game>/game").
+      gamePath = "C:/Program Files (x86)/Steam/steamapps/common/Crusader Kings III/game",
+      -- Folder with the script_docs dumps. Omit for bundled data only.
+      logsPath = vim.fn.expand("~/Documents/Paradox Interactive/Crusader Kings III/logs"),
+      locLanguage = "english",
+    },
+  },
+})
+vim.lsp.enable("px_lsp")
+```
+
+Do **not** set the `client` capability flags: they are how the VS Code client announces itself, and declaring none of them gives the plain-client behavior described above. On neovim 0.10, use `require("lspconfig.configs")` with the same `cmd`/`init_options` and `root_dir = require("lspconfig.util").root_pattern("descriptor.mod", ".metadata")`.
+
+**Failure modes to recognize:** a file with no diagnostics, no highlighting and an empty completion popup is almost always a filetype problem — check `:set filetype?` first, a `.txt` that stayed `text` never reaches the server. If `root_markers` never match, the server falls back to the first workspace folder and mod-scoped features stay silent. `:LspLog` carries the server's self-diagnosis lines (resolved data folder, token and definition counts).
 
 ## Dump your own game data
 
@@ -48,7 +95,7 @@ Launch with `-debug_mode`, run `script_docs` in the console, point `logsPath` at
 
 Wiring the server into a mod manager or a custom editor is a supported, documented path, and a different job from configuring an editor:
 
-- [`docs/EMBEDDING.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/EMBEDDING.md) covers the process contract, the initialization options an application should send, and URI and document-sync conventions.
-- [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PROTOCOL.md) is the method-by-method reference for the custom `paradox/*` requests beyond standard LSP: the mod overview, the event graph and event detail, GUI layout and the `paradox/guiSourceEdit` writer, scope inference. A plain editor client can ignore all of them.
+- [[Embedding]] covers the process contract, the initialization options an application should send, and URI and document-sync conventions, with a runnable quickstart on [[npm Packages]].
+- The [[Protocol Reference]] is the method-by-method reference for the custom `paradox/*` requests beyond standard LSP: the mod overview, the event graph and event detail, GUI layout and the `paradox/guiSourceEdit` writer, scope inference. A plain editor client can ignore all of them.
 
 The npm packages are `@px-lsp/server` (the server, with its bundled per-game data) and `@px-lsp/protocol` (the wire contract, payload types, settings shapes and pure helpers, with zero dependencies and no `vscode` import). [[npm Packages]] has the install, the package layout and a complete, tested embedding example.

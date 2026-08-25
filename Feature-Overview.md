@@ -108,6 +108,6 @@ Translation tooling goes as far as generating a **complete standalone translatio
 - **Multi-mod workspaces**: every mod in the workspace is indexed together, with read-only parent mods for submods and compatibility patches, and no primary mod to configure.
 - **Setup and health check**: detects the game, the install, the mod folder and the dump folder, and tells you what is missing.
 - **Not tied to VS Code**: the language server is standard LSP over `--stdio` and runs from neovim, Zed, Helix or your own application. See [[Outside VS Code]].
-- **AI agent skill**: a bundled `SKILL.md` that teaches Claude (or any agent that reads skills) CK3 modding end to end. See [[Claude Skill]].
+- **AI agent skill**: a bundled `SKILL.md` that teaches Claude (or any agent that reads skills) CK3 modding end to end ([`packages/vscode/skills/ck3-modding/`](https://github.com/JDeffner/paradox-modding-toolkit/tree/main/packages/vscode/skills/ck3-modding)).
 
 For the full guided tour of the editor features, continue with [[Editor Features]].

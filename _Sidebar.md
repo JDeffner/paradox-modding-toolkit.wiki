@@ -21,14 +21,9 @@
 - [[Multi Mod and Translation]]
 - [[Outside VS Code]]
 - [[npm Packages]]
+- [[Embedding]]
+- [[Protocol Reference]]
 - [[Upgrading]]
-
-</details>
-
-<details open>
-<summary><strong>Project</strong></summary>
-
-- [[Claude Skill]]
 - [[Credits]]
 
 </details>

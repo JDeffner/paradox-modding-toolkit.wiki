@@ -28,7 +28,7 @@ const serverJs = require
   .replace(/package\.json$/, "dist/server.js");
 ```
 
-**One game per server instance.** There is no auto-detection outside VS Code: pass `gameId` (`"ck3"` (default), `"vic3"`, `"eu5"`) in the initialization options, and `gamePath`/`logsPath` for that game. The full settings shape and the per-game paths are in [[Outside VS Code]]; the reference for everything an embedder must know (process contract, orphan watchdog, URIs, document sync) is [`docs/EMBEDDING.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/EMBEDDING.md).
+**One game per server instance.** There is no auto-detection outside VS Code: pass `gameId` (`"ck3"` (default), `"vic3"`, `"eu5"`) in the initialization options, and `gamePath`/`logsPath` for that game. The full settings shape and the per-game paths are in [[Outside VS Code]]; the reference for everything an embedder must know (process contract, orphan watchdog, URIs, document sync) is the [[Embedding]] page.
 
 ## @px-lsp/protocol
 
@@ -42,7 +42,7 @@ import { parseTigerJson } from "@px-lsp/protocol/tigerParser";
 import { parseDescriptor, validateDescriptor } from "@px-lsp/protocol/descriptorMod";
 ```
 
-The request exports are plain method-name strings (`modOverviewRequest === "paradox/modOverview"`), so they plug into any JSON-RPC library; the value of the package is that your payloads compile against the same types the server compiles against. Clients in other languages code against [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PROTOCOL.md) instead, which documents the same contract method by method.
+The request exports are plain method-name strings (`modOverviewRequest === "paradox/modOverview"`), so they plug into any JSON-RPC library; the value of the package is that your payloads compile against the same types the server compiles against. Clients in other languages code against the [[Protocol Reference]] instead, which documents the same contract method by method.
 
 ## Embedding quickstart
 
@@ -90,7 +90,7 @@ await connection.sendRequest("shutdown");
 await connection.sendNotification("exit");
 ```
 
-With no `rootUri` and no `gamePath` this still connects and loads the bundled CK3 vocabulary (the status line reports the token count); point `rootUri` at a mod folder and the index fills with its definitions. From here, standard LSP works as in any client (`textDocument/didOpen`, then completion, hover, diagnostics via `textDocument/publishDiagnostics`), and the `paradox/*` methods in [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PROTOCOL.md) add the mod overview, the event graph, GUI layout and scope inference.
+With no `rootUri` and no `gamePath` this still connects and loads the bundled CK3 vocabulary (the status line reports the token count); point `rootUri` at a mod folder and the index fills with its definitions. From here, standard LSP works as in any client (`textDocument/didOpen`, then completion, hover, diagnostics via `textDocument/publishDiagnostics`), and the `paradox/*` methods in the [[Protocol Reference]] add the mod overview, the event graph, GUI layout and scope inference. The process contract an application should follow (heap ceiling, orphan watchdog, shutdown sequence, URIs, document sync) is on the [[Embedding]] page.
 
 Do not set the `client` capability object: it is how the VS Code client announces the editor commands it registers. Leaving it out gives clean markdown hovers and real `WorkspaceEdit` quick fixes, which is what an embedder wants.
 

@@ -8,8 +8,8 @@ Everything the toolkit "knows" is derived from the game itself: your `script_doc
 
 Two more things worth knowing up front:
 
-- **It is not tied to VS Code.** The language server is standard LSP over `--stdio` and runs from neovim, Zed, Helix or your own application. See [[Outside VS Code]].
-- **It ships a Claude / agent skill for CK3 modding** you can drop into any AI agent that reads `SKILL.md` files (see [[Claude Skill]]). That is a separate headline feature, not part of the extension runtime.
+- **It is not tied to VS Code.** The language server is standard LSP over `--stdio` and runs from neovim, Zed, Helix or your own application. See [[Outside VS Code]] and [[npm Packages]].
+- **It ships a Claude / agent skill for CK3 modding** you can drop into any AI agent that reads `SKILL.md` files ([`packages/vscode/skills/ck3-modding/`](https://github.com/JDeffner/paradox-modding-toolkit/tree/main/packages/vscode/skills/ck3-modding)). That is a separate headline feature, not part of the extension runtime.
 
 ## Beta notice
 
@@ -41,9 +41,8 @@ Concrete bug reports (what you did, what happened, what you expected) are the mo
 - **[[Configuration]]** - every setting, grouped, plus the default keybindings, the full `# px:ignore` inline-suppression documentation and the diagnostic-code list.
 - **[[Multi Mod and Translation]]** - working on many mods at once, submods and compatibility patches, translating another mod, and the optional per-mod workspace files.
 - **[[Outside VS Code]]** - running the language server standalone from neovim, Zed, Helix, or embedding it in your own application.
+- **[[npm Packages]]** - `@px-lsp/server` and `@px-lsp/protocol`: install, package layout, and a tested embedding quickstart.
+- **[[Embedding]]** - the process contract, initialization options and document-sync conventions for hosting the server in an application.
+- **[[Protocol Reference]]** - the method-by-method wire reference for the custom `paradox/*` requests.
 - **[[Upgrading]]** - migrating from the old `JDeffner.ck3-modding-toolkit` listing.
-
-**Project**
-
-- **[[Claude Skill]]** - the bundled AI-agent skill: what it teaches, how to install it, and how to use it.
 - **[[Credits]]** - the upstream projects, data sets and communities this stands on.
