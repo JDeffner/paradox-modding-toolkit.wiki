@@ -20,6 +20,8 @@ This is the **0.4.x beta line**. It is already useful day to day, but it is a yo
 
 Concrete bug reports (what you did, what happened, what you expected) are the most useful thing you can send.
 
+Want to work on the toolkit itself? [[Contributing]] covers setup, the development loops and the PR flow.
+
 **Coming from the old CK3 Modding Toolkit?** The extension changed its identity in 0.3.0 and the old listing does not update into this one. Read [[Upgrading]] first, it is a five-minute migration.
 
 ## Where to go next

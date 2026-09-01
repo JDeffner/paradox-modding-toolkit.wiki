@@ -28,6 +28,7 @@
 - [[Embedding]]
 - [[Protocol Reference]]
 - [[Upgrading]]
+- [[Contributing]]
 - [[Credits]]
 
 </details>
