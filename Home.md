@@ -13,7 +13,7 @@ Two more things worth knowing up front:
 
 ## Beta notice
 
-This is the **0.4.x beta line**. It is already useful day to day, but it is a young project: features, commands, settings and defaults will still move, and you will hit rough edges. That also means your feedback lands directly on the roadmap.
+This is the **0.3.x beta line**; the Steam Workshop feature set documented here ships first as the 0.3.5 pre-release and becomes 0.4.0. It is already useful day to day, but it is a young project: features, commands, settings and defaults will still move, and you will hit rough edges. That also means your feedback lands directly on the roadmap.
 
 - **GitHub issues:** <https://github.com/JDeffner/paradox-modding-toolkit/issues>
 - Wrong or missing folder mappings, especially for EU5, have their own **Schema gap** issue form.
