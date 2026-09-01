@@ -8,9 +8,15 @@ Everything here works across your mod, any read-only parent mods, and the vanill
 
 **Completion that knows the grammar and the scope.** Key positions offer *verbs* (engine triggers / effects / scope targets plus your own scripted effects and triggers, filtered by whether you are in a trigger, an effect, or a script-value math block). Value positions offer *nouns*: `has_trait = ` lists traits, `trigger_event = ` lists events, `on_actions = { }` lists on_actions, loc-valued keys list your mod's loc keys, and prefixes like `scope:`, `var:`, `culture:`, `faith:`, `title:` complete their referents. Items valid in the *current scope* (character vs title vs province, inferred from the block chain) rank first by real-corpus frequency; other-scope items are annotated but never hidden, so you are never blocked by a wrong guess.
 
+**Blocks complete as blocks.** An engine token whose `script_docs` entry carries a usable `usage:` example completes as the whole block that example shows, filled in and ready to tab through: pick `if` and you get `if = { limit = { … } … }` instead of the bare word. That is 679 tokens in CK3 and 265 in Vic3, plus the roughly 700 CK3 keys the folder schema says open a block. Nothing here is inferred. An example that does not close its braces, or that pastes a sibling token's name, produces no template rather than a wrong one.
+
 **Hover docs, merged.** Hover a token to see documentation drawn from your `script_docs` dumps (authoritative, your exact patch) and, on CK3, the bundled wiki lists (so it works before you dump anything), the scopes it supports, the current scope chain at the cursor, and the resolved localization text for a loc key. Hover a `.dds` path and the texture renders inline (see [[DDS and Images]]).
 
 In a huge multi-mod workspace, a word with many same-kind definitions renders as **one grouped card** ("33 sites") instead of a stack of identical cards, and on an assignment key the key's own structural meaning ranks first.
+
+**The card shows what you wrote.** Hover a scripted trigger, scripted effect, scripted modifier, script value, scripted list or scripted rule and the card carries its source block, read back out of the file, so you do not jump to read three lines. `px.hover.detail` sets how much: `standard` shows the first three lines, `full` up to 24, `compact` none.
+
+**`[ ... ]` datafunctions get the same card.** `GetPlayer` and `Character.GetName` open with the colored kind badge the rest of the product uses (blue for stored values, purple for functions, orange for data types) and the return type on the head line, then the description, the arguments vanilla is observed to pass, and vanilla example sites as links. A body too long for the card says how many more lines exist rather than folding them away inside a widget that closes when the pointer leaves. The full text, and much more about the name, is in the [[Examples Wiki]], which a `var:` hover also links to directly.
 
 **Navigation.** Go-to-definition (F12), find-all-references (Shift+F12), fuzzy workspace symbols (Ctrl+T) across your mod, parent mods and vanilla, and safe **rename** (F2), which updates a mod-defined name across both script and localization at once (it only renames names your mod owns, never vanilla).
 
@@ -29,6 +35,8 @@ Every multi-line `{}` block is an outline entry, at any depth, so breadcrumbs an
 ![Breadcrumbs and sticky scroll following the full block chain inside a character interaction](images/sticky-scroll-outline.png)
 
 Blocks that are data rather than structure emit nothing (one holding only bare values like `traits = { brave shy }`, and one that opens and closes on a single line). A block's `name` shows as its detail.
+
+**One glyph per concept.** The breadcrumb bar, the outline, sticky scroll and the Ctrl+T symbol search draw their icons from the same kind map as the hover badges and the completion rows, so an event shows the class glyph in all four places instead of a lightning bolt in the breadcrumb alone. The four list kinds stopped sharing one picture too: an ad-hoc `add_to_list` list draws an array, `variable_list` an enum member, `local_variable_list` a plain list, and `global_variable_list` a globe.
 
 This works in every language the toolkit handles:
 
@@ -49,7 +57,7 @@ The engine's default failure mode is silent: a wrong encoding, a folder typo, or
 - references to mod-namespace events that do not exist,
 - schema-required loc keys that are missing.
 
-Descriptors get their own checks. Anything deeper than structure is tiger's job, by design. Every code, its severity and its in-game consequence is listed in [[Configuration]].
+Descriptors get their own checks. Anything deeper than structure is tiger's job, by design. Every code, its severity and its in-game consequence is listed in [[Configuration]], and each code has a page of its own in the Wiki hub (see [[Examples Wiki]]).
 
 ## tiger integration
 
@@ -82,6 +90,7 @@ Nothing is simulated that the files do not say: a reference to an event that is 
 ![Editing opinion modifiers with the vanilla _opinions.info format doc open beside it](images/info-docs-side-by-side.png)
 
 - **Paradox: Open Vanilla Examples**, from inside an `.info` doc, lists the vanilla files in the same folder so you can jump from the schema straight into working examples.
+- **Paradox: Show Examples Wiki** browses every name the toolkit knows, with vanilla example code inline, and **Paradox: Open Wiki** opens the hub that holds it next to the image guidelines and the diagnostic pages. Both are in [[Examples Wiki]].
 
 ## Color picker
 

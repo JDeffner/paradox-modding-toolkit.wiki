@@ -3,6 +3,29 @@
 Maintenance notes for this wiki. Not user documentation. Nothing here blocks a
 reader, so it is deliberately kept out of `_Sidebar.md`.
 
+## Screenshots to take for the 0.4.0 pages
+
+The 0.4.0 documentation pass (2026-09-01) added four pages and reworked five,
+all text-only for now. Worth capturing, in rough value order:
+
+- **[[Steam Workshop]]**: the panel with a published item (Item section plus
+  the Statistics tiles); the upload confirmation dialog (three switches and
+  the no-rollback note); the description Edit | Preview toggle rendering
+  BBCode.
+- **[[Examples Wiki]]**: a scope article with its "Effects in faith scope"
+  chip wall; an example site block with the highlighted match line; a
+  variable article with its SET/READ sites; the Wiki hub with a diagnostic
+  page open.
+- **[[Custom Calendars]]**: inlay hints on a dated history block; the Insert
+  Date box mid-validation ("1000 BC March 15" showing `3000.3.15`).
+- **[[Running the Game]]**: the Run button dropdown on a CK3 script file; the
+  Run and Debug dropdown listing the five CK3 presets.
+- **[[Sidebar Views]]**: the Paths section with its origin badges; the New
+  Mod location quick pick.
+- **Stale**: `project-view.png` predates the top-level launcher sections and
+  the Paths section; `mod-report.png` shows the old markdown preview instead
+  of the styled panel page.
+
 ## Screenshots to retake
 
 The 0.3.0 pass replaced seven screenshots and stopped linking the rest. The

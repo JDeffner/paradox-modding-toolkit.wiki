@@ -4,7 +4,7 @@ This page gets the extension installed and pointed at your game in about five mi
 
 ## 1. Install the extension
 
-The extension is **Paradox Modding Toolkit**, id `JDeffner.px-toolkit`. The Marketplace listing is live and carries the current **0.3.x beta**.
+The extension is **Paradox Modding Toolkit**, id `JDeffner.px-toolkit`. The Marketplace listing is live and carries the current beta.
 
 - **From the Marketplace:** search for "Paradox Modding Toolkit" in the Extensions view (Ctrl+Shift+X) and install it, or run `ext install JDeffner.px-toolkit` from Quick Open (Ctrl+P).
 - **From a `.vsix` file:** open the Extensions view, open the `...` menu at the top of the view, choose **Install from VSIX...**, and pick the downloaded file. Releases are attached to the [GitHub releases page](https://github.com/JDeffner/paradox-modding-toolkit/releases).
@@ -13,9 +13,32 @@ The extension is **Paradox Modding Toolkit**, id `JDeffner.px-toolkit`. The Mark
 
 Not a VS Code user? The language server runs standalone from any LSP client. See [[Outside VS Code]].
 
-## 2. Open your mod folder
+## 2. Create a mod, or open the one you have
 
-Open the folder that contains your mod's descriptor (`File → Open Folder...`). For CK3 that is the folder with `descriptor.mod`, `common/`, `events/` and `localization/` inside it; for Victoria 3 and EU5 it is the folder with `.metadata/`.
+### Starting fresh
+
+Run **Paradox: New Mod** from the command palette (Ctrl+Shift+P), or click the **New Mod...** row in the Create section of the Project panel. It asks for a display name (three characters minimum, which is Steam's rule) and where the mod should live.
+
+**Mod projects folder (recommended).** Pick this and the toolkit asks once for a folder to keep your mod projects in, and remembers it as `px.modProjectsDir`. Each mod then gets its own subfolder there, with the mod content one level down:
+
+```
+Mods/                     <- px.modProjectsDir
+  My Great Mod/           <- the project: git repo, notes, whatever else
+    mod/                  <- the mod itself: descriptor, common/, events/, ...
+    workshop/             <- the Steam Workshop listing as files
+```
+
+The point of the extra level: everything inside the mod folder ships with a Workshop upload, so a `.git` folder, design notes and the listing text all belong outside it. New Mod writes the `mod` folder; `workshop` appears the first time you save a listing in the Workshop panel. See [[Steam Workshop]].
+
+The game still has to find the mod, so New Mod writes a link into the game's own mod folder under `Documents/Paradox Interactive/<game>/mod`. On CK3 that is a small `<name>.mod` file whose `path=` line points at your project's `mod` folder. On Victoria 3 and EU5, which use `.metadata/metadata.json` instead of a descriptor, it is a folder link (a junction on Windows, so no admin rights are needed). If the Documents folder cannot be found, the toolkit says so rather than pretending the launcher will see the mod.
+
+**Game mod folder.** The classic layout: the mod is created directly under the game's mod folder, and everything in it ships with an upload. Pick this if that is what you are used to.
+
+Either way you are offered **Open in New Window** or **Add to Workspace** when the mod is ready.
+
+### Opening an existing mod
+
+Open the folder that contains your mod's descriptor (`File → Open Folder...`). For CK3 that is the folder with `descriptor.mod`, `common/`, `events/` and `localization/` inside it; for Victoria 3 and EU5 it is the folder with `.metadata/`. In the projects layout above, open the *project* folder: the toolkit finds the mod in the `mod` subfolder.
 
 If you keep several mods, open a parent directory that holds all of them, or add each mod as a folder in a multi-root workspace. All of them are treated as first-class mods, indexed together. There is no "primary mod" to pick. See [[Multi Mod and Translation]].
 
@@ -26,7 +49,9 @@ VS Code newcomers: the folder you open is your "workspace". Most of what this ex
 Open the command palette (Ctrl+Shift+P) and run **Paradox: Run Setup & Health Check**. It:
 
 - detects which game this workspace mods (see [[Supported Games]]),
-- finds that game's install via Steam,
+- finds that game's install via Steam and saves the path,
+- lists the mods it will index, and any read-only parent mods,
+- recommends a mod projects folder while `px.modProjectsDir` is unset,
 - checks the dump folder (where the game writes `error.log` and the `script_docs` dumps),
 - offers to download **tiger**, the validator the diagnostics integration wraps, where one exists for the game.
 
@@ -40,7 +65,7 @@ Recommended on CK3, **essential on Victoria 3 and EU5**.
 
 CK3 and Vic3 ship bundled dump snapshots, so completion works out of the box; CK3 additionally has bundled wiki tables. EU5 ships neither yet. Your own dump always wins outright, because it matches your exact game version.
 
-1. Launch the game with the `-debug_mode` launch option, or run **Paradox: Launch Game (debug mode)** from the palette.
+1. Launch the game with the `-debug_mode` launch option, or run **Paradox: Launch Game (debug mode)** from the palette. See [[Running the Game]] for the Run button and the launch presets.
 2. In game, open the console with the backtick key (`` ` ``, above Tab).
 3. Type `script_docs` and press Enter. The game writes the dumps to its dump folder (`logs/` on CK3, `docs/` on Vic3 and EU5, see [[Supported Games]]).
 4. Back in VS Code, run **Paradox: Reload Game Data (script_docs)**.
@@ -51,9 +76,9 @@ While you are in the console, the data-types dump does the same for the GUI and 
 
 ## 5. Find your way around
 
-- The **Paradox icon in the activity bar** opens the Project dashboard and the mod views. See [[Sidebar Views]].
+- The **Paradox icon in the activity bar** opens the Project panel and the mod views. The panel is the one place every tool has a row: View, Share, Create and Test & Troubleshoot, plus the switches and the paths in use. See [[Sidebar Views]].
 - The **status bar** carries the toolkit item (click it to re-run Setup) and, in a game with a tiger, a tiger item (click it to validate).
-- Five keybindings ship by default; everything else is on the command palette under **Paradox**, **Paradox Tiger** and **Paradox Localization**. See [[Configuration]].
+- Keybindings ship for the busiest commands, and everything else is on the command palette under **Paradox**, **Paradox Tiger** and **Paradox Localization**. See [[Configuration]].
 
 ## Next
 
@@ -61,4 +86,4 @@ While you are in the console, the data-types dump does the same for the GUI and 
 - **[[Editor Features]]** for the day-to-day tour of what you get while editing.
 - **[[Configuration]]** if auto-detection missed something, or you want to tune diagnostics.
 
-Working in a workspace with a total conversion or a dozen mods? [`docs/PERFORMANCE.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PERFORMANCE.md) has the measured costs and the settings that shrink them.
+Working in a workspace with a total conversion or a dozen mods? [[Multi Mod and Translation]] has the three indexing tiers and the command that stops VS Code itself from crawling the game's textures, and [`docs/PERFORMANCE.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PERFORMANCE.md) has the measured costs behind them.

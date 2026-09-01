@@ -1,6 +1,6 @@
 # px-lsp wire protocol
 
-> Mirror of [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PROTOCOL.md) (the canonical copy, versioned with the protocol package). Current as of `@px-lsp/protocol` 0.1.1.
+> Mirror of [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PROTOCOL.md) (the canonical copy, versioned with the protocol package). Current as of `@px-lsp/protocol` 0.2.0.
 
 The contract between the px-lsp language server (`@px-lsp/server`)
 and any client — the bundled VSCode extension, neovim, or an embedding
@@ -18,11 +18,11 @@ the in-tree reference clients. This document stays the per-method reference.
 version, independent of the extension since extension 0.3.3; first npm
 release 0.1.0). Treat any change here as an API change: additions are
 backward-compatible, renames/removals are called out in the package's
-`CHANGELOG.md`. Current as of `@px-lsp/protocol` 0.1.1, which carries the
+`CHANGELOG.md`. Current as of `@px-lsp/protocol` 0.2.0, which carries the
 full contract below including `serverInfo` in the `initialize` result, the
 `client` capability object superseding `clientCommands`, `client.fileLinks`,
-`paradox/scopeAt`, and `dataDir` (`paradox/*` has been the method prefix
-since extension 0.1.2).
+`paradox/scopeAt`, the `paradox/exampleWiki` pair, and `dataDir`
+(`paradox/*` has been the method prefix since extension 0.1.2).
 
 ## Transport and lifecycle
 
@@ -72,6 +72,7 @@ interface ParadoxClientCapabilities {
   commands?: string[];      // the px.* command ids this client registers (see "Client command ids")
   ownFileWatcher?: boolean; // client watches the mod tree itself and pushes paradox/modFileChanged
   fileLinks?: boolean;      // client's hover renderer navigates file: links (since @px-lsp/protocol 0.1.1)
+  hoverIcons?: boolean;     // client sets supportThemeIcons, so hover badges may use $(codicon) glyphs
 }
 
 interface ParadoxSettings {
@@ -83,6 +84,7 @@ interface ParadoxSettings {
   workspaceMods?: string[];    // mods being EDITED (reference indexing + diagnostics)
   locLanguage: string;         // "english", ...
   scopeInlayHints: boolean;
+  hoverDetail?: "compact" | "standard" | "full"; // how much a hover shows; default "standard"
   calendar?: CalendarSetting;  // custom era calendar for date display (inlay hints + hover); absent = off
                                //   { epoch: number; after: string; before?: string;
                                //     months?: { name: string; days: number }[] }
@@ -149,6 +151,8 @@ instead.
 | `paradox/eventVocabulary` | request | `EventVocabularyParams` → `EventVocabularyResult` — the keys, value sets, effect and trigger tokens an event editor may offer, each with its own documentation |
 | `paradox/eventValueOptions` | request | `EventValueOptionsParams` → `EventValueOptionsResult \| null` — the value set one VALUE belongs to, resolved through the definition index (`secret_cultivator` is a `secret`, so the answer is every indexed secret, mod entries first); null when the value resolves to nothing enumerable |
 | `paradox/eventBanner` | request | `{ theme }` → `EventBannerResult` — the illustration an event theme puts behind its window, as a mod-relative texture path, or a `reason` when it resolves to nothing |
+| `paradox/exampleWiki` | request | `null` → `ExampleWikiIndex` — one compact row (`name`, `kind`, `shortDoc`, `count`) per trigger, effect, event target, modifier, datafunction, data type, and indexed variable or list the server knows, most used first, plus the sentences naming where the rows came from |
+| `paradox/exampleWikiEntry` | request | `ExampleWikiEntryParams` → `ExampleWikiDetail \| null` — everything known about one row: documentation, scopes, the `usage:` block, datafunction signature, observed literal arguments, members and producers, a variable's `valueType` and `containers`, the triggers, effects and targets usable from each scope the token outputs (`fromScope`), and example sites as absolute paths with inline context; null when the name is not in the catalog |
 | `paradox/dependencies` | request | `DependenciesParams` → `DependenciesResult` — dependents/dependencies of a definition (by cursor or name), plus the `.gui` paths reaching it when `guiUses` is set |
 | `paradox/scopeAt` | request | `ScopeAtParams` → `ScopeAtResult \| null` — inferred scope chain (outermost first) and visible saved scopes at a position; null when the document is not an open script document |
 | `paradox/guiTree` | request | `{ uri, text }` → `GuiTree` — widget tree of a .gui document |
@@ -170,6 +174,51 @@ or iterator with several documented outputs stays ambiguous, and an empty
 array means unknown. That is the honest answer, not an error — the server
 annotates and ranks, it never hides or diagnoses on scope grounds. Render
 several as `a|b` and none as "unknown".
+
+The Examples Wiki is two requests because the shapes differ by orders of
+magnitude. `paradox/exampleWiki` answers the whole catalog as thousands of tiny
+rows, so a client filters and ranks locally instead of asking again per
+keystroke; `paradox/exampleWikiEntry` answers ONE row with its prose, its usage
+block and its example sites. Nothing in either answer is hand written: the rows
+come from the user's `script_docs` dump (or the bundled snapshot / wiki tables
+behind it), the datafunction tables (`DumpDataTypes` output or the bundled
+tables), the vanilla usage harvest, and the definition and reference indexes,
+and each answer says which of those it came from in its `provenance` /
+`sources` text. Example sites are searched in the game files when the entry is
+asked for, and come back as absolute paths with 1-based lines, so a client
+opens them without resolving anything. Every capped list carries its own total
+(`literalsTotal`, `membersTotal`, `producersTotal`, `containersTotal`), and an
+example list that is short for a reason carries `examplesNote` saying why.
+
+An engine token whose scopes declare one or more `output: <scope>` entries
+(event targets, mostly) also carries `fromScope`, one `ExampleWikiFromScope`
+per produced scope: `scope` (the produced scope word), plus `triggers`,
+`effects` and `targets` with a `triggersTotal` / `effectsTotal` /
+`targetsTotal` beside each. The lists answer "what can I write once I am
+here": every trigger and effect whose own declared scopes contain that word,
+and every event target that declares it as an `input:`. They are ordered by
+vanilla usage count, most used first, and capped at 2000 names each with the
+true count in the total. The matching is word for word against the game's own
+docs, so a token that declares no scopes is simply absent from every list and
+nothing is inferred from a scope model. The field is optional and absent when
+the token produces no scope, so a client that ignores it is unaffected.
+
+The seven variable `ExampleWikiKind`s (`variable`, `local_variable`,
+`global_variable`, `variable_list`, `local_variable_list`,
+`global_variable_list`, `list`, exported as `exampleWikiVariableKinds`) are the
+rows that come from the indexed script rather than from the engine: names the
+user's own files created with `set_variable`, `add_to_variable_list`,
+`add_to_list` and their relatives. Their articles carry `valueType` (what the
+set sites resolve to, or the word "unknown" — a value set from a runtime scope
+is not guessed at), `containers` (the top-level definitions the set sites sit
+in) and example sites `label`ed `set` or `read`. The rows follow the index, so
+they change with a save.
+
+Every example site may carry `context`, the lines around it as written and
+dedented, with `contextStart` giving the 1-based line number of `context[0]`;
+`line` stays the site's own line, so a client can pick it out of the block.
+Both fields are optional and absent when the file could not be read, so a
+client that ignores them still has `text`.
 
 `paradox/eventGraph` answers `suggestions` alongside the graph: the mod-side
 `ids` (event / on_action / decision, sorted, capped at 2000) and the
@@ -483,6 +532,9 @@ Toolkit rebrand; clients registering the old ids get no fallback:
 - `px.openLocalizationSideBySide` (args: `[locKey]`)
 - `px.showReferences` (args: `[uri, line, character]`, via a
   `command:` markdown link in hover — requires the client to trust it)
+- `px.showExamplesWiki` (args: `[]` for the catalog, or
+  `[{ name, kind }]` for one article, via a `command:` markdown link on the
+  hover card of a variable or list — requires the client to trust it)
 
 ## Degraded modes (bare LSP clients)
 
@@ -497,6 +549,11 @@ tokens and structural diagnostics all work over plain LSP.
 The `client` capabilities switch the remaining surface automatically, one
 capability at a time. A client declaring nothing (every field off) gets:
 
+- **`hoverIcons` off** — hover kind badges use a `■` square instead of a
+  `$(codicon)` glyph. The default matters: a client that does not render theme
+  icons prints the literal text `$(symbol-method)`, which is worse than the
+  square. The `<details>` disclosure that caps long examples is also omitted,
+  since it needs `hoverHtml`;
 - **`hoverHtml` off** — hover markdown is plain: no sanitized HTML spans. The
   span *content* is always self-sufficient plain text ("■ trigger", a scope
   name), so the cards read the same either way;
@@ -509,10 +566,14 @@ capability at a time. A client declaring nothing (every field off) gets:
   entirely. A count the user cannot click answers no question, so the card
   ends with the provenance instead (changed in server 0.2.0: it used to
   render the count as plain text);
-- **`fileLinks` off** — every `file:` link a hover would carry (provenance,
-  variable and saved-scope set sites, define sources) renders as the same
-  `file.txt:12` label without the link, so a renderer that cannot navigate
-  `file:` targets never shows a dead link (since server 0.2.0);
+- **`px.showExamplesWiki` not listed** — the "Examples Wiki" link on a
+  variable or list hover card is dropped, exactly like the reference count;
+- **`fileLinks` off** — every `file:` link any hover would carry (provenance,
+  variable and saved-scope set sites, define sources, gui template/type
+  definitions, `#format` sources, `[ ... ]` datafunction examples) renders as
+  the same `file.txt:12` label without the link, so a renderer that cannot
+  navigate `file:` targets never shows a dead link. A texture hover's "open
+  file" becomes the resolved path as text (since server 0.2.0);
 - **standard `snippetSupport` off** — no completion item carries `${…}` or
   `insertTextFormat: Snippet`. Inserts that would be snippets (parameter
   skeletons for scripted effects, `key = { }` for schema keys that open a

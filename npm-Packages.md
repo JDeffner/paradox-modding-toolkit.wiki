@@ -1,6 +1,6 @@
 # The npm packages
 
-Two packages let you use the toolkit's engine without VS Code and without the release tarballs: **`@px-lsp/server`** (the language server) and **`@px-lsp/protocol`** (the wire contract and shared helpers). They version independently of the extension, starting at **0.1.0**; each ships its own `CHANGELOG.md`.
+Two packages let you use the toolkit's engine without VS Code and without the release tarballs: **`@px-lsp/server`** (the language server) and **`@px-lsp/protocol`** (the wire contract and shared helpers). They version independently of the extension and of each other: **`@px-lsp/server` 0.3.0** and **`@px-lsp/protocol` 0.2.0** ship with toolkit 0.4.0. Each package bumps only when it changes, and each ships its own `CHANGELOG.md`.
 
 Who this page is for: you are wiring the server into an editor we do not document, embedding it in your own application (a mod manager, a web tool, a custom editor), or writing a client that talks the custom `paradox/*` protocol. For neovim, Zed or Helix as a plain editor, [[Outside VS Code]] plus the [server README](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/packages/server/README.md) already cover it.
 
@@ -30,6 +30,34 @@ const serverJs = require
 
 **One game per server instance.** There is no auto-detection outside VS Code: pass `gameId` (`"ck3"` (default), `"vic3"`, `"eu5"`) in the initialization options, and `gamePath`/`logsPath` for that game. The full settings shape and the per-game paths are in [[Outside VS Code]]; the reference for everything an embedder must know (process contract, orphan watchdog, URIs, document sync) is the [[Embedding]] page.
 
+### @px-lsp/server/browser, the language service without node
+
+New in server 0.3.0. A web page cannot spawn a process, so the `browser` subpath is the same parser, schema, token tables and scope engine assembled as a plain library against one in-memory document. No child process, no JSON-RPC, no workspace scan, no filesystem.
+
+```ts
+import { createBrowserLanguageService } from "@px-lsp/server/browser";
+
+const tokens = await (await fetch("/px/tokens.json")).json();
+const freqs = await (await fetch("/px/freqs.json")).json();
+const service = createBrowserLanguageService({ tokens, freqs });
+
+const doc = service.openDocument("events/tutorial.txt", text);
+doc.diagnostics();
+doc.completions(offset);
+doc.hover(offset);
+doc.scopeAt(offset);
+```
+
+`openDocument` takes a mod-relative path, because the schema classifies a file by its folder: `events/tutorial.txt` gets the event grammar and root scope, `common/scripted_effects/00_x.txt` gets that one, and `doc.kind` is `null` for a folder the schema does not know.
+
+The token tables are baked at build time rather than parsed in the page. `pnpm run bake:browser` runs the same script_docs and wikidocs parsers the node server runs at startup and writes `dist/browser-data/<gameId>/{tokens,docs,freqs}.json`, published as `@px-lsp/server/browser-data/<gameId>/…`. The split is what makes it usable over a network: completions and diagnostics answer after **225 KB brotli** (the bundle, the token table and the ranking frequencies), and the 72 KB of hover prose in `docs.json` can arrive at the first hover, or never.
+
+```ts
+service.attachDocs(await (await fetch("/px/docs.json")).json());
+```
+
+The service has exactly one file, and it says so on `capabilities`: no workspace index, so a reference to a trait or scripted effect defined in another file does not resolve, and the unknown-reference diagnostics are omitted rather than guessed. Diagnostics are the structural and file-layout class only. `.gui` layout, DDS decoding, `[ … ]` datafunctions and the tiger runner need node or a game install and are absent. The [[Embedding]] page has the full contract, including the payload table and how the node builtins are shimmed.
+
 ## @px-lsp/protocol
 
 The wire contract: every custom request/notification name, its payload types, the settings and client-capability shapes, plus pure helpers the server and clients share (tiger JSON parsing, `descriptor.mod` parsing, diagnostic suppression, localization helpers). Zero runtime dependencies, no `vscode` import, compiled JavaScript with type declarations.
@@ -43,6 +71,8 @@ import { parseDescriptor, validateDescriptor } from "@px-lsp/protocol/descriptor
 ```
 
 The request exports are plain method-name strings (`modOverviewRequest === "paradox/modOverview"`), so they plug into any JSON-RPC library; the value of the package is that your payloads compile against the same types the server compiles against. Clients in other languages code against the [[Protocol Reference]] instead, which documents the same contract method by method.
+
+0.2.0 added the two [[Examples Wiki]] requests (`paradox/exampleWiki` and `paradox/exampleWikiEntry`), the `hoverIcons` client capability, the `hoverDetail` setting, the `kinds` map that gives one concept one glyph across hover, completion and tree views, and the `workshopMeta` reader/writer behind [[Steam Workshop]] publishing. Nothing was renamed or removed.
 
 ## Embedding quickstart
 
@@ -96,7 +126,7 @@ Do not set the `client` capability object: it is how the VS Code client announce
 
 ## Versioning and support
 
-- The packages version independently of the extension and of each other; a package bumps only when it changes. First release: **0.1.0** for both.
-- Wire-contract changes are treated as API changes: they bump `@px-lsp/protocol` and land in the [[Protocol Reference]] in the same release.
+- The packages version independently of the extension and of each other; a package bumps only when it changes. Current: `@px-lsp/server` 0.3.0 and `@px-lsp/protocol` 0.2.0, both shipping with toolkit 0.4.0. First release: 0.1.0 for both.
+- Wire-contract changes are treated as API changes: they bump `@px-lsp/protocol` and land in the [[Protocol Reference]] in the same release. Additions are backward-compatible; a rename or a removal is called out in the package changelog.
 - License: GPL-3.0-or-later. The server package bundles third-party data with its own terms (`THIRD-PARTY-NOTICES.md`, `data/ck3/wikidocs/ATTRIBUTION.md`).
 - Something broken or missing? [Open an issue](https://github.com/JDeffner/paradox-modding-toolkit/issues).

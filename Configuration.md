@@ -1,58 +1,116 @@
 # Configuration
 
-Settings are grouped in the VS Code Settings UI under **Setup**, **Mods**, **Validation** and **Editor**, all under the `px.` prefix. The default answer to "what do I need to configure?" is: nothing. Open your mod folder(s), run **Paradox: Run Setup & Health Check** once (see [[Getting Started]]), and everything below is optional.
+Settings live under the `px.` prefix and are grouped in the VS Code Settings UI under **Setup**, **Mods**, **Validation** and **Editor**. The default answer to "what do I need to configure?" is: nothing. Open your mod folder(s), run **Paradox: Run Setup & Health Check** once (see [[Getting Started]]), and everything below is optional.
+
+**Paradox: Extension Settings** (also in the Project panel's overflow menu) opens exactly these settings with the Workspace scope selected, which is where paths and toggles usually belong.
 
 > Coming from the old `ck3.*` settings? Every one of them moved to `px.*` in 0.3.0. See [[Upgrading]].
 
 ## Setup
 
-`px.gameId` picks the game. The three paths describe whichever game is **active**, are honored whenever you set them, and are auto-detected per game when left empty. They are machine-scoped, so Settings Sync does not copy one computer's paths onto another.
+`px.gameId` picks the game. The three paths describe whichever game is **active**, are honored whenever you set them, and are auto-detected per game when left empty. All four are machine-scoped, so Settings Sync does not copy one computer's paths onto another.
 
-| Setting | Default | Meaning |
+| Setting | Type / default | Meaning |
 |---|---|---|
-| `px.gameId` | `auto` | `auto`, `ck3`, `vic3` or `eu5`. `auto` reads the mod's descriptor shape and is right for almost everyone; set it explicitly when detection guesses wrong. See [[Supported Games]]. |
-| `px.gamePath` | *(empty)* | The active game's data folder, e.g. `.../steamapps/common/Crusader Kings III/game`. Empty means auto-detected via Setup (Steam), or a game folder opened in the workspace. |
-| `px.logsPath` | *(empty)* | Folder holding the `script_docs` dump files (`triggers.log`, `effects.log`, `event_targets.log`, `modifiers.log`). Empty means auto-detect per game: `Documents/Paradox Interactive/<game>/logs` for CK3, `<game>/docs` for Victoria 3 and EU5. |
-| `px.tigerPath` | *(empty)* | Your own tiger binary (`ck3-tiger` or `vic3-tiger`, matching the active game). Empty means the copy installed by **Paradox Tiger: Download or Update Binary**. |
+| `px.gameId` | enum, `auto` | `auto`, `ck3`, `vic3` or `eu5`. `auto` reads the mod's descriptor shape (`descriptor.mod` means CK3, `.metadata/` plus `in_game`/`main_menu`/`loading_screen` stage folders means EU5, `.metadata/` alone means Victoria 3) and is right for almost everyone. Set it explicitly when detection guesses wrong. See [[Supported Games]]. |
+| `px.gamePath` | string, empty | The active game's data folder, e.g. `.../steamapps/common/Crusader Kings III/game`. It powers completion, hover and go-to-definition on vanilla content. Empty means auto-detected via Setup (Steam), or a game folder opened in the workspace. |
+| `px.logsPath` | string, empty | Folder holding the `script_docs` dump files (`triggers.log`, `effects.log`, `event_targets.log`, `modifiers.log`). Empty means auto-detect per game: `Documents/Paradox Interactive/<game>/logs` for CK3, `<game>/docs` for Victoria 3 and EU5. |
+| `px.tigerPath` | string, empty | Your own tiger binary (`ck3-tiger` or `vic3-tiger`, matching the active game). Empty means the copy installed by **Paradox Tiger: Download or Update Binary**. |
+
+Your own dumps match the engine vocabulary to your exact game version; bundled snapshots are used until you produce them. Launch the game with `-debug_mode`, run `script_docs` in the console (`` ` ``), then run **Paradox: Reload Game Data (script_docs)**.
+
+Games without a tiger build (EU5) skip tiger integration entirely.
 
 ## Mods
 
-| Setting | Default | Meaning |
+Every workspace folder that is a mod of the active game is detected and indexed on its own. These settings cover the cases workspace folders cannot express. The paths are machine-scoped; `px.locLanguage` is not.
+
+| Setting | Type / default | Meaning |
 |---|---|---|
-| `px.modPath` | *(empty)* | A mod folder that is **not** part of the workspace. Usually leave empty: every workspace folder that is a mod of the active game is detected and fully indexed automatically. |
-| `px.parentMods` | `[]` | Read-only dependency mods (absolute paths, load order, base first) for submods and compatibility patches. Never list mods you edit; open those as workspace folders instead. |
-| `px.excludedMods` | `[]` | Workspace mod folders to skip entirely (absolute paths): no indexing, completion, hover, navigation, diagnostics or views. Easiest via the per-mod switches in the Project view, or **Paradox: Exclude Workspace Mods from Indexing**. |
-| `px.locLanguage` | `english` | Localization language to index and display (matches `l_<language>` yml files), e.g. `english`, `french`, `german`. |
+| `px.modPath` | string, empty | A mod folder that is **not** part of the workspace. Usually leave it empty. Features follow the file you are editing, and the sidebar views follow it too (or a mod you pin with **Paradox: Pick Focus Mod**). |
+| `px.modProjectsDir` | string, empty | The folder holding your mod projects, which is the recommended layout. Each mod gets a subfolder there, with the mod content in `<project>/mod` and the Workshop listing in `<project>/workshop`, so git history and notes sit next to the mod instead of inside what gets uploaded. The game finds the mod through a link in its own mod folder (a `<name>.mod` path file, or a folder link for the metadata games). **Paradox: New Mod** asks for this folder the first time. |
+| `px.parentMods` | array of paths, `[]` | Read-only dependency mods (absolute paths, load order, base first) for submods and compatibility patches. Their definitions resolve in completion, hover and navigation, but they are never validated or edited. Do not list mods you edit; open those as workspace folders instead. A shareable per-mod alternative is `<mod>/.ck3modding/playset.json` with `{ "parents": ["path/to/parent"] }`. |
+| `px.excludedMods` | array of paths, `[]` | Workspace mod folders to skip entirely: no indexing, completion, hover, navigation, diagnostics or views. Easiest via the per-mod switches in the Project view, or **Paradox: Exclude Workspace Mods from Indexing**, which shows a checklist of the detected mods. |
+| `px.locLanguage` | string, `english` | Localization language to index and display (matches `l_<language>` yml files), e.g. `english`, `french`, `german`. |
 
 ## Validation
 
-| Setting | Default | Meaning |
+| Setting | Type / default | Meaning |
 |---|---|---|
-| `px.tigerRunOn` | `manual` | `manual` (run via the command or the status-bar item) or `save` (debounced, on every save of a mod script file). |
-| `px.diagnostics.ignore` | `[]` | Diagnostic codes to suppress everywhere. Applies to the toolkit's own structural and localization codes (e.g. `missing-bom`, `unknown-event`) and to tiger report keys (e.g. `unknown-field`). |
-| `px.diagnostics.ignorePatterns` | `[]` | Globs matched against workspace-relative paths; all diagnostics (ours and tiger's) in matching files are suppressed. Supports `*` within a path segment and `**` across segments, e.g. `common/**/vendor/*.txt` or `*.generated.txt`. A pattern with no slash also matches the basename, gitignore-style. |
-| `px.diagnostics.vanilla` | `false` | Diagnose files under `px.gamePath` (vanilla game content). Off by default: the toolkit only ever diagnoses your mod's files. |
+| `px.tigerRunOn` | enum, `manual` | `manual` (run via **Paradox Tiger: Run Validation** or the status-bar item) or `save` (debounced, on every save of a mod script file). |
+| `px.diagnostics.ignore` | array of codes, `[]` | Diagnostic codes to suppress everywhere. Applies to the toolkit's own structural and localization codes (e.g. `missing-bom`, `unknown-event`) and to tiger report keys (e.g. `unknown-field`). |
+| `px.diagnostics.ignorePatterns` | array of globs, `[]` | Globs matched against workspace-relative paths; all diagnostics (ours and tiger's) in matching files are suppressed. `*` matches within a path segment, `**` across segments, so `common/**/vendor/*.txt` and `*.generated.txt` both work. A pattern with no slash also matches the basename, gitignore-style. Matching is case-insensitive. |
+| `px.diagnostics.vanilla` | boolean, `false` | Diagnose files under `px.gamePath` (vanilla game content). Off by default: the toolkit only ever diagnoses your mod's files. |
+| `px.diagnostics.requireDescriptor` | boolean, `false` | Report an error, and offer to create the file, when a folder that already holds mod content has no `descriptor.mod` / `.metadata/metadata.json`. Off by default, because a folder can legitimately be work in progress. |
 
 ## Editor
 
-| Setting | Default | Meaning |
+| Setting | Type / default | Meaning |
 |---|---|---|
-| `px.scopeInlayHints` | `false` | Show the inferred scope (e.g. `character`) after scope-changing block openers like `every_vassal = {`. Best-effort inference, display only. |
-| `px.enableForWorkspace` | `true` | Escape hatch: set to `false` to stop this workspace's txt/yml files from being switched to the Paradox language modes. |
-| `px.trace.server` | `off` | `off` / `messages` / `verbose`. Traces the LSP conversation for bug reports. |
-| `px.trace.perf` | `false` | Log how long the server spends on each request, file rescan, index change and indexing phase to the *Paradox Modding Toolkit* output channel. Turn it on when reporting a slow save or slow completion, then paste the `perf …` lines into the report. |
+| `px.hover.detail` | enum, `standard` | How much a hover shows. `compact` is head, facts and provenance only: no prose, no example, one meaning. `standard` shows everything with caps at 3 meanings, 3 example lines and 2 doc paragraphs. `full` lifts the example cap, lists every distinct meaning and always shows the scope chain. Nothing is hidden permanently: longer examples and extra meanings stay reachable from the disclosure inside the hover. |
+| `px.scopeInlayHints` | boolean, `false` | Show the inferred scope (e.g. `character`) after scope-changing block openers like `every_vassal = {`. Best-effort inference, display only. |
+| `px.calendar` | object, none | Custom era calendar for total-conversion mods. See [[Custom Calendars]] and the section below. |
+| `px.enableForWorkspace` | boolean, `true` | Escape hatch: set it to `false` to stop this workspace's txt/yml files from being switched to the Paradox language modes. |
+| `px.sidebar.hidden` | array of command ids, `[]` | Rows to hide from the Project panel, e.g. `px.imageGuidelines`. A group whose rows are all hidden disappears with them. Easiest via **Paradox: Customize Project Panel Rows**, a checklist of every row. Because the list holds what you hid rather than what you keep, rows added by a later version always show up. See [[Sidebar Views]]. |
+| `px.workshop.dir` | string, `../workshop` | Where a mod's Steam Workshop listing lives as files. See the section below and [[Steam Workshop]]. |
+| `px.workshop.changelog` | string, `changelog` | Where the Workshop panel looks for changenotes. See the section below. |
+| `px.trace.server` | enum, `off` | `off`, `messages` or `verbose`. Traces the LSP conversation for bug reports. |
+| `px.trace.perf` | boolean, `false` | Log how long the server spends on each request, file rescan, index change and indexing phase to the *Paradox Modding Toolkit* output channel. Turn it on when reporting a slow save or slow completion, then paste the `perf …` lines into the report. |
+
+### px.calendar and where it must live
+
+The calendar maps script years onto your mod's own eras, so `3000.1.1` reads as `1000 BC` in inlay hints and hovers, and it enables **Paradox: Insert Date**:
+
+```json
+"px.calendar": { "epoch": 4000, "after": "AD", "before": "BC" }
+```
+
+`epoch` is the script year displayed as year 1 of the later era, `after` labels years from the epoch on, `before` labels the years underneath it (omit `before` for a single-era calendar, and give the two eras different labels). An optional `months` array replaces the standard twelve with your own distinct names and day counts: `[{ "name": "Narvinye", "days": 30 }, …]`. **Paradox: Generate Calendar Localization** writes the matching game-side loc, era math plus date-format overrides, into the mod.
+
+The setting is **window-scoped**, which decides where it goes. VS Code reads a `.vscode/settings.json` only when that exact folder is the one you opened, so a calendar declared inside a mod subfolder (`<project>/mod/.vscode/settings.json`) is ignored and every calendar feature silently stays off. Put it in the settings of the folder you open, or in the `.code-workspace` file, and commit it so your collaborators get it.
+
+When the toolkit finds such a stray calendar it warns once per workspace, with a **Use This Calendar** button that copies the value into the opened folder's workspace settings, and an **Open Settings File** button that shows you the ignored file.
+
+### The Workshop listing folder
+
+`px.workshop.dir` resolves against the mod's content folder, so the default `../workshop` puts the listing next to the mod rather than inside it: exactly the `<project>/mod` plus `<project>/workshop` layout that `px.modProjectsDir` creates. Absolute paths work too.
+
+While that folder exists it is the canonical store the Workshop panel reads and writes: `description.bbcode`, one `<language>/title.txt` and `<language>/description.bbcode` pair per translation, and `item.json`. Without it, drafts stay in the mod's `workshop.json`. The upload never ships the folder, even when it sits inside the mod.
+
+One trap: if your mods live directly in the game's Documents mod folder, every one of them resolves the default to the same `mod/workshop` and the listings overwrite each other. The panel warns before creating a folder there. Move to the projects layout, or point `px.workshop.dir` somewhere else per mod.
+
+`px.workshop.changelog` resolves against the workshop folder (absolute paths work too) and accepts three shapes:
+
+- **A folder** (the default `changelog`): the file named after the descriptor's version wins, so `1.2.md`, `v1.2.bbcode` or `1.2.txt`.
+- **A single file with headlines**: the section under the headline containing the version, so `## 1.2.0` in Markdown or `[h2]1.2.0[/h2]` in BBCode.
+- **A single file without headlines**: the whole file.
+
+Markdown is converted to Steam BBCode on the way up. See [[Steam Workshop]].
+
+## Launch configurations
+
+Running the game is configured in `.vscode/launch.json`, not in settings. A `paradox-game` launch configuration takes one field, `args`, the options passed to the game (default `["-debug_mode", "-develop"]`), and the extension ships snippets for the common ones. See [[Running the Game]].
 
 ## Default keybindings
 
-Only five commands bind a key by default. `Ctrl+Alt+<letter>` is AltGr on many European layouts (AltGr+L types `ł`, AltGr+O types `ó`), so the set is deliberately small; everything else keeps its button and palette entry and is rebindable as usual.
+Twelve chords are bound out of the box, all rebindable like any VS Code shortcut and all inert outside a Paradox workspace or file type. **Paradox: Keyboard Shortcuts (this extension)**, also a button on the Project view title, opens the Keyboard Shortcuts UI filtered to this extension.
 
 | Key | Command | When |
 |---|---|---|
-| `Ctrl+Alt+T` | Edit Key at Cursor (localization) | in a script or loc file |
-| `Ctrl+Alt+J` | Go to Script Usage | in a loc file |
-| `Ctrl+Alt+V` | Run Validation (tiger) | in a script, loc or `.gui` file |
+| `Ctrl+Alt+T` | Localization: Edit Key at Cursor | in a script or loc file |
+| `Ctrl+Alt+J` | Localization: Go to Script Usage | in a loc file |
+| `Ctrl+Alt+V` | Tiger: Run Validation | in a script, loc or `.gui` file |
+| `Ctrl+Alt+G` | Show Event Graph | in a Paradox workspace |
+| `Ctrl+Alt+R` | Show Mod Report | in a Paradox workspace |
+| `Ctrl+Alt+S` | Simulate Event | in a script file |
+| `Ctrl+Alt+D` | Open Format Docs (.info) for This File | in a file that has an `.info` doc |
 | `Ctrl+Alt+P` | Open GUI Editor | in a `.gui` file |
+| `Ctrl+Alt+W` | Show GUI Widget Tree | in a `.gui` file |
 | `Ctrl+Alt+H` | GUI Tree: Toggle Ancestors / Subtree Focus | in the GUI widget tree |
+| `Ctrl+Shift+V` | Open BBCode Preview | in a `.bbcode` file |
+| `Ctrl+K V` | Open BBCode Preview to the Side | in a `.bbcode` file |
+
+`Ctrl+Alt+<letter>` is AltGr on many European layouts (AltGr+L types `ł`, AltGr+O types `ó`), which is why the set stays small and avoids the letters that produce characters you type often. Everything else keeps its button and palette entry. The two BBCode chords deliberately match VS Code's Markdown preview keys and only apply inside a `.bbcode` file.
 
 ## Inline diagnostic suppression
 
@@ -61,13 +119,13 @@ To silence a diagnostic on a single line without changing any setting, use a com
 - `# px:ignore <code...>` on the offending line, or
 - `# px:ignore-next-line <code...>` on the line above it.
 
-A bare `# px:ignore` (no code) suppresses every diagnostic on the line, and you can list several codes after the keyword. A trailing `-- <reason>` is allowed and ignored, so `# px:ignore unknown-event -- fired by the base mod` documents itself:
+A bare `# px:ignore` (no code) suppresses every diagnostic on the line, and you can list several codes after the keyword. A trailing `-- <reason>` is allowed and ignored, so the comment documents itself:
 
 ```
 trigger_event = agot_dragon.0031   # px:ignore unknown-event -- defined by the base mod
 ```
 
-This works for both the toolkit's own structural checks and tiger's forwarded reports. A code is either one of the codes below or a tiger report key.
+This works for both the toolkit's own structural checks and tiger's forwarded reports. A code is either one of the codes below or a tiger report key. Malformed comments and bad setting values are ignored rather than treated as errors.
 
 > The marker changed in 0.3.0. `# ck3m:ignore` comments no longer suppress anything; the codes themselves are unchanged, so a find-and-replace of the marker is the whole migration. See [[Upgrading]].
 
@@ -82,7 +140,7 @@ The toolkit's own structural diagnostics carry a stable code. They target the **
 | `unterminated-string` | Warning | Following tokens get absorbed into the string |
 | `missing-value` | Warning | Assignment has no value; the setting is lost |
 | `missing-bom` | Error | The whole loc file is ignored (no UTF-8 BOM) |
-| `loc-header-mismatch` | Error | Loc entries do not load (header language ≠ filename language) |
+| `loc-header-mismatch` | Error | Loc entries do not load (header language and filename language differ) |
 | `loc-no-header` | Error | No `l_<lang>:` header, so no entries load |
 | `loc-bad-entry` | Warning | Malformed line skipped; the key shows raw |
 | `loc-tab-indent` | Error | Tab-indented entries are rejected |
@@ -98,16 +156,16 @@ Mod descriptors get their own checks under the source `px-descriptor`:
 
 | Code | Severity | What breaks |
 |---|---|---|
-| `descriptor-missing` | Error | The mod folder has no `descriptor.mod`; the launcher, Workshop and tiger cannot use it |
+| `descriptor-missing` | Error | The mod folder has no `descriptor.mod`; the launcher, Workshop and tiger cannot use it (only reported when `px.diagnostics.requireDescriptor` is on) |
 | `descriptor-missing-field` | Error / Warning | The launcher cannot list the mod (`name`, `version`) or check compatibility (`supported_version`) |
 | `descriptor-unknown-key` | Warning | The key is silently ignored by the launcher |
 | `descriptor-duplicate-key` | Warning | Only the last of the duplicate values counts |
 | `descriptor-path-ignored` | Warning | A `path=` inside `descriptor.mod` is dead weight and leaks machine paths |
 
-Most of these codes have a page of their own, with the in-game consequence, why it happens and how to fix it, in [`docs/diagnostics/`](https://github.com/JDeffner/paradox-modding-toolkit/tree/main/docs/diagnostics) in the repository.
+Every code above has a page of its own, with the in-game consequence, why it happens and how to fix it. Read them inside VS Code from the Wiki row in the Project panel, or in [`docs/diagnostics/`](https://github.com/JDeffner/paradox-modding-toolkit/tree/main/docs/diagnostics) in the repository.
 
 Anything deeper than structure is tiger's job, by design. Its reports carry tiger's own keys (`unknown-field` and friends) and suppress the same way.
 
 ## Diagnostics from the running game
 
-While the error.log watcher is on, the game's own script errors appear as Problems with the source `ck3-game` / `vic3-game` / `eu5-game`. Those deliberately survive stopping the watcher, so you can work through them with the game closed; **Paradox: Clear Game Problems (error.log)** removes them, and there is a "Clear Game Problems (N)" row in the Project view while there is something to clear.
+While the error.log watcher is on, the game's own script errors appear as Problems with the source `ck3-game` / `vic3-game` / `eu5-game`. Those deliberately survive stopping the watcher, so you can work through them with the game closed. **Paradox: Clear Game Problems (error.log)** removes them, and a "Clear Game Problems (N)" row appears in the Project view while there is something to clear.

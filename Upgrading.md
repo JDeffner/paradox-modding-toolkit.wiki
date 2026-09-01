@@ -60,17 +60,7 @@ Check `workbench.editorAssociations` in your settings and remove any entry menti
 
 Command ids moved from `ck3.*` to `px.*` too, so any keybinding you wrote by hand needs the same prefix swap in `keybindings.json`. Command names in the palette moved from the **CK3** / **CK3 Tiger** / **CK3 Localization** categories to **Paradox** / **Paradox Tiger** / **Paradox Localization**.
 
-The **shipped** defaults shrank from ten to five, because `Ctrl+Alt+<letter>` is AltGr on many European layouts and typing Polish or Spanish loc text was triggering commands. These five remain: `Ctrl+Alt+T`, `Ctrl+Alt+J`, `Ctrl+Alt+V`, `Ctrl+Alt+P`, `Ctrl+Alt+H` (see [[Configuration]]).
-
-The five that were dropped kept their buttons and palette entries, and you can bind them yourself if you want them back:
-
-| Command id | Old default |
-|---|---|
-| `px.showGuiTree` | `Ctrl+Alt+W` |
-| `px.showEventGraph` | `Ctrl+Alt+G` |
-| `px.showDependencies` | `Ctrl+Alt+D` |
-| `px.openLocalizationSideBySide` | `Ctrl+Alt+L` |
-| `px.openInfoDocs` | `Ctrl+Alt+O` |
+The set of **shipped** defaults has changed several times since the rename; the current list lives in [[Configuration]]. If you bound the old `ck3.*` ids yourself, the prefix swap is all you need, and your own binding wins where a default later came back on a different key (the format docs moved from `Ctrl+Alt+O` to `Ctrl+Alt+D`). `px.showDependencies` and `px.openLocalizationSideBySide` ship without a default; bind them yourself if you used the old `Ctrl+Alt+D` / `Ctrl+Alt+L`.
 
 Note that `Ctrl+Alt+P` now opens the **GUI editor** rather than the retired GUI Layout preview.
 

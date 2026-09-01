@@ -1,6 +1,6 @@
 # Multi-Mod and Translation
 
-How the toolkit handles more than one mod at once, dependency mods, translating someone else's mod, and the optional per-mod workspace files.
+How the toolkit handles more than one mod at once, dependency mods, workspaces big enough to hurt, translating someone else's mod, and the optional per-mod workspace files.
 
 ## Working on many mods at once
 
@@ -8,20 +8,34 @@ Multi-mod workspaces just work. Every workspace folder that looks like a mod of 
 
 A workspace folder that merely *contains* mod folders also works: its direct children that look like mods are picked up, so you can keep one parent directory with 20 mods and open just that. There is no "primary mod" to configure.
 
-The mod-scoped sidebar views (Mod Overview, Localization Coverage, Overrides & Conflicts, the event graph and the mod report) show one mod at a time: by default the mod of the file you are editing, or pin one with the focus dot in the Project view (also **Paradox: Pick Focus Mod**, with a button in the view headers). Switching mods is instant, because everything is indexed once at launch. See [[Sidebar Views]].
-
-Mods you are not working on can be skipped entirely, with the per-mod index switch in the Project view or **Paradox: Exclude Workspace Mods from Indexing** (setting: `px.excludedMods`). Excluded mods get no indexing, completion, diagnostics or views.
+The mod-scoped sidebar views (Mod Overview, Localization Coverage, Overrides & Conflicts, the event graph and the mod report) show one mod at a time: by default the mod of the file you are editing, or pin one with the focus dot in the Project panel (also **Paradox: Pick Focus Mod**, with a button in the view headers). Switching mods is instant, because everything is indexed once at launch. See [[Sidebar Views]].
 
 To keep 20 mods tellable apart, hovers and completion label definitions with the owning mod's launcher name (from its descriptor) instead of a generic "mod", for example `trait group revealed_realm · Cultivation Expanded`. Mods without a descriptor fall back to their folder name. The Overrides view also flags definitions that two of your mods declare (launcher load order decides those).
 
-One caveat worth knowing before you open a total conversion plus a dozen mods: **every VS Code window forks its own language server and builds its own full index**, so ten windows on one workspace cost ten times the memory. [`docs/PERFORMANCE.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PERFORMANCE.md) has the measured numbers and the settings that shrink them.
+## Large workspaces: the three indexing tiers
+
+A total conversion plus a dozen mods costs gigabytes of index, and **every VS Code window forks its own language server and builds its own full index**, so ten windows on one workspace cost ten times the memory. Past six indexed mod roots, or 10,000 script files under them, the toolkit says so once per workspace and offers the two commands below.
+
+Each mod sits in one of three tiers:
+
+1. **Fully indexed** (the default for a workspace mod): definitions, references, diagnostics, views, tiger. Everything works, and it is the expensive tier.
+2. **Read-only context** (`px.parentMods`): definitions only. Completion, hover and go-to-definition still resolve into the mod, at a fraction of the memory, because the reference index is the expensive half. This is the right tier for a vanilla-copy pack like an unofficial patch, or a framework mod you load but never edit.
+3. **Excluded** (`px.excludedMods`): nothing at all. No completion, navigation, diagnostics or views.
+
+**Paradox: Exclude Workspace Mods from Indexing** shows a checklist of the detected mods, and the per-mod index switches in the Project panel do the same thing one mod at a time. After you exclude mods, the toolkit offers **Keep as Read-Only Context**, which moves them to `px.parentMods` instead of dropping them. Switching a mod back on pulls it out of `px.parentMods` too, so the two lists never disagree.
+
+**Paradox: Reduce VS Code Indexing Load** fixes a different problem: VS Code's own search and file watcher crawl every workspace folder whole, and 62% of a game install is textures, meshes and audio the toolkit never reads. The command writes workspace-scoped `search.exclude` and `files.watcherExclude` patterns for binary *extensions* (`.dds`, `.tga`, `.mesh`, `.anim`, `.png`, `.bk2`, `.bank`, `.wav`, `.ttf`, `.otf`). Measured on the game plus AGOT, 69,912 files with 43,067 skipped, whole-workspace Find in Files went from 1.7 s warm (up to 106 s when the binaries were not in the OS cache) to a steady 0.65 s.
+
+The patterns match extensions, never directories, so script under `gfx/`, `music/` or `dlc/` stays searchable and still re-indexes on save. The write is additive, it leaves your own patterns alone, and the confirmation offers one-click Undo.
+
+[`docs/PERFORMANCE.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PERFORMANCE.md) has the measured numbers behind all of this.
 
 ## Working on submods and compatibility patches
 
 Read-only parent / dependency mods can be indexed alongside your own. They come from any of three places, all merged, with the first match winning on duplicates:
 
 1. **Extra workspace folders.** Open your submod plus its parent mods in a multi-root workspace (*File → Add Folder to Workspace*). These are treated as editable workspace mods (see above), which includes everything parents get.
-2. **The `px.parentMods` setting** (absolute paths, load order, base first).
+2. **The `px.parentMods` setting** (absolute paths, load order, base first). Also what **Paradox: Add Dependency Mod (parent mod)** writes.
 3. **`<mod>/.ck3modding/playset.json`** (below), which is the shareable, per-mod form.
 
 Parent content gets full syntax highlighting and language features, is indexed between your mod and vanilla (so completion, hover, go-to-definition and find-references from your mod resolve into parents), shows up in the overrides view, and re-indexes live when a parent file changes.
@@ -38,6 +52,8 @@ Parent content gets full syntax highlighting and language features, is indexed b
 - a `TRANSLATE.md` with the workflow, a per-file checklist, and a ready-made AI translation prompt (verbatim rules for preserving `$variables$`, `[script]`, icons and formatting tags, and matching the official game translation's register and terminology).
 
 Then work through the remaining keys with **Translate Missing Keys (one by one)**, which walks the coverage view's missing list and reports what it wrote and what you skipped (leave a value empty to skip). The Localization Coverage view tracks the rest, since a blank value counts as untranslated.
+
+All three launchers live on that view's title bar: Add Language and Translate Missing Keys as buttons, New Translation Mod in the `...` menu.
 
 > **Current limitation:** the translation-mod scaffolder writes a launcher-style `descriptor.mod`. That is correct for CK3, but Victoria 3 and EU5 mods use the `.metadata/metadata.json` form, so on those two games you will need to write the descriptor yourself. Everything else the scaffolder produces is game-independent.
 

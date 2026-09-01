@@ -14,6 +14,11 @@ The toolkit covers three Jomini-engine games. CK3 is the game it grew up on and 
 | `.gui` language support and Widget Tree | yes | yes | yes |
 | `.gui` visual editor (drag, resize, inspector writes) | yes | yes (since 0.3.1) | no |
 | Flag Builder (visual coat-of-arms editor) | no | yes | yes |
+| [[Running the Game]] (Run button, `paradox-game` configs) | yes | yes | yes |
+| Launch presets beyond debug mode and vanilla | Map Editor, Continue Last Save, Skip to 1066 Lobby, Benchmark | Map Editor, Continue Last Save | none |
+| [[Steam Workshop]] panel and publishing | yes | yes | yes |
+| [[Custom Calendars]] in the editor (hints, hover, Insert Date) | yes | yes | yes |
+| Generate Calendar Localization (the game side) | yes | no | no |
 | Bundled AI modding skill | yes | no (CK3 content) | no (CK3 content) |
 
 **No CK3 behavior was traded away for the other two games.** Same schema, same bundled wiki data, same tiger integration, byte-identical completion ranking.
@@ -78,11 +83,23 @@ Two EU5 specifics the toolkit models:
 - Content sits under **load-stage roots** (`in_game/`, `main_menu/`, `loading_screen/`) at the mod root, and schema paths carry that prefix.
 - Database keys carry **entry modes**: `REPLACE:my_law = { … }`, plus `INJECT`, `TRY_INJECT`, `TRY_REPLACE`, `INJECT_OR_CREATE`, `REPLACE_OR_CREATE`. Those are indexed as the definitions they are.
 
-The **[[Flag Builder]]** is enabled for EU5 too, stage roots included.
+The **[[Flag Builder]]** is enabled for EU5 too, stage roots included. EU5 launches from the Run button like the other two, but ships no extra launch presets: its list is debug mode and vanilla, and the Map Editor entry does not appear.
 
 **No eu5-tiger exists** (amtep/tiger covers ck3, vic3 and imperator), so tiger integration is absent for EU5 and the toolkit says so instead of pretending.
 
 **Fixing a gap without waiting for a release:** drop a `<mod>/.eu5modding/schema.json` overlay in your mod (see [[Multi Mod and Translation]]), and please file a **Schema gap** issue so the table improves for everyone.
+
+## What the descriptor shape decides
+
+CK3 mods carry a `descriptor.mod`; Victoria 3 and EU5 mods carry `.metadata/metadata.json`. Two features branch on that difference rather than on the game name.
+
+**Where a published Workshop id is stored.** Uploading from the [[Steam Workshop]] panel writes the id back where each game's own tooling looks for it: `remote_file_id` in `descriptor.mod` on CK3, and `<configDir>/workshop.json` on Victoria 3 and EU5, whose `metadata.json` has no field for it. Publishing itself works the same on all three, through the running Steam client.
+
+**How New Mod links a mod project into the game.** In the mod projects layout the mod content lives in `<project>/mod`, and the game finds it through a link in its own mod folder: a small `<name>.mod` path file on CK3, a directory link (a junction on Windows, no admin rights needed) on Victoria 3 and EU5.
+
+## Calendars
+
+The [[Custom Calendars]] editor features (inlay hints, hover, **Paradox: Insert Date**) are engine-level and work on all three games. **Paradox: Generate Calendar Localization** is CK3 only: it overrides the engine's date-format loc keys, and only CK3's key names have been verified against the game's files and binary. On Victoria 3 and EU5 the command says so and writes nothing.
 
 ## Per-game file names
 

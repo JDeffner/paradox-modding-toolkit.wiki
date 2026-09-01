@@ -6,7 +6,7 @@ Three games are supported: **Crusader Kings III**, **Victoria 3** and **Europa U
 
 ## The Project dashboard
 
-The Paradox icon in the activity bar opens the Project view: the detected game, every workspace mod with its own focus and indexing switches, live toggles for the things you turn on and off all day, and the tool launchers grouped by what they do.
+The Paradox icon in the activity bar opens the Project view: the detected game, every workspace mod with its own focus and indexing switches, the tool launchers in four sections (View, Share, Create, Test & Troubleshoot), and live toggles for the things you turn on and off all day. A Paths section at the bottom answers the question the settings UI cannot: which game folder, log folder, mod folder and tiger binary are actually in use, and where each value came from.
 
 ![The Project view: active game, workspace mods with focus and index switches, toggles, and the grouped tools](images/project-view.png)
 
@@ -66,6 +66,20 @@ Inside an `.info` doc, another title-bar button lists the vanilla files in the s
 
 ![The Vanilla examples picker listing every vanilla file in the same folder](images/vanilla-examples-picker.png)
 
+## The Examples Wiki
+
+**Show Examples Wiki** opens a searchable browser over everything the toolkit knows from your game: triggers, effects, event targets, modifiers, datafunctions, data types, and your own variables and lists, ranked by how often vanilla actually uses them. An article shows the engine's own docs, the observed arguments, and real vanilla example sites with the surrounding lines inline, one click from the file itself. Articles cross-link: a scope article lists everything usable from that scope, a datafunction links its return type, and a variable article shows where it is set and where it is read. See [[Examples Wiki]].
+
+The Project panel's **Wiki** row opens the same knowledge as a hub: the image guidelines, every diagnostic code's explanation page, and launchers for the Examples Wiki and the format docs, all searchable by title and body text.
+
+## Publish to the Steam Workshop
+
+The Workshop panel puts your mod's Workshop item on one page, through the running Steam client: title, description, tags, preview image, translations and live statistics. Uploads are selective (mod files, details and translations are separate switches), always confirm first, and happen nowhere else in the toolkit. The listing lives as files in a `workshop` folder next to your mod content, in Steam's BBCode with highlighting, completion and a live preview, and changenotes come straight from your changelog, converted on the way. A first publish starts private and writes the item id back where the game's tooling expects it. See [[Steam Workshop]].
+
+## Start the game from the editor
+
+The Run button on any script or `.gui` file launches the game in debug mode through Steam; its dropdown offers the map editor and a quick pick of per-game presets (Continue Last Save, CK3's Skip to 1066 Lobby and Benchmark, vanilla), every flag verified in the game's own binary. F5 works too: a `paradox-game` run type backs the Run and Debug panel, and `launch.json` makes your own option sets permanent. Combined with the error.log watcher, the loop is edit, F5, read the squiggles. See [[Running the Game]].
+
 ## GUI tooling
 
 ### Widget tree
@@ -104,7 +118,9 @@ Translation tooling goes as far as generating a **complete standalone translatio
 
 ## And more
 
+- **New Mod and the mod projects layout**: **New Mod** creates a mod with its descriptor, recommended into a projects folder where the content lives in `<project>/mod` and the game finds it through a link, so git history, notes and the Workshop listing sit next to the mod instead of inside the upload. See [[Getting Started]].
 - **Content scaffolding**: **New Content** generates events, decisions, interactions and on_action hooks that are correct by construction (right folder, BOM, namespace declared, on_actions written as appends).
+- **Custom calendars**: a total-conversion mod declares its era mapping once (`px.calendar`) and every script date shows its in-game form as an inlay hint, with a command that generates the in-game date localization. See [[Custom Calendars]].
 - **Multi-mod workspaces**: every mod in the workspace is indexed together, with read-only parent mods for submods and compatibility patches, and no primary mod to configure.
 - **Setup and health check**: detects the game, the install, the mod folder and the dump folder, and tells you what is missing.
 - **Not tied to VS Code**: the language server is standard LSP over `--stdio` and runs from neovim, Zed, Helix or your own application. See [[Outside VS Code]].

@@ -6,11 +6,15 @@
 - [[Getting Started]]
 - [[Supported Games]]
 - [[Editor Features]]
+- [[Examples Wiki]]
 - [[Sidebar Views]]
 - [[GUI Editor]]
 - [[Event Graph]]
 - [[Flag Builder]]
 - [[DDS and Images]]
+- [[Steam Workshop]]
+- [[Running the Game]]
+- [[Custom Calendars]]
 
 </details>
 

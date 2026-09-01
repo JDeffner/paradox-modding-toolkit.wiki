@@ -8,9 +8,21 @@ This page is the orientation. The setup reference that ships with the server and
 
 Ranked completion, hover docs, go-to-definition, find references, rename, document and workspace symbols, folding, formatting, semantic tokens, inlay hints, and the structural and localization diagnostics, for all three games.
 
-Hovers, code actions and logging **adapt to the client automatically**. A plain LSP client gets clean markdown (no VS Code markup, no dead `command:` links), real `WorkspaceEdit` quick fixes rather than editor-command actions it cannot run, server-side file watching via `workspace/didChangeWatchedFiles` dynamic registration, and a `window/logMessage` status mirror. Nothing has to be configured for that; do **not** declare the client capability flags, they are how the VS Code client announces itself.
+Completion also offers block templates, in every client. When an engine token's `script_docs` `usage:` example qualifies, completing the token inserts the block that example shows (`if = { limit = { … } … }`) instead of the bare name.
 
-What stays VS Code only: tiger diagnostics, the webview UIs (Project dashboard, event graph, event simulator, GUI widget tree, [[GUI Editor]], mod report) and the DDS texture previews.
+## What the server does about your client
+
+Hovers, code actions and completion inserts adapt to the client automatically, one capability at a time. A plain LSP client that declares nothing gets output it can use rather than affordances it cannot:
+
+- `snippetSupport` (standard LSP, on `textDocument.completion.completionItem`). Declare it if your client expands `${1:…}` tabstops. Without it the same inserts arrive as plain-text skeletons, same block shape, never a literal `${`.
+- `hoverIcons` is off by default, and the default is the point: a hover kind badge is a `■` square rather than a `$(codicon)` glyph, because a client that does not render theme icons would print the literal text `$(symbol-method)`.
+- `fileLinks` is off, so every location a hover would link (provenance, variable and saved-scope set sites, define sources, `#format` sources, datafunction examples, texture paths) renders as the same `file.txt:12` label with no link. No dead links.
+- `commands` lists the `px.*` command ids your client registers, and the server only emits links and code actions for the listed ones. Unlisted, the localization quick fix becomes a real `WorkspaceEdit`, and the hover's reference count (`px.showReferences`) and its Examples Wiki link (`px.showExamplesWiki`) are dropped rather than rendered unclickable.
+- File watching is the server's job unless you claim it: it registers `workspace/didChangeWatchedFiles` dynamically, so external edits re-index without a restart. Index health goes to `window/logMessage` either way.
+
+Nothing has to be configured for any of this. Do **not** declare the `client` capability flags, they are how the VS Code client announces itself.
+
+What stays VS Code only: tiger diagnostics, the webview UIs (Project dashboard, event graph, event simulator, GUI widget tree, [[GUI Editor]], [[Examples Wiki]], mod report) and the DDS texture previews.
 
 ## Install
 
@@ -34,13 +46,13 @@ EU5 is the trap here: its content lives under a load-stage folder (`in_game/`, `
 
 **3. The game.** The server serves **one game per instance** and there is **no auto-detection outside VS Code**: set `gameId` explicitly to `"ck3"` (the default), `"vic3"` or `"eu5"`. `gamePath` and `logsPath` then describe that game, and Vic3 and EU5 write their `script_docs` to `docs/`, not `logs/`. See [[Supported Games]].
 
-Initialization options mirror the VS Code settings: `gameId`, `gamePath`, `logsPath`, `locLanguage`, `parentPaths`, `diagnosticsIgnore`, `diagnosticsIgnorePatterns`, `scopeInlayHints`. The full settings shape with every field explained is in the [[Protocol Reference]].
+Initialization options mirror the VS Code settings: `gameId`, `gamePath`, `logsPath`, `locLanguage`, `parentPaths`, `diagnosticsIgnore`, `diagnosticsIgnorePatterns`, `scopeInlayHints`, `hoverDetail`, `calendar`. The full settings shape with every field explained is in the [[Protocol Reference]].
 
 ## Neovim, copy-paste (0.11+)
 
 Verified hands-on against neovim 0.12 on a real mod; the committed parity harness in `scripts/nvim-parity/` re-checks it before releases.
 
-**1. Filetypes** — teach neovim which files are which (anchor the patterns to your mod folders if the generic ones are too broad):
+**1. Filetypes.** Teach neovim which files are which (anchor the patterns to your mod folders if the generic ones are too broad):
 
 ```lua
 vim.filetype.add({
@@ -58,7 +70,7 @@ vim.filetype.add({
 
 (If a builtin pattern wins over one of these, move the rules to `after/ftdetect/paradox.lua`. The patterns are suffix matches, so they also catch EU5's `in_game/common/...` layout.)
 
-**2. The server** — with the npm install the `cmd` is just the bin; adjust paths and the game id:
+**2. The server.** With the npm install the `cmd` is just the bin; adjust paths and the game id:
 
 ```lua
 vim.lsp.config("px_lsp", {
@@ -83,7 +95,7 @@ vim.lsp.enable("px_lsp")
 
 Do **not** set the `client` capability flags: they are how the VS Code client announces itself, and declaring none of them gives the plain-client behavior described above. On neovim 0.10, use `require("lspconfig.configs")` with the same `cmd`/`init_options` and `root_dir = require("lspconfig.util").root_pattern("descriptor.mod", ".metadata")`.
 
-**Failure modes to recognize:** a file with no diagnostics, no highlighting and an empty completion popup is almost always a filetype problem — check `:set filetype?` first, a `.txt` that stayed `text` never reaches the server. If `root_markers` never match, the server falls back to the first workspace folder and mod-scoped features stay silent. `:LspLog` carries the server's self-diagnosis lines (resolved data folder, token and definition counts).
+**Failure modes to recognize:** a file with no diagnostics, no highlighting and an empty completion popup is almost always a filetype problem. Check `:set filetype?` first, a `.txt` that stayed `text` never reaches the server. If `root_markers` never match, the server falls back to the first workspace folder and mod-scoped features stay silent. `:LspLog` carries the server's self-diagnosis lines (resolved data folder, token and definition counts).
 
 ## Dump your own game data
 
@@ -97,5 +109,6 @@ Wiring the server into a mod manager or a custom editor is a supported, document
 
 - [[Embedding]] covers the process contract, the initialization options an application should send, and URI and document-sync conventions, with a runnable quickstart on [[npm Packages]].
 - The [[Protocol Reference]] is the method-by-method reference for the custom `paradox/*` requests beyond standard LSP: the mod overview, the event graph and event detail, GUI layout and the `paradox/guiSourceEdit` writer, scope inference. A plain editor client can ignore all of them.
+- A host that cannot spawn a process at all, a web page, imports `@px-lsp/server/browser` instead: completion, hover, diagnostics and scope inference against one in-memory document, with no JSON-RPC and no filesystem. [[npm Packages]] has the API and the payload sizes, [[Embedding]] has the full contract and the list of what a browser build cannot know.
 
 The npm packages are `@px-lsp/server` (the server, with its bundled per-game data) and `@px-lsp/protocol` (the wire contract, payload types, settings shapes and pure helpers, with zero dependencies and no `vscode` import). [[npm Packages]] has the install, the package layout and a complete, tested embedding example.
