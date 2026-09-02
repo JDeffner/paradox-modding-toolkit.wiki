@@ -45,6 +45,7 @@ Want to work on the toolkit itself? [[Contributing]] covers setup, the developme
 **Reference**
 
 - **[[Configuration]]** - every setting, grouped, plus the default keybindings, the full `# px:ignore` inline-suppression documentation and the diagnostic-code list.
+- **[[Steam Workshop Error Codes]]** - every Steam result code a Workshop upload can fail with, what each one means, and the ones you meet uploading without the toolkit.
 - **[[Multi Mod and Translation]]** - working on many mods at once, submods and compatibility patches, translating another mod, and the optional per-mod workspace files.
 - **[[Outside VS Code]]** - running the language server standalone from neovim, Zed, Helix, or embedding it in your own application.
 - **[[npm Packages]]** - `@px-lsp/server` and `@px-lsp/protocol`: install, package layout, and a tested embedding quickstart.

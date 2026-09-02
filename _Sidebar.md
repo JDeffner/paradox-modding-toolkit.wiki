@@ -22,6 +22,7 @@
 <summary><strong>Reference</strong></summary>
 
 - [[Configuration]]
+- [[Steam Workshop Error Codes]]
 - [[Multi Mod and Translation]]
 - [[Outside VS Code]]
 - [[npm Packages]]

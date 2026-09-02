@@ -127,18 +127,11 @@ Drafts save as you type, to the workshop folder when it exists and to `workshop.
 
 Every result arrives as a normal VS Code notification and a line in the **Paradox Modding Toolkit** output channel: upload done, upload failed, listing pulled, preview skipped. The notification survives switching away from the Workshop tab, and the output channel keeps the raw error next to the readable one.
 
-Steam's own error phrases are accurate but bare, so the toolkit adds what each usually means for a Workshop upload:
+Steam answers a refused upload with a result code, which on its own says nothing useful. The toolkit rewrites the 31 codes an upload can realistically hit into a sentence that says what to do, and keeps the code in parentheses for bug reports:
 
-| Steam says | What it usually is |
-|---|---|
-| limit exceeded | The description passed Steam's 8000-character cap (titles cap at 128) |
-| access denied, insufficient privilege | The logged-in account does not own this item. A linked item id must belong to the account Steam is signed into |
-| user not logged on | Steam is not signed in |
-| file was not found | A path Steam was given does not exist. Re-check the preview image and the mod's content |
-| parameter is invalid | Often a malformed tag or visibility value. Check the descriptor's `tags` block |
-| request is a duplicate | Steam already processed an identical update. Refresh the panel before retrying |
-| operation timed out, no connection | Steam did not answer. Usually transient, retry |
-| generic failure | Steam's catch-all. Retry once, then check the item on its Workshop page |
+> Paradox Modding Toolkit: Workshop upload failed - a field is over Steam's limit. The description caps at 8000 characters and the title at 128 (SubmitItemUpdate: k_EResultLimitExceeded)
+
+Three codes account for most failures. `k_EResultAccessDenied` means the signed-in account does not own this item, `k_EResultLimitExceeded` is nearly always the description, and `k_EResultFileNotFound` is nearly always the preview image. [[Steam Workshop Error Codes]] has the full table with the numbers, the codes the toolkit does not explain, and the failures Steam reports before an upload is even submitted.
 
 `Steam init failed` means the client is not reachable at all: start Steam and sign into an account that owns the game.
 
@@ -148,6 +141,7 @@ The descriptor's `picture=` must be a **bare file name in the mod root**, which 
 
 ## Related
 
+- [[Steam Workshop Error Codes]] for every `k_EResult` an upload can come back with, and what to do about each.
 - [[Getting Started]] for the mod projects layout that puts `workshop/` next to `mod/`.
 - [[Configuration]] for `px.workshop.dir`, `px.workshop.changelog` and `px.modProjectsDir` in the full settings list.
 - [[Multi Mod and Translation]] for the localization work that feeds the suggested translation languages.
