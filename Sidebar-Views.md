@@ -14,18 +14,33 @@ The panel at the top of the container, and the first thing to look at. Everythin
 
 **Header.** Names the active game with an "auto-detected" or "set manually" badge. Click it to open the extension's settings with the Workspace scope selected, which is where `px.gameId` lives when detection guessed wrong.
 
+![The panel header naming Crusader Kings III with an "auto-detected" chip, and the tooltip saying it is the game this workspace mods](images/project-detected-game.png)
+
 **Workspace Mods.** Every mod in the workspace as a row with two controls: a **focus dot** (pin the sidebar views to this mod, or leave "Follow active editor" selected) and an **index switch** (turn indexing off for a mod you are not working on, backed by `px.excludedMods`). The focus dots only appear once two or more mods are indexed, since with one mod there is nothing to choose. If the folder has no mod descriptor, the empty state offers **Create descriptor.mod** rather than a dead end.
 
-Then four launcher sections, in this order:
+![Four workspace mods under a "Follow active editor" row, each with a focus radio and an index switch, one dimmed because its indexing is switched off](images/project-workspace-mods.png)
 
-- **View** - Event Graph, Examples Wiki, Wiki, Mod Report, Simulate Event, GUI Widget Tree, GUI Editor, Convert Image to DDS, and on the games that have coats of arms the Flag Builder. The **Wiki** row is the toolkit's own reference shelf: the image guidelines and every diagnostic code's explanation as pages, searchable by title and body, with the Format Docs and the [[Examples Wiki]] linked from it.
+Then five launcher sections, in this order:
+
+- **View** - Event Graph, Simulate Event, GUI Widget Tree, GUI Editor, Convert Image to DDS, and on the games that have coats of arms the Flag Builder.
 - **Share** - the Steam Workshop panel and a shortcut to the mod's Workshop page in the browser. See [[Steam Workshop]].
 - **Create** - **New Mod...** (a mod with its descriptor, recommended into the mod projects layout, see [[Getting Started]]) and **New Content...** (an event, decision, trait and so on, scaffolded into the right folder with its localization keys).
+- **Info** - Join the Discord, the **Wiki** hub (the image guidelines, every diagnostic code's explanation and the mod report as pages, with the Format Docs and the [[Examples Wiki]] one card away), Credits, and the Examples Wiki itself.
 - **Test & Troubleshoot** - the tiger commands you reach for occasionally: Create Tiger Baseline, Find Unused Definitions, Generate the tiger config (`ck3-tiger.conf`, `vic3-tiger.conf`), Update the binary. A **Clear Game Problems (N)** row joins them while the error.log watcher has left something to clear. Running tiger itself is the status-bar item, not a row here, and on EU5, which has no tiger, the section holds nothing but that Clear row.
+
+![The View group: Event Graph, Simulate Event, GUI Widget Tree and GUI Editor](images/project-view-group.png)
+
+![The Info group: Join the Discord, Wiki, Credits and Examples Wiki](images/project-info-group.png)
+
+![The Test & Troubleshoot group: Create Tiger Baseline, Find Unused Definitions, Generate ck3-tiger.conf and Update ck3-tiger](images/project-test-troubleshoot-group.png)
 
 Rows you never use go away with **Paradox: Customize Project Panel Rows**, and every row explains itself in a hover tooltip.
 
+![The "Customize the Project panel rows" quick pick, opened from the panel's ... menu, with a checkbox and a command id per row](images/project-panel-customize-rows.png)
+
 **Toggles.** Live switches for the tiger new-problems-only filter (hidden for games with no tiger), the game error.log watcher (greyed out until the logs folder is known), vanilla diagnostics and scope inlay hints.
+
+![The Toggles group: tiger new problems only, watch game error.log, diagnose vanilla files, and scope inlay hints](images/project-toggles.png)
 
 **Paths.** What the extension is *actually* using, which is the question the settings UI cannot answer: an auto-detected value looks exactly like an empty setting there. Each row names a folder or binary, the value in use, and where it came from.
 
@@ -40,7 +55,9 @@ Rows you never use go away with **Paradox: Customize Project Panel Rows**, and e
 
 "detected" means Steam, your Documents folder or the workspace answered; "downloaded" is the tiger copy the extension manages; "default" is `../workshop` resolved against the mod. The Tiger row only appears for games a tiger exists for. Click any row to browse for a new value (a file picker for the tiger binary, a folder picker otherwise), and the setting is written for you.
 
-**Footer.** A quiet **Join the Discord** button. The view's own title bar has a button for this extension's keyboard shortcuts, and its `...` menu holds **Extension Settings** (Workspace scope) and **Customize Project Panel Rows**.
+![The Paths group listing the game, script_docs logs, mod, mod projects, Workshop listing and tiger paths, each with a detected, set, default or downloaded chip and its path](images/project-paths.png)
+
+**Footer.** A quiet **Join the Discord** button. The view's own title bar has a button for this extension's keyboard shortcuts (the Keyboard Shortcuts editor filtered to the extension, see [[Configuration]]), and its `...` menu holds **Extension Settings** (Workspace scope) and **Customize Project Panel Rows**.
 
 ## Mod Overview
 

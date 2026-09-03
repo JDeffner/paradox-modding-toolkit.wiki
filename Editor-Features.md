@@ -83,6 +83,15 @@ Nothing is simulated that the files do not say: a reference to an event that is 
 
 - **Paradox: New Content (event, decision, …)** scaffolds events, decisions, interactions and on_action hooks that are correct by construction: right folder, BOM'd loc stubs, namespace declared, and on_action hooks written as appends (never overwriting a vanilla on_action).
 - **Paradox: Launch Game (debug mode)** starts the game, and **Paradox: Toggle error.log Watcher** streams script errors from the running game into the editor as squiggles as they happen, including the multi-line `Script system error!` blocks (the `Error:` line becomes the message, the location line supplies file and line). **Paradox: Clear Game Problems (error.log)** clears them when you are done.
+
+  Launching also sits on the **Run button** in the editor title of a script file. Its dropdown holds **Run Code**, **Launch Game (debug mode)**, **Launch Map Editor** and **Launch with Options…**.
+
+  ![The editor-title Run button dropdown: Run Code, Launch Game (debug mode), Launch Map Editor and Launch with Options](images/run-button-menu.png)
+
+  **Launch with Options…** opens a quick pick of the game's presets, each showing the flags it passes: debug mode, the Map Editor, Continue Last Save, Skip to 1066 Lobby, Benchmark, plain vanilla, and **Custom options…** to type the flags yourself.
+
+  ![The Launch with Options quick pick: debug mode, Map Editor, Continue Last Save, Skip to 1066 Lobby, Benchmark, vanilla and Custom options, each with its flags](images/launch-options-picker.png)
+
 - **Translation:** scaffold a whole language with **Paradox Localization: Add Language (scaffold files)**, then work through it with the coverage-driven **Translate Missing Keys (one by one)** loop. To translate someone else's mod, **New Translation Mod** (see [[Multi Mod and Translation]]).
 - **Paradox: Show Dependencies of Definition at Cursor** lists what references a definition and what it references.
 - **Paradox: Open Format Docs (.info) for This File** opens Paradox's own folder schema doc for whatever you are editing, side by side (CK3 only, the other games ship no `.info` docs).
@@ -95,6 +104,14 @@ Nothing is simulated that the files do not say: a reference to an event that is 
 ## Color picker
 
 Every `rgb { }`, `hsv { }`, `hsv360 { }`, `hex { }` and `color = { }` value in script and `.gui` files gets a swatch. Click it for the color picker, click the label to cycle formats. The conversions are measured against vanilla: Jomini `hsv` hue runs 0..1, not 0..360, which other tools get wrong. It ships over standard LSP, so it works in every editor, not just VS Code.
+
+## BBCode descriptions
+
+A Steam Workshop description is written as BBCode. `.bbcode` files get their own language mode with syntax highlighting and their own file icon, and a preview that opens to the side, so the text reads as it will be rendered while you write it.
+
+![A description.bbcode file with syntax highlighting and the BBCode preview open to the side](images/bbcode-preview-side-by-side.png)
+
+Where the file lives is on [[Multi Mod and Translation]].
 
 ## Snippets, formatter, and inline suppression
 

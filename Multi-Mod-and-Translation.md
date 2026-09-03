@@ -59,6 +59,16 @@ All three launchers live on that view's title bar: Add Language and Translate Mi
 
 To add a language to *your own* mod instead, use **Paradox Localization: Add Language (scaffold files)**.
 
+## The Workshop listing as files
+
+A mod's Steam Workshop listing is kept as files, so it edits and diffs like the rest of the mod. The default location is `<mod>/.px-toolkit/workshop` (the setting is `px.workshop.dir`). It holds `description.bbcode`, a `translations/` folder with one folder per language, a `previews/` folder for the preview images, `dependencies.json` for required DLC and items, and a `changelog/` folder for the changenotes.
+
+![The Explorer tree of a mod: .px-toolkit/workshop with changelog, previews and translations folders plus dependencies.json and description.bbcode, and .pxignore, descriptor.mod and thumbnail.png at the mod root](images/workshop-listing-folder.png)
+
+Next to it at the mod root sits `.pxignore`: the list of what a toolkit upload leaves out of the mod folder, in gitignore syntax. Its header comment says so, and that it applies to toolkit uploads only. The default file is grouped into version control, editors and agents, tooling, and operating system noise.
+
+![A .pxignore file: a header comment about the gitignore syntax and toolkit-only uploads, then the version control, editors and agents, tooling and operating system noise sections](images/pxignore-example.png)
+
 ## Workspace files (optional, in `<mod>/.ck3modding/`)
 
 The folder name follows the game: `.ck3modding/` for CK3, `.vic3modding/` for Victoria 3, `.eu5modding/` for EU5.

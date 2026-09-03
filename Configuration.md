@@ -112,6 +112,10 @@ Twelve chords are bound out of the box, all rebindable like any VS Code shortcut
 
 `Ctrl+Alt+<letter>` is AltGr on many European layouts (AltGr+L types `ł`, AltGr+O types `ó`), which is why the set stays small and avoids the letters that produce characters you type often. Everything else keeps its button and palette entry. The two BBCode chords deliberately match VS Code's Markdown preview keys and only apply inside a `.bbcode` file.
 
+To see and rebind the rest, open the Keyboard Shortcuts editor filtered to `@ext:jdeffner.px-toolkit`. The keyboard icon in the Project panel title opens it that way.
+
+![The Keyboard Shortcuts editor filtered to @ext:jdeffner.px-toolkit, listing every Paradox command with its default binding](images/keyboard-shortcuts.png)
+
 ## Inline diagnostic suppression
 
 To silence a diagnostic on a single line without changing any setting, use a comment:

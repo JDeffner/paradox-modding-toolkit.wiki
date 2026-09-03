@@ -70,7 +70,11 @@ Inside an `.info` doc, another title-bar button lists the vanilla files in the s
 
 **Show Examples Wiki** opens a searchable browser over everything the toolkit knows from your game: triggers, effects, event targets, modifiers, datafunctions, data types, and your own variables and lists, ranked by how often vanilla actually uses them. An article shows the engine's own docs, the observed arguments, and real vanilla example sites with the surrounding lines inline, one click from the file itself. Articles cross-link: a scope article lists everything usable from that scope, a datafunction links its return type, and a variable article shows where it is set and where it is read. See [[Examples Wiki]].
 
+![The Examples Wiki searching for "faith": category tabs, ranked results with usage counts, and the faith event-target article listing triggers and effects in faith scope](images/examples-wiki.png)
+
 The Project panel's **Wiki** row opens the same knowledge as a hub: the image guidelines, every diagnostic code's explanation page, and launchers for the Examples Wiki and the format docs, all searchable by title and body text.
+
+![The wiki front page: a Contents sidebar and six cards for Examples Wiki, Format Docs, Image Guidelines, Diagnostics, Mod Report and Credits](images/wiki-hub.png)
 
 ## Publish to the Steam Workshop
 
