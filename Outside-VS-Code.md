@@ -112,24 +112,3 @@ Wiring the server into a mod manager or a custom editor is a supported, document
 - A host that cannot spawn a process at all, a web page, imports `@px-lsp/server/browser` instead: completion, hover, diagnostics and scope inference against one in-memory document, with no JSON-RPC and no filesystem. [[npm Packages]] has the API and the payload sizes, [[Embedding]] has the full contract and the list of what a browser build cannot know.
 
 The npm packages are `@px-lsp/server` (the server, with its bundled per-game data) and `@px-lsp/protocol` (the wire contract, payload types, settings shapes and pure helpers, with zero dependencies and no `vscode` import). [[npm Packages]] has the install, the package layout and a complete, tested embedding example.
-## In a browser
-
-`@px-lsp/server/browser` is a second entry point for hosts that cannot spawn a process: the same parser, schema and token tables as a plain library, against one in-memory document. No child process, no JSON-RPC, no workspace scan, no filesystem.
-
-```ts
-import { createBrowserLanguageService } from "@px-lsp/server/browser";
-
-const service = createBrowserLanguageService({
-  tokens: await (await fetch("/px/tokens.json")).json(),
-});
-const doc = service.openDocument("events/tutorial.txt", text);
-doc.diagnostics();
-doc.completions(offset);
-doc.hover(offset);
-```
-
-You get completion, hover, diagnostics and scope inference. The token tables ship prebaked under `@px-lsp/server/browser-data/<gameId>/`, split so a page answers completions and diagnostics from 225 KB brotli and can fetch the hover prose later, or never.
-
-It has one file: the one you opened. There is no workspace index, so references to definitions in other files do not resolve, and the unknown-reference diagnostics are omitted rather than guessed. `.gui` layout, DDS and `[ ... ]` datafunctions are not available either. The service reports all of this on `capabilities`, so a host can say so rather than imply the fidelity of the editor. Definitions in the open document do resolve.
-
-The full contract, the payload sizes and the exact list of what a browser build cannot know are in the "In a browser, with no process at all" section of [`docs/EMBEDDING.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/EMBEDDING.md).
