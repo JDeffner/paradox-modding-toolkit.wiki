@@ -13,7 +13,8 @@ The toolkit covers three Jomini-engine games. CK3 is the game it grew up on and 
 | Sidebar views, event graph, event simulator, mod report, coverage | yes | yes | yes |
 | `.gui` language support and Widget Tree | yes | yes | yes |
 | `.gui` visual editor (drag, resize, inspector writes) | yes | yes (since 0.3.1) | no |
-| Flag Builder (visual coat-of-arms editor) | no | yes | yes |
+| Coat-of-arms editor | Coat of Arms Designer | Flag Builder | Flag Builder |
+| [[Content Creators]] (trait, legacy, culture, tradition, dynasty tree) | yes | no | no |
 | [[Running the Game]] (Run button, `paradox-game` configs) | yes | yes | yes |
 | Launch presets beyond debug mode and vanilla | Map Editor, Continue Last Save, Skip to 1066 Lobby, Benchmark | Map Editor, Continue Last Save | none |
 | [[Steam Workshop]] panel and publishing | yes | yes | yes |
@@ -87,13 +88,13 @@ The **[[Flag Builder]]** is enabled for EU5 too, stage roots included. EU5 launc
 
 **No eu5-tiger exists** (amtep/tiger covers ck3, vic3 and imperator), so tiger integration is absent for EU5 and the toolkit says so instead of pretending.
 
-**Fixing a gap without waiting for a release:** drop a `<mod>/.eu5modding/schema.json` overlay in your mod (see [[Multi Mod and Translation]]), and please file a **Schema gap** issue so the table improves for everyone.
+**Fixing a gap without waiting for a release:** drop a `<mod>/.px-toolkit/schema.json` overlay in your mod (see [[Multi Mod and Translation]]), and please file a **Schema gap** issue so the table improves for everyone.
 
 ## What the descriptor shape decides
 
 CK3 mods carry a `descriptor.mod`; Victoria 3 and EU5 mods carry `.metadata/metadata.json`. Two features branch on that difference rather than on the game name.
 
-**Where a published Workshop id is stored.** Uploading from the [[Steam Workshop]] panel writes the id back where each game's own tooling looks for it: `remote_file_id` in `descriptor.mod` on CK3, and `<configDir>/workshop.json` on Victoria 3 and EU5, whose `metadata.json` has no field for it. Publishing itself works the same on all three, through the running Steam client.
+**Where a published Workshop id is stored.** Uploading from the [[Steam Workshop]] panel writes the id back where each game's own tooling looks for it: `remote_file_id` in `descriptor.mod` on CK3, and `.px-toolkit/workshop.json` on Victoria 3 and EU5, whose `metadata.json` has no field for it. Publishing itself works the same on all three, through the running Steam client.
 
 **How New Mod links a mod project into the game.** In the mod projects layout the mod content lives in `<project>/mod`, and the game finds it through a link in its own mod folder: a small `<name>.mod` path file on CK3, a directory link (a junction on Windows, no admin rights needed) on Victoria 3 and EU5.
 
@@ -105,11 +106,11 @@ The [[Custom Calendars]] editor features (inlay hints, hover, **Paradox: Insert 
 
 | | config folder | tiger conf | structural diagnostic source | error.log source |
 |---|---|---|---|---|
-| CK3 | `.ck3modding/` | `ck3-tiger.conf` | `ck3-script` | `ck3-game` |
-| Victoria 3 | `.vic3modding/` | `vic3-tiger.conf` | `vic3-script` | `vic3-game` |
-| EU5 | `.eu5modding/` | none | `eu5-script` | `eu5-game` |
+| CK3 | `.px-toolkit/` | `.px-toolkit/ck3-tiger.conf` | `ck3-script` | `ck3-game` |
+| Victoria 3 | `.px-toolkit/` | `.px-toolkit/vic3-tiger.conf` | `vic3-script` | `vic3-game` |
+| EU5 | `.px-toolkit/` | none | `eu5-script` | `eu5-game` |
 
-Descriptor checks use the source `px-descriptor` in every game.
+The config folder is the same on every game since 0.4.0; the per-game `.ck3modding/`, `.vic3modding/` and `.eu5modding/` folders are still read and are renamed on the first write ([[Upgrading]]). Descriptor checks use the source `px-descriptor` in every game.
 
 ## Not supported
 

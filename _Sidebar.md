@@ -8,6 +8,7 @@
 - [[Editor Features]]
 - [[Examples Wiki]]
 - [[Sidebar Views]]
+- [[Content Creators]]
 - [[GUI Editor]]
 - [[Event Graph]]
 - [[Flag Builder]]

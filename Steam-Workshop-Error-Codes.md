@@ -98,7 +98,9 @@ This one is not an upload failure at all. It means the Steam client was not reac
 
 ## What the toolkit tells you
 
-Every Workshop result is a VS Code notification and a line in the output channel, so it survives switching away from the panel.
+A failed upload and the upload result open as dialogs, so the full advice is readable in one piece. Everything else is a VS Code notification, and every result is a line in the output channel too, so it survives switching away from the panel.
+
+The sentences are keyed on the `EResult` **name** Steam returns, not on the prose of the message. A code the table does not cover still arrives with its name and the call that failed, followed by the fallback sentence.
 
 - **Errors:** upload failed, item creation failed, pulling the listing failed, and the three local ones (writing the descriptor, writing the tags, setting the preview). Steam failures pass through the table above; local ones carry the file error.
 - **Blocked before Steam is called:** the mod has no descriptor, or the descriptor has no `name=`.
@@ -113,6 +115,7 @@ The numbers themselves come from the Steamworks SDK, through the generated enum 
 
 ## Related
 
+- The same table inside VS Code: the **Steam Error Codes** page of the Wiki hub, next to the Steam BBCode page ([[Examples Wiki]]).
 - [[Steam Workshop]] for the panel itself: publishing, the listing files, translations and changenotes.
 - [[Configuration]] for `px.workshop.dir` and the rest of the Workshop settings.
 - [[Supported Games]] for where each game stores the item id.

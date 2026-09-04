@@ -28,8 +28,8 @@ Every workspace folder that is a mod of the active game is detected and indexed 
 | Setting | Type / default | Meaning |
 |---|---|---|
 | `px.modPath` | string, empty | A mod folder that is **not** part of the workspace. Usually leave it empty. Features follow the file you are editing, and the sidebar views follow it too (or a mod you pin with **Paradox: Pick Focus Mod**). |
-| `px.modProjectsDir` | string, empty | The folder holding your mod projects, which is the recommended layout. Each mod gets a subfolder there, with the mod content in `<project>/mod` and the Workshop listing in `<project>/workshop`, so git history and notes sit next to the mod instead of inside what gets uploaded. The game finds the mod through a link in its own mod folder (a `<name>.mod` path file, or a folder link for the metadata games). **Paradox: New Mod** asks for this folder the first time. |
-| `px.parentMods` | array of paths, `[]` | Read-only dependency mods (absolute paths, load order, base first) for submods and compatibility patches. Their definitions resolve in completion, hover and navigation, but they are never validated or edited. Do not list mods you edit; open those as workspace folders instead. A shareable per-mod alternative is `<mod>/.ck3modding/playset.json` with `{ "parents": ["path/to/parent"] }`. |
+| `px.modProjectsDir` | string, empty | The folder holding your mod projects, the layout that keeps git history, notes and the Workshop listing outside the mod folder. Each mod gets a subfolder there, with the mod content in `<project>/mod` and the Workshop listing in `<project>/workshop`, so git history and notes sit next to the mod instead of inside what gets uploaded. The game finds the mod through a link in its own mod folder (a `<name>.mod` path file, or a folder link for the metadata games). **Paradox: New Mod** offers this layout and the default one, where the mod sits in the game's own mod folder; it asks for this folder the first time you pick the projects layout. |
+| `px.parentMods` | array of paths, `[]` | Read-only dependency mods (absolute paths, load order, base first) for submods and compatibility patches. Their definitions resolve in completion, hover and navigation, but they are never validated or edited. Do not list mods you edit; open those as workspace folders instead. A shareable per-mod alternative is `<mod>/.px-toolkit/playset.json` with `{ "parents": ["path/to/parent"] }`. |
 | `px.excludedMods` | array of paths, `[]` | Workspace mod folders to skip entirely: no indexing, completion, hover, navigation, diagnostics or views. Easiest via the per-mod switches in the Project view, or **Paradox: Exclude Workspace Mods from Indexing**, which shows a checklist of the detected mods. |
 | `px.locLanguage` | string, `english` | Localization language to index and display (matches `l_<language>` yml files), e.g. `english`, `french`, `german`. |
 
@@ -49,17 +49,20 @@ Every workspace folder that is a mod of the active game is detected and indexed 
 |---|---|---|
 | `px.hover.detail` | enum, `standard` | How much a hover shows. `compact` is head, facts and provenance only: no prose, no example, one meaning. `standard` shows everything with caps at 3 meanings, 3 example lines and 2 doc paragraphs. `full` lifts the example cap, lists every distinct meaning and always shows the scope chain. Nothing is hidden permanently: longer examples and extra meanings stay reachable from the disclosure inside the hover. |
 | `px.scopeInlayHints` | boolean, `false` | Show the inferred scope (e.g. `character`) after scope-changing block openers like `every_vassal = {`. Best-effort inference, display only. |
-| `px.calendar` | object, none | Custom era calendar for total-conversion mods. See [[Custom Calendars]] and the section below. |
+| `px.calendar` | object, none | Custom era calendar for total-conversion mods, and the fallback for a mod with no calendar file of its own. See [[Custom Calendars]] and the section below. |
 | `px.enableForWorkspace` | boolean, `true` | Escape hatch: set it to `false` to stop this workspace's txt/yml files from being switched to the Paradox language modes. |
 | `px.sidebar.hidden` | array of command ids, `[]` | Rows to hide from the Project panel, e.g. `px.imageGuidelines`. A group whose rows are all hidden disappears with them. Easiest via **Paradox: Customize Project Panel Rows**, a checklist of every row. Because the list holds what you hid rather than what you keep, rows added by a later version always show up. See [[Sidebar Views]]. |
-| `px.workshop.dir` | string, `../workshop` | Where a mod's Steam Workshop listing lives as files. See the section below and [[Steam Workshop]]. |
+| `px.workshop.dir` | string, empty | Where a mod's Steam Workshop listing lives as files. Empty resolves to `.px-toolkit/workshop` inside the mod, or to an existing `workshop` folder next to it. See the section below and [[Steam Workshop]]. |
 | `px.workshop.changelog` | string, `changelog` | Where the Workshop panel looks for changenotes. See the section below. |
+| `px.coaLibraryDir` | string, empty | Folder where the Coat of Arms Designer stores designs as script files, outside any mod, so a design survives the mod it was drawn for. Empty means `Documents/Paradox Interactive/<game folder>/px-toolkit/coat_of_arms`; the folder is created on the first save, and the designer's folder button writes this setting from a picker. Each file holds one `NAME = { … }` definition, the same text the designer's copy button puts on the clipboard. See [[Content Creators]]. |
 | `px.trace.server` | enum, `off` | `off`, `messages` or `verbose`. Traces the LSP conversation for bug reports. |
 | `px.trace.perf` | boolean, `false` | Log how long the server spends on each request, file rescan, index change and indexing phase to the *Paradox Modding Toolkit* output channel. Turn it on when reporting a slow save or slow completion, then paste the `perf …` lines into the report. |
 
-### px.calendar and where it must live
+### The calendar: the file first, the setting as fallback
 
-The calendar maps script years onto your mod's own eras, so `3000.1.1` reads as `1000 BC` in inlay hints and hovers, and it enables **Paradox: Insert Date**:
+A mod declares its own display calendar in `<mod>/.px-toolkit/calendar.json`, which **Paradox: Declare Calendar (Display Calendar)** writes as an editable example. That file wins over `px.calendar`, is committed with the mod, and is read wherever the mod is opened, so a multi-mod window shows each mod's own dates and a bare LSP client needs no settings plumbing: the server reads the file itself. The file is validated against a schema as you edit it, and a date hover names which of the two the rule came from.
+
+`px.calendar` is the fallback for a mod that has no such file. Same shape either way:
 
 ```json
 "px.calendar": { "epoch": 4000, "after": "AD", "before": "BC" }
@@ -67,17 +70,15 @@ The calendar maps script years onto your mod's own eras, so `3000.1.1` reads as 
 
 `epoch` is the script year displayed as year 1 of the later era, `after` labels years from the epoch on, `before` labels the years underneath it (omit `before` for a single-era calendar, and give the two eras different labels). An optional `months` array replaces the standard twelve with your own distinct names and day counts: `[{ "name": "Narvinye", "days": 30 }, …]`. **Paradox: Generate Calendar Localization** writes the matching game-side loc, era math plus date-format overrides, into the mod.
 
-The setting is **window-scoped**, which decides where it goes. VS Code reads a `.vscode/settings.json` only when that exact folder is the one you opened, so a calendar declared inside a mod subfolder (`<project>/mod/.vscode/settings.json`) is ignored and every calendar feature silently stays off. Put it in the settings of the folder you open, or in the `.code-workspace` file, and commit it so your collaborators get it.
-
-When the toolkit finds such a stray calendar it warns once per workspace, with a **Use This Calendar** button that copies the value into the opened folder's workspace settings, and an **Open Settings File** button that shows you the ignored file.
+The setting is **window-scoped**, which decides where it goes. VS Code reads a `.vscode/settings.json` only when that exact folder is the one you opened, so a calendar declared inside a mod subfolder (`<project>/mod/.vscode/settings.json`) is ignored and every calendar feature silently stays off. When the toolkit finds such a stray declaration it warns once per workspace and offers **Move Into Mod**, which writes the calendar file where it counts, alongside a button that opens the ignored settings file.
 
 ### The Workshop listing folder
 
-`px.workshop.dir` resolves against the mod's content folder, so the default `../workshop` puts the listing next to the mod rather than inside it: exactly the `<project>/mod` plus `<project>/workshop` layout that `px.modProjectsDir` creates. Absolute paths work too.
+`px.workshop.dir` resolves against the mod's content folder (absolute paths work too). Left empty it resolves to `.px-toolkit/workshop` inside the mod, which a toolkit upload leaves out, or to an existing `workshop` folder next to the mod, which is the `<project>/mod` plus `<project>/workshop` layout `px.modProjectsDir` creates.
 
-While that folder exists it is the canonical store the Workshop panel reads and writes: `description.bbcode`, one `<language>/title.txt` and `<language>/description.bbcode` pair per translation, and `item.json`. Without it, drafts stay in the mod's `workshop.json`. The upload never ships the folder, even when it sits inside the mod.
+The folder is the store the Workshop panel reads and writes: `description.bbcode`, `item.json`, `dependencies.json`, one `translations/<language>/` folder per translation with its `title.txt` and `description.bbcode`, and `previews/` for the gallery. Without it, drafts stay in the mod's `workshop.json`, and **Edit file** in the panel creates the folder from those drafts. **Paradox: Move Workshop Listing** moves it between the two layouts.
 
-One trap: if your mods live directly in the game's Documents mod folder, every one of them resolves the default to the same `mod/workshop` and the listings overwrite each other. The panel warns before creating a folder there. Move to the projects layout, or point `px.workshop.dir` somewhere else per mod.
+One trap in the sibling layout: if your mods live directly in the game's Documents mod folder, every one of them resolves `../workshop` to the same path and the listings overwrite each other. The panel warns before creating a folder there.
 
 `px.workshop.changelog` resolves against the workshop folder (absolute paths work too) and accepts three shapes:
 
@@ -85,7 +86,13 @@ One trap: if your mods live directly in the game's Documents mod folder, every o
 - **A single file with headlines**: the section under the headline containing the version, so `## 1.2.0` in Markdown or `[h2]1.2.0[/h2]` in BBCode.
 - **A single file without headlines**: the whole file.
 
-Markdown is converted to Steam BBCode on the way up. See [[Steam Workshop]].
+Markdown is converted to Steam BBCode on the way up. The panel's Changenote card offers three sources, Changelog, Last commit and Write, and the one you pick is what uploads. See [[Steam Workshop]].
+
+### The per-mod config folder, `.px-toolkit/`
+
+One folder per mod holds everything the toolkit keeps beside your content, on every game: `playset.json` (parent mods), `schema.json` (folder-to-kind overrides), `calendar.json` (the display calendar), `tiger-baseline.json`, the generated tiger conf (`ck3-tiger.conf`, `vic3-tiger.conf`), the GUI preview values, `workshop.json` and, by default, the `workshop/` listing folder.
+
+It replaces the per-game `.ck3modding/`, `.vic3modding/` and `.eu5modding/` folders. Existing folders keep working and are renamed the first time the toolkit writes to them. A toolkit upload always leaves `.px-toolkit/` out, so your validator settings and listing drafts stay local. See [[Multi Mod and Translation]] for what each file does, and [[Upgrading]] for the rename.
 
 ## Launch configurations
 
@@ -93,7 +100,7 @@ Running the game is configured in `.vscode/launch.json`, not in settings. A `par
 
 ## Default keybindings
 
-Twelve chords are bound out of the box, all rebindable like any VS Code shortcut and all inert outside a Paradox workspace or file type. **Paradox: Keyboard Shortcuts (this extension)**, also a button on the Project view title, opens the Keyboard Shortcuts UI filtered to this extension.
+Thirteen chords are bound out of the box, all rebindable like any VS Code shortcut and all inert outside a Paradox workspace or file type. **Paradox: Keyboard Shortcuts (this extension)**, also a button on the Project view title, opens the Keyboard Shortcuts UI filtered to this extension.
 
 | Key | Command | When |
 |---|---|---|
@@ -107,6 +114,7 @@ Twelve chords are bound out of the box, all rebindable like any VS Code shortcut
 | `Ctrl+Alt+P` | Open GUI Editor | in a `.gui` file |
 | `Ctrl+Alt+W` | Show GUI Widget Tree | in a `.gui` file |
 | `Ctrl+Alt+H` | GUI Tree: Toggle Ancestors / Subtree Focus | in the GUI widget tree |
+| `Ctrl+Alt+I` | Insert Snippet (definition skeleton, block) | in a script file |
 | `Ctrl+Shift+V` | Open BBCode Preview | in a `.bbcode` file |
 | `Ctrl+K V` | Open BBCode Preview to the Side | in a `.bbcode` file |
 

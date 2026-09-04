@@ -6,13 +6,13 @@ Declare the mapping once and the toolkit does the subtraction for you.
 
 ## Declaring the calendar
 
-`px.calendar` in the settings of the folder you open:
+The calendar belongs to the mod, so it lives in the mod: `<mod>/.px-toolkit/calendar.json`. **Paradox: Declare Calendar (Display Calendar)** writes it, seeded from `px.calendar` when you already have one and from a worked example otherwise, and opens it for editing.
 
 ```json
-{
-  "px.calendar": { "epoch": 4000, "after": "AD", "before": "BC" }
-}
+{ "epoch": 4000, "after": "AD", "before": "BC" }
 ```
+
+Commit it with the mod and everyone working on it gets the same dates. One calendar per mod, which is what a multi-mod window needs, and the language server reads the file itself, so a bare LSP client outside VS Code gets the dates with no settings plumbing ([[Outside VS Code]]). While you edit the file, a schema checks it.
 
 `epoch` is the script year that displays as year 1 of the later era. With `epoch: 4000`, script year 4000 reads `1 AD`, 3999 reads `1 BC` and 3000 reads `1000 BC`. There is no year zero.
 
@@ -25,32 +25,28 @@ Declare the mapping once and the toolkit does the subtraction for you.
 
 ```json
 {
-  "px.calendar": {
-    "epoch": 4000,
-    "after": "TA",
-    "months": [
-      { "name": "Narvinye", "days": 30 },
-      { "name": "Nenime", "days": 30 }
-    ]
-  }
+  "epoch": 4000,
+  "after": "TA",
+  "months": [
+    { "name": "Narvinye", "days": 30 },
+    { "name": "Nenime", "days": 30 }
+  ]
 }
 ```
 
 A calendar that does not make sense is ignored rather than half-applied: a missing or non-integer `epoch`, an empty `after`, a `before` that reads the same as `after`, a duplicate month name, or a month with fewer than 1 or more than 999 days. Typed input picks the era by its label and the month by its name, so two labels that collide would resolve to the wrong one.
 
-## Where the setting has to live
+## The setting, and where it has to live
 
-`px.calendar` is window-scoped. VS Code reads it from the folder you actually open, or from your `.code-workspace` file, and nowhere else.
+`px.calendar` is still there as the fallback for a mod with no calendar file, and it takes the same shape. The file wins wherever both exist.
 
-That matters in the mod projects layout, where you often open the project folder and the mod sits one level down. A `px.calendar` in `<project>/mod/.vscode/settings.json` is read by nobody, and every date feature stays quietly off. The toolkit looks for that case once per workspace and warns you when it finds one, with a **Use This Calendar** button that copies the declaration into the workspace settings where it counts, and an **Open Settings File** button that takes you to the stray file.
-
-Commit the setting with the mod. Everyone working on it gets the same dates.
+The setting is window-scoped: VS Code reads it from the folder you actually open, or from your `.code-workspace` file, and nowhere else. That matters in the mod projects layout, where you often open the project folder and the mod sits one level down. A `px.calendar` in `<project>/mod/.vscode/settings.json` is read by nobody, and every date feature stays quietly off. The toolkit looks for that case once per workspace and offers **Move Into Mod**, which writes the declaration to `<mod>/.px-toolkit/calendar.json` where it counts, next to a button that opens the ignored settings file.
 
 ## What you see in the editor
 
 **Inlay hints** follow every date in a script file: `3000.1.1` gets `1000 BC` after it, `3000.3.15` gets `15 March 1000 BC`. The first of January reads as the bare year, which is how start dates read in game. Quoted strings are skipped, so a `"1.12.3"` version number stays a version number, and comment tails are left alone. Script files only: localization, `.gui`, `descriptor.mod` and `_*.info` files get no date hints.
 
-**Hover** a date for the full card: the script form, the display form, and the rule in force (`px.calendar: epoch 4000 (BC / AD), 12 months`). Useful when you inherit a file and want to check which calendar the workspace is on.
+**Hover** a date for the full card: the script form, the display form, and the rule in force, named after where it came from (`.px-toolkit/calendar.json` or the setting). Useful when you inherit a file and want to check which calendar the mod is on.
 
 **Paradox: Insert Date (Display Calendar)** goes the other way. Type the date the way the mod shows it and the command inserts the script date the game logic needs:
 
@@ -68,12 +64,12 @@ The month takes a number or a name, and a unique prefix is enough (`Mar`, `Narv`
 
 ## Making the game show the same calendar
 
-The setting above teaches the editor your calendar. **Paradox: Generate Calendar Localization (Display Calendar)** writes the other half, the loc that makes the game itself display it. Two files land in the mod, named for the language in `px.locLanguage` (`english` by default):
+The declaration above teaches the editor your calendar. **Paradox: Generate Calendar Localization (Display Calendar)** writes the other half, the loc that makes the game itself display it. Two files land in the mod, named for the language in `px.locLanguage` (`english` by default):
 
 - `localization/<lang>/px_calendar_l_<lang>.yml` holds the era math as two new keys, `PX_CAL_YEAR` and `PX_CAL_ERA`, built from the engine's own `Select_int32` and `Subtract_int32` datafunctions.
 - `localization/replace/<lang>/px_calendar_dates_l_<lang>.yml` overrides the engine's date-format keys (`GAME_DATE_STRING`, `GAME_DATE_STRING_SHORT`, `GAME_DATE_STRING_LONG`) with the vanilla formats, routing the raw `$YEAR$` through those two keys. Declare custom `months` and the engine's `CW_DATE_*` month names are overridden here too, long and abbreviated form both.
 
-These are the only calendar files the command touches, and the names are fixed. Change `px.calendar`, run the command again, confirm the overwrite prompt, and both files regenerate in place.
+These are the only calendar files the command touches, and the names are fixed. Change the calendar, run the command again, confirm the overwrite prompt, and both files regenerate in place.
 
 Four things to know before you run it:
 
@@ -82,6 +78,6 @@ Four things to know before you run it:
 - **Custom `days` counts are editor-side only.** They decide which dates the hints and Insert Date accept. The game keeps 31/28/31 and so on.
 - **One language per run.** Other languages your mod ships need the same two files in their own folders. Switch `px.locLanguage` and run again.
 
-The generated files carry a header saying they came from `px.calendar`, because hand-editing them and then regenerating loses the edit.
+The generated files carry a header saying they came from your calendar declaration, because hand-editing them and then regenerating loses the edit.
 
-See [[Configuration]] for `px.calendar` and `px.locLanguage` next to every other setting.
+See [[Configuration]] for `px.calendar`, the `.px-toolkit/` folder and `px.locLanguage` next to every other setting.

@@ -8,7 +8,9 @@ Everything here works across your mod, any read-only parent mods, and the vanill
 
 **Completion that knows the grammar and the scope.** Key positions offer *verbs* (engine triggers / effects / scope targets plus your own scripted effects and triggers, filtered by whether you are in a trigger, an effect, or a script-value math block). Value positions offer *nouns*: `has_trait = ` lists traits, `trigger_event = ` lists events, `on_actions = { }` lists on_actions, loc-valued keys list your mod's loc keys, and prefixes like `scope:`, `var:`, `culture:`, `faith:`, `title:` complete their referents. Items valid in the *current scope* (character vs title vs province, inferred from the block chain) rank first by real-corpus frequency; other-scope items are annotated but never hidden, so you are never blocked by a wrong guess.
 
-**Blocks complete as blocks.** An engine token whose `script_docs` entry carries a usable `usage:` example completes as the whole block that example shows, filled in and ready to tab through: pick `if` and you get `if = { limit = { … } … }` instead of the bare word. That is 679 tokens in CK3 and 265 in Vic3, plus the roughly 700 CK3 keys the folder schema says open a block. Nothing here is inferred. An example that does not close its braces, or that pastes a sibling token's name, produces no template rather than a wrong one.
+**Blocks complete as blocks.** An engine token whose `script_docs` entry carries a usable `usage:` example completes as the whole block that example shows, filled in and ready to tab through: pick `if` and you get `if = { limit = { … } … }` instead of the bare word. That is 718 tokens in CK3 and 265 in Vic3, plus the roughly 700 CK3 keys the folder schema says open a block. Nothing here is inferred. An example that does not close its braces, or that pastes a sibling token's name, produces no template rather than a wrong one.
+
+An example that marks fields `# optional` yields two entries side by side, the required fields and every field: `create_holy_order` and `create_holy_order (all fields)`, 8 of the CK3 templates. Any other comment in an example still drops it, because "# or:" comments enumerate forms that cannot be collapsed into one block.
 
 **Hover docs, merged.** Hover a token to see documentation drawn from your `script_docs` dumps (authoritative, your exact patch) and, on CK3, the bundled wiki lists (so it works before you dump anything), the scopes it supports, the current scope chain at the cursor, and the resolved localization text for a loc key. Hover a `.dds` path and the texture renders inline (see [[DDS and Images]]).
 
@@ -107,7 +109,7 @@ Every `rgb { }`, `hsv { }`, `hsv360 { }`, `hex { }` and `color = { }` value in s
 
 ## BBCode descriptions
 
-A Steam Workshop description is written as BBCode. `.bbcode` files get their own language mode with syntax highlighting and their own file icon, and a preview that opens to the side, so the text reads as it will be rendered while you write it.
+A Steam Workshop description is written as BBCode. `.bbcode` files get their own language mode with syntax highlighting and their own file icon, and a preview that opens to the side, so the text reads as it will be rendered while you write it. The title bar also carries **Edit as Markdown**, which shows the same file converted and converts it back on save, and a question-mark button that opens the Steam BBCode page with every tag Steam renders.
 
 ![A description.bbcode file with syntax highlighting and the BBCode preview open to the side](images/bbcode-preview-side-by-side.png)
 
@@ -115,7 +117,11 @@ Where the file lives is on [[Multi Mod and Translation]].
 
 ## Snippets, formatter, and inline suppression
 
-Snippets cover the common blocks, and a deliberately conservative formatter handles indentation only (it will not reflow your script). To silence a specific diagnostic on one line, drop a `# px:ignore <code>` comment on it (or `# px:ignore-next-line <code>` above it); a bare `# px:ignore` silences the whole line, and a trailing `-- reason` documents why. This works for both the toolkit's structural checks and tiger's reports. Full details and the code list are in [[Configuration]].
+**Skeletons measured from the game.** Typing at the top of a script file offers the skeleton of that folder's definition kind (`new event`, `new decision`: 119 kinds for Crusader Kings III, 93 for Victoria 3), and an empty line inside a definition offers its common child blocks (`option block`). A skeleton is the shape the game's own files write most: the keys present in at least half of the vanilla definitions of that kind, in their usual order, with the most written value or number pre-filled as a tabstop.
+
+**Paradox: Insert Snippet (definition skeleton, block)** (`Ctrl+Alt+I`, or the palette) lists the skeletons together with the engine's own block examples that fit the cursor. Bare LSP clients get the same items as plain text ([[Outside VS Code]]).
+
+A deliberately conservative formatter handles indentation only (it will not reflow your script). To silence a specific diagnostic on one line, drop a `# px:ignore <code>` comment on it (or `# px:ignore-next-line <code>` above it); a bare `# px:ignore` silences the whole line, and a trailing `-- reason` documents why. This works for both the toolkit's structural checks and tiger's reports. Full details and the code list are in [[Configuration]].
 
 ## GUI and data-binding
 

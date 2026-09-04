@@ -13,7 +13,7 @@ Works for all three games. The query box at the top takes an event id (`namespac
 A few more conventions the picture uses:
 
 - **A cycle draws as a return arc**, not a forward step, so "event A eventually re-fires event A" reads as the loop it is.
-- **Cards with no connections** sit in their own grid to the left of the flow, out of the way.
+- **Cards with no connections** are left out by default (see **Connected only** below). Switch that off and they sit in their own grid to the left of the flow, out of the way.
 - **Namespaces group into horizontal bands** when the graph spans more than one, so two unrelated chains do not interleave.
 - **Hubs grow.** A card with many connections draws up to a third larger, because it is the one you are looking for.
 - **Card borders say where a definition lives**: solid is your mod, dotted is a parent mod, dashed is vanilla.
@@ -32,6 +32,7 @@ The layout is fast enough not to think about: a 1000-card graph lays out in abou
 - **Chain** (`C` or the tools rail) cuts the graph to one card's chain: what leads to it and what it leads to. A **depth control** appears while chained (1 to 5 steps, or everything), and a card whose neighbors were cut carries a count of what is hidden in each direction. **All** (`A`) brings the whole mod back.
 
   ![A chain of 10 cards: step rows with per-option ports, delay chips on the edges, and the depth slider](images/event-graph-chain.png)
+- **Connected only** (the link button in the tools rail, on by default) leaves out every event nothing fires and that fires nothing. The server drops them before it reads their cards, so a mod with hundreds of standalone events opens faster. Turn it off to see the whole namespace; the event you queried always stays, connected or not.
 - **Raw / Loc** switches card captions between the raw id and the localized title.
 - The **background toggle** draws each event's background illustration behind its card; one that cannot be resolved gets a hatched placeholder that says so.
 - **Zoom** with `+`, `−`, `0` (fit) or the buttons; middle-mouse drag pans. `/` focuses the query box.

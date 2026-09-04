@@ -1,6 +1,6 @@
 # Steam Workshop
 
-Publish and maintain your mod's Workshop item from VS Code, without opening the Paradox launcher. One panel holds the item's description, tags, preview image, translations and live statistics, and it is the only place in the toolkit that uploads anything.
+Publish and maintain your mod's Workshop item from VS Code, without opening the Paradox launcher. One panel holds the item's description, tags, previews, required DLC and items, translations, changenote and live statistics, and it is the only place in the toolkit that uploads anything.
 
 The upload goes through the Steam client's own UGC API, the same API the launcher uses. That means no credentials: your running, logged-in Steam session is the authorization. Steam must be running and logged into an account that owns the game. While an upload runs, Steam shows you as in-game (the API initializes under the game's app id). That lasts as long as the upload and ends with it.
 
@@ -12,35 +12,51 @@ Works for all three games. Crusader Kings III keeps the item id in `descriptor.m
 
 **Paradox: Open Steam Workshop Panel** opens it, and so does the **Steam Workshop Panel** row in the Project panel's Share group ([[Sidebar Views]]). The panel opens on the focused mod; when the workspace holds more than one mod, a dropdown in the toolbar switches between them. If no mod folder is open, the command says so instead.
 
-**Paradox: Open Steam Workshop Page** opens the item in your browser. Both commands sit in the Share group.
+**Paradox: Open Steam Workshop Page** opens the item, in the Steam client when Steam is installed and in the browser otherwise. Both commands sit in the Share group, and the panel's own external-link button follows the same rule.
 
-The panel queries Steam once per mod, not on every keystroke, so editing fields costs nothing. The circular arrow button in the toolbar re-queries on demand. The word next to it reads `live`, `asking Steam…` or `Steam unreachable`, and the unreachable state carries the reason as a tooltip.
+The panel queries Steam once per mod, not on every keystroke, so editing fields costs nothing. The circular arrow button in the toolbar re-queries on demand. The line next to it reads `updated 2 Sep 2026` as Steam reports it, `asking Steam…` or `Steam unreachable`, and the unreachable state carries the reason as a tooltip.
+
+The panel lays out as one column of cards until there is real room for two, from about 1160px, with a centered cap on very wide panes. Two columns put **Item** and **Publish** first, then **Previews** and **Requirements**; the description and the translations follow at full width. Labels sit above their fields, so a narrow sidebar-open window still reads.
 
 ## What the panel shows
 
-The **Item** section puts what your mod says next to what Steam says:
+The **Item** card puts what your mod says next to what Steam says:
 
 - the **preview image** (from the mod, or the item's current preview when the mod has none), with a Change button,
 - **Title**, **Mod version** and **Game version**, all editable,
-- **Visibility**, **Tags** as chips, and the **Files** row telling you where the listing text is stored,
+- **Visibility**, **Tags** as chips, and a **Files** row whose info tip names the listing folder and the `px.workshop.dir` setting that moves it,
 - the item id, or a **Link existing item…** button when the mod has never been published,
 - the created and last-updated dates, and a `BANNED by Steam` note if that ever applies.
 
-**Statistics** appears once Steam answers: subscribers, favorites, page visits, votes up, votes down and comments. Steam does not return every counter for every item, so a tile that has no number is left out rather than shown as zero.
+**Statistics** appears once Steam answers, on one row: subscribers, favorites, page visits, votes up, votes down and comments. Steam does not return every counter for every item, so a tile that has no number is left out rather than shown as zero.
+
+While an upload or a download runs, a step strip under the toolbar names each stage and shows the percent of the one in flight. Progress stays in the toolbar, so the cards never move under your cursor.
 
 ## Publish and update
 
-Upload opens a confirmation dialog before anything reaches Steam. It re-offers the three parts of an upload as switches, so dropping the mod files while keeping a description fix is one click:
+Every part of an upload is a switch in the **Publish** card, and the switches are what actually uploads:
 
 - **Mod files**: every file of the mod, replacing what subscribers have.
 - **Details**: title, description, visibility, tags, preview image.
-- **Translations**: the languages you have drafted text for, listed by name.
+- **Requirements**: the required DLC and Workshop items the item declares.
+- **Translations**: all of them, or one language at a time.
+- **Changenote**: the entry that shows on the item's Change Notes tab.
 
-The dialog also repeats the changenote and the visibility that ride along, and it says plainly what Steam does not: an update reaches subscribers within minutes, there is no rollback, Steam keeps no previous version, and the toolkit cannot recover anything an upload overwrote. Read the switches before you confirm. If you uncheck everything, the upload is skipped with a notice.
+A part that is switched off is dimmed and marked **Not uploaded**, so the card reads as a plan rather than a form. **Enable all** asks before it turns everything back on. The upload confirmation repeats the same list, plus the changenote source and the visibility riding along, and it says plainly what Steam does not: an update reaches subscribers within minutes, there is no rollback, Steam keeps no previous version, and the toolkit cannot recover anything an upload overwrote. Switch everything off and the upload is skipped with a notice.
 
-A new item is created **private**. Nothing is visible to anyone else until you set the visibility yourself, in the panel or on the Workshop page. The visibility dropdown offers Private, Friends only, Unlisted and Public.
+**Pre-upload checks** run in the Publish card before anything reaches Steam. A missing or overlong title, a description over 8000 bytes and a preview of 1 MB or more block the upload. A missing preview, an empty description, no tags, or a supported game version that does not cover the installed game only warn.
 
-What gets uploaded as content is a staging copy of the mod, not the folder in place. Entries starting with a dot are left out at every level (`.git`, `.vscode`, the toolkit's own config folder), except `.metadata`, which is the descriptor for Victoria 3 and EU5. The workshop listing folder is excluded too, even when it sits inside the mod. The staging copy is deleted when the upload ends.
+A new item is created **private**. Nothing is visible to anyone else until you set the visibility yourself, in the panel or on the Workshop page. The dropdown offers Private, Friends only, Unlisted and Public.
+
+When the upload finishes, the toast names your mod and what was sent ("Upload complete: <your mod> updated. Sent: mod files, details, changenote."), with buttons to the item page in the Steam client and in the browser.
+
+**Version stamps.** Every details upload also sets the mod version, the supported game version and the game as key/value tags and metadata on the item. None of it shows on the page; it lets tools compare listings without downloading them.
+
+### What actually uploads
+
+The content is a staging copy of the mod, not the folder in place, and the copy is deleted when the upload ends. What it leaves out is `.pxignore` at the mod root, gitignore syntax, created with defaults (`.git/`, `.vscode/`, `.claude/`, `node_modules/`, image sources, OS noise) on your first upload through the toolkit and yours to edit afterwards. `.pxignore` and `.px-toolkit/` never upload; `descriptor.mod` and `.metadata/` always do. A one-time message says why the exclusions only hold for toolkit uploads: the Paradox launcher ships the whole folder.
+
+`.pxignore` has its own language mode, so `#` comments, `!` negation, trailing `/` folder markers and `*` / `**` / `?` globs are highlighted, `#` toggles a comment, and the file carries a slashed-circle icon in the Explorer.
 
 If Steam reports that you have not accepted the Workshop legal agreement, the toolkit warns you and offers to open it. The item stays hidden until you do.
 
@@ -49,7 +65,7 @@ If Steam reports that you have not accepted the Workshop legal agreement, the to
 On first publish the toolkit creates the item, writes the id down, and only then uploads. A failed upload therefore leaves you with an item you can retry into, never an orphan.
 
 - **Crusader Kings III**: `remote_file_id` in `descriptor.mod`, which is where the game's own tooling looks. Because the id is written before the upload, the uploaded descriptor carries it.
-- **Victoria 3 and EU5**: `publishedFileId` in `<mod>/.vic3modding/workshop.json` or `<mod>/.eu5modding/workshop.json`.
+- **Victoria 3 and EU5**: `publishedFileId` in `<mod>/.px-toolkit/workshop.json`.
 
 ### Link an existing item
 
@@ -57,46 +73,66 @@ Mods first uploaded through the launcher already have an item. Click **Link exis
 
 ## The listing as files
 
-The description and its translations are text you will edit, review and regret changing at some point, so the panel can keep them as files next to the mod instead of inside it:
+The description, its translations and the gallery are text and images you will edit, review and regret changing at some point, so the panel keeps them as files:
 
 ```
-<project>/
-  mod/                          the mod content, the part that uploads
-  workshop/
-    item.json                   {"title": "...", "publishedfileid": "..."}
-    description.bbcode          the default-language description
-    german/title.txt
-    german/description.bbcode   one folder per translated language
-    changelog/                  changenote sources (see below)
+<mod>/.px-toolkit/workshop/
+  item.json                     {"title": "...", "publishedfileid": "..."}
+  description.bbcode            the default-language description
+  dependencies.json             required DLC and Workshop items
+  translations/german/title.txt
+  translations/german/description.bbcode
+  previews/                     gallery images, order.txt, videos.txt
+  changelog/                    changenote sources (see below)
 ```
 
-This is the layout **Paradox: New Mod** creates (`px.modProjectsDir`, see [[Getting Started]]), and the same layout the shared Workshop CI expects. The listing versions and diffs like code, and the upload never ships it.
+`px.workshop.dir` sets the location, resolved against the mod's content folder (absolute paths work too). Left empty it resolves to `.px-toolkit/workshop` inside the mod, which the upload leaves out; an existing `workshop` folder next to the mod, the `<project>/mod` plus `<project>/workshop` layout of [[Getting Started]], is still picked up when it is there. The listing versions and diffs like code.
 
-`px.workshop.dir` sets the location, resolved against the mod's content folder. The default is `../workshop`, the sibling folder above. Absolute paths work.
+**Paradox: Move Workshop Listing** (command palette) moves the folder between the two layouts in either direction. A mod that only has drafts in `workshop.json` gets its listing files created at the target. An explicit `px.workshop.dir` is cleared afterwards, since both places are what the empty default resolves to. **Paradox: Move Mod**, which converts a whole mod between the game folder and the mod projects layout, carries the listing with it the same way.
 
-While the folder exists it is the canonical store: the panel reads from it and writes back to it as you type. Without it, drafts go to `<mod>/.ck3modding/workshop.json` (`.vic3modding`, `.eu5modding` for the other games) instead. One exception makes the mod projects layout behave from the very first save: when the mod root is a folder literally named `mod` and the workshop folder is its sibling, the panel creates the folder rather than dropping a `workshop.json` inside the content. The Files row in the panel always names which store is in use, with the resolved path beside it and a shortcut to the two settings.
+Old root language folders (`german/` rather than `translations/german/`) are still read and move on the next save. A listing that still holds a `description.md` is converted to `description.bbcode` once, the first time the panel reads it, with a notice; the text is the BBCode the upload sent Steam anyway.
 
 ### Download the listing from Steam
 
-The download button in the toolbar pulls the live listing into those files: `description.bbcode`, one folder per language whose text differs from the default, and `item.json`. It asks Steam about every Workshop language in one query, so translations you added on the website come down too.
+The download button in the toolbar asks which parts to write, the same list as Publish plus the main preview image: details into `item.json` (title, tags, visibility), the description, the translations, the gallery images and videos, the requirements, the preview.
 
-This overwrites. The confirmation dialog lists the exact folder, the exact files, and the fact that local text never uploaded to Steam is lost. Commit or copy first if it matters.
+This overwrites. The confirmation dialog lists the exact folder, the exact files, and the fact that local text never uploaded to Steam is lost. Commit or copy first if it matters. Steam is asked about every Workshop language in one query, so translations you added on the website come down too.
 
-The button is also how you set the folder up in the first place, which is why it warns before creating one **inside the game's Documents mod folder**. Every installed mod lives there, and every one of them resolves the default `px.workshop.dir` to the same `mod/workshop` path, so their listings would overwrite each other. The dialog recommends the mod projects layout, or pointing `px.workshop.dir` somewhere outside that folder.
+The button is also how you set the folder up in the first place, which is why it warns before creating one **inside the game's Documents mod folder** in the older sibling layout. Every installed mod lives there, and their listings would overwrite each other.
 
-## Changenotes from the changelog
+## Requirements
 
-The changenote box is prefilled for you. It prefers the changelog entry matching the mod version in the descriptor, and falls back to the subject of the mod's last git commit.
+The **Requirements** card is what the item declares it needs, saved to `dependencies.json` and applied to the item after each requirements upload.
 
-`px.workshop.changelog` says where to look, resolved against the workshop folder. The default is `changelog`. It can point at either shape:
+**Required DLC** is a grid of the DLC your install ships (`game/dlc/*/*.dlc`), drawn with their own icons; hover names one, click requires it. Chapters and the Subscription never appear, because the game does not ship them as DLC. Steam is only asked when the game path gives nothing.
+
+**Required Workshop items** are chips. Installed mods and the dependencies your descriptor declares are offered first; an item that is not installed shows its title and id after a Steam lookup.
+
+## Previews
+
+The `previews/` folder next to the listing is the item's gallery: images in file-name order plus `videos.txt` holding YouTube ids. While the folder exists, a details upload replaces the item's gallery with it; without it, Steam's gallery is left alone.
+
+Add images from the panel or drop files into the folder. Video tiles lead the gallery, the way Steam shows them, and clicking one opens it on YouTube. Reordering is a pointer drag with the tile lifting and the others sliding aside, and the order is saved to `previews/order.txt`; files not listed follow by name. The card's help covers the formats, the 1 MB limit and the ordering.
+
+## Changenotes
+
+The **Changenote** card offers three sources as a segmented choice, and the one you pick is exactly what uploads:
+
+- **Changelog**: the entry for the mod's current version, shown as rendered BBCode with its file named and an **Edit file** button beside it.
+- **Last commit**: the subject of the mod's last git commit, shown as the plain text it is sent as. A mod with no commit yet says so on the card, and the upload simply carries no changenote.
+- **Write**: a box for this upload only.
+
+A missing entry says which one is missing and offers to create it. The Publish summary and the upload confirmation both name the source, so nothing is prefilled behind your back.
+
+`px.workshop.changelog` says where the changelog lives, resolved against the workshop folder. The default is `changelog`, and it accepts three shapes:
 
 - **A folder**: the file named after the version, so `1.2.md`, `v1.2.bbcode`, `1_2.txt`. No match means no entry, deliberately. Picking "the newest file" would ship the wrong note after a forgotten version bump.
 - **A single file with headlines**: the section under the first headline containing the version, in Markdown (`## 1.2.0`) or BBCode (`[h2]1.2.0[/h2]`). The section runs to the next headline at the same level or shallower, so a `### Fixed` subsection stays inside its version.
 - **A single file without headlines**: the whole file.
 
-Markdown is converted to Steam BBCode on the way: headings, bold, italic, strikethrough, links, images, bullet and numbered lists, rules and fenced code blocks. Inline backticks are dropped, since Steam's `[code]` is a block.
+The menu also finds a changelog the mod already keeps (a `changelog` folder, `CHANGELOG.md` or `.txt`, in the listing folder or the mod root) and writes the setting for you, and it can create `changelog/<version>.md` seeded from the last commit. Nothing is written on a plain open. The panel watches the resolved changelog, so editing the entry in the editor updates the card without a reload.
 
-The dropdown under the box names the source, `From changelog: 1.2.md`, `From last git commit` or `Manual changenote`, and switches between them. When no entry was found it says which path and which version it looked for. Typing in the box switches it to Manual: whatever stands in the box is what uploads, nothing else. The `?` button next to it documents the whole system.
+Markdown is converted to Steam BBCode on the way: headings, bold, italic, strikethrough, links, images, bullet and numbered lists, rules and fenced code blocks. Inline backticks are dropped, since Steam's `[code]` is a block.
 
 Translation submits carry no changenote of their own. One upload should read as one entry on the item's Change Notes tab, not one per language.
 
@@ -108,11 +144,11 @@ Translation submits carry no changenote of their own. One upload should read as 
 
 **Preview image.** Change copies the file you pick into the mod as `thumbnail.<ext>` and, for CK3, points `picture=` at it. The mark on the thumbnail states what Steam wants: a square image (the Workshop renders it 1:1), 512x512 or larger, PNG or JPG, under 1 MB. Steam rejects anything 1 MB or larger, so an oversized image is announced and the upload keeps the item's current preview instead of failing.
 
-**Description.** Type in Steam's BBCode. An Edit | Preview toggle renders the draft the way the Workshop page will, headings, lists, links, quotes, code, tables, spoilers and images included. Everything is escaped and only `http` and `https` links render, so the preview is safe whatever the text holds. Fetch from Steam replaces the draft with the live text (it asks first when your draft differs). Open file opens `description.bbcode` in a real editor. Reload discards the panel's unsaved edits and re-reads the local files.
+**Description and translations are previews, not text boxes.** The panel renders the BBCode the way the Workshop page will, and the text itself is edited in its file. Every row, the default description and each translation, carries the same three buttons: **Edit file**, which opens `description.bbcode` (a language's own file for a translation) in the editor group beside the panel and creates the listing folder from your drafts when there is none yet; **Reload**, which re-reads the files; and **Fetch from Steam**, whose tooltip shows what Steam currently serves for that language. Each preview also has an edit button in its top left corner. Save the file and the preview follows: the panel watches the listing's text files.
 
-**Translations.** Add a language and you get a title and a description for it, shown to Workshop visitors browsing Steam in that language. The languages your mod already has localization folders for are offered first, marked `in this mod's localization`. Each row has its own Edit | Preview toggle and its own open-file button, and an empty row says `empty - will not upload`. When Steam has answered, an `on Steam:` line under each row shows what the Workshop currently serves for that language, with a button that pulls it into the draft. Uploading translations is one Steam submit per language, done in the same session as the main submit.
+A preview starts at a fixed height, scrolls its own content on both axes so a wide table cannot push the panel sideways, and has a drag grip on its bottom edge for as much of the text as you want to see.
 
-Drafts save as you type, to the workshop folder when it exists and to `workshop.json` otherwise. Nothing reaches Steam until you press Upload.
+**Translations.** Add a language and you get a title and a description for it, shown to Workshop visitors browsing Steam in that language. The languages your mod already has localization folders for are offered first, marked `in this mod's localization`. An empty row says `empty - will not upload`. Uploading translations is one Steam submit per language, done in the same session as the main submit.
 
 ## BBCode is a language
 
@@ -121,13 +157,15 @@ Drafts save as you type, to the workshop folder when it exists and to `workshop.
 - Syntax highlighting for tags and their parameters, headings, bold, italic, underline and strikethrough content, `[code]` and `[noparse]` blocks, and bare links. Bracket matching and auto-closing come with it.
 - Tag completion on `[` with snippets that place the closing tag and put the cursor inside, and a plain closer list after `[/`. The set is what Steam actually renders: `h1` to `h3`, `b`, `i`, `u`, `strike`, `spoiler`, `url`, `img`, `list`, `olist`, `*`, `quote`, `code`, `noparse`, `hr`, tables and `previewyoutube`.
 - A live preview, exactly like Markdown's. Two buttons in the editor title bar open it to the side (`Ctrl+K V`) or in place (`Ctrl+Shift+V`). The preview tab has its own eye icon, and its title button (**Paradox: Show BBCode Source**) jumps back to the file. It follows whichever `.bbcode` file you are editing, and it uses the same renderer as the panel.
+- **Edit as Markdown** opens the same file as Markdown, named `<file>.bbcode.md`: what you see is the BBCode converted, a save converts it back and writes the `.bbcode`, and no second file appears. VS Code's own Markdown preview and buttons work on it, and **Back to BBCode** returns. **Convert to Markdown File** in the palette is the one that writes a real second file.
+- A **?** button in the title bar opens the Steam BBCode page in the wiki hub, which lists every tag Steam renders. The Workshop panel's description hint links to the same page.
 - A blue `BB` file icon in the Explorer.
 
 ## When something goes wrong
 
-Every result arrives as a normal VS Code notification and a line in the **Paradox Modding Toolkit** output channel: upload done, upload failed, listing pulled, preview skipped. The notification survives switching away from the Workshop tab, and the output channel keeps the raw error next to the readable one.
+Upload failures and the upload result open as dialogs, so the full Steam advice is readable rather than folded into a toast, and the **Paradox Modding Toolkit** output channel keeps the raw error next to the readable one.
 
-Steam answers a refused upload with a result code, which on its own says nothing useful. The toolkit rewrites the 31 codes an upload can realistically hit into a sentence that says what to do, and keeps the code in parentheses for bug reports:
+Steam answers a refused upload with a result code, which on its own says nothing useful. The toolkit rewrites the codes an upload can realistically hit into a sentence that says what to do, keyed on the `EResult` name Steam returns, and keeps the code in parentheses for bug reports:
 
 > Paradox Modding Toolkit: Workshop upload failed - a field is over Steam's limit. The description caps at 8000 characters and the title at 128 (SubmitItemUpdate: k_EResultLimitExceeded)
 
@@ -142,7 +180,7 @@ The descriptor's `picture=` must be a **bare file name in the mod root**, which 
 ## Related
 
 - [[Steam Workshop Error Codes]] for every `k_EResult` an upload can come back with, and what to do about each.
-- [[Getting Started]] for the mod projects layout that puts `workshop/` next to `mod/`.
+- [[Getting Started]] for the two mod layouts and where the listing sits in each.
 - [[Configuration]] for `px.workshop.dir`, `px.workshop.changelog` and `px.modProjectsDir` in the full settings list.
 - [[Multi Mod and Translation]] for the localization work that feeds the suggested translation languages.
 - [[Running the Game]] for testing the build before you upload it.

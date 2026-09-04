@@ -17,9 +17,11 @@ Not a VS Code user? The language server runs standalone from any LSP client. See
 
 ### Starting fresh
 
-Run **Paradox: New Mod** from the command palette (Ctrl+Shift+P), or click the **New Mod...** row in the Create section of the Project panel. It asks for a display name (three characters minimum, which is Steam's rule) and where the mod should live.
+Run **Paradox: New Mod** from the command palette (Ctrl+Shift+P), or click the **New Mod...** row in the Create section of the Project panel. It asks for a display name (three characters minimum, which is Steam's rule) and where the mod should live. Two layouts, and the first is offered first.
 
-**Mod projects folder (recommended).** Pick this and the toolkit asks once for a folder to keep your mod projects in, and remembers it as `px.modProjectsDir`. Each mod then gets its own subfolder there, with the mod content one level down:
+**Game mod folder (the default).** The mod is created directly under the game's own mod folder, with `.px-toolkit/workshop/` for the Workshop listing and a `.pxignore` file inside it. Nothing has to be configured, and the `.pxignore` keeps git, editor and toolkit files out of toolkit uploads. The Paradox launcher still ships the whole folder, which is why the listing folder lives under `.px-toolkit/`: that one never uploads either way.
+
+**Mod projects folder.** Pick this and the toolkit asks once for a folder to keep your mod projects in, and remembers it as `px.modProjectsDir`. Each mod then gets its own subfolder there, with the mod content one level down:
 
 ```
 Mods/                     <- px.modProjectsDir
@@ -28,13 +30,11 @@ Mods/                     <- px.modProjectsDir
     workshop/             <- the Steam Workshop listing as files
 ```
 
-The point of the extra level: everything inside the mod folder ships with a Workshop upload, so a `.git` folder, design notes and the listing text all belong outside it. New Mod writes the `mod` folder; `workshop` appears the first time you save a listing in the Workshop panel. See [[Steam Workshop]].
+The point of the extra level: the Paradox launcher ships everything inside the mod folder, so a `.git` folder, design notes and the listing text are safest outside it. New Mod writes the `mod` folder; `workshop` appears the first time you save a listing in the Workshop panel. See [[Steam Workshop]].
 
 The game still has to find the mod, so New Mod writes a link into the game's own mod folder under `Documents/Paradox Interactive/<game>/mod`. On CK3 that is a small `<name>.mod` file whose `path=` line points at your project's `mod` folder. On Victoria 3 and EU5, which use `.metadata/metadata.json` instead of a descriptor, it is a folder link (a junction on Windows, so no admin rights are needed). If the Documents folder cannot be found, the toolkit says so rather than pretending the launcher will see the mod.
 
-**Game mod folder.** The classic layout: the mod is created directly under the game's mod folder, and everything in it ships with an upload. Pick this if that is what you are used to.
-
-Either way you are offered **Open in New Window** or **Add to Workspace** when the mod is ready.
+Either way you are offered **Open in New Window** or **Add to Workspace** when the mod is ready, and **Paradox: Move Mod (between game folder and project folder)** converts a mod from one layout to the other later, carrying the Workshop listing with it.
 
 ### Opening an existing mod
 

@@ -36,7 +36,7 @@ Read-only parent / dependency mods can be indexed alongside your own. They come 
 
 1. **Extra workspace folders.** Open your submod plus its parent mods in a multi-root workspace (*File → Add Folder to Workspace*). These are treated as editable workspace mods (see above), which includes everything parents get.
 2. **The `px.parentMods` setting** (absolute paths, load order, base first). Also what **Paradox: Add Dependency Mod (parent mod)** writes.
-3. **`<mod>/.ck3modding/playset.json`** (below), which is the shareable, per-mod form.
+3. **`<mod>/.px-toolkit/playset.json`** (below), which is the shareable, per-mod form.
 
 Parent content gets full syntax highlighting and language features, is indexed between your mod and vanilla (so completion, hover, go-to-definition and find-references from your mod resolve into parents), shows up in the overrides view, and re-indexes live when a parent file changes.
 
@@ -69,10 +69,12 @@ Next to it at the mod root sits `.pxignore`: the list of what a toolkit upload l
 
 ![A .pxignore file: a header comment about the gitignore syntax and toolkit-only uploads, then the version control, editors and agents, tooling and operating system noise sections](images/pxignore-example.png)
 
-## Workspace files (optional, in `<mod>/.ck3modding/`)
+## Workspace files (optional, in `<mod>/.px-toolkit/`)
 
-The folder name follows the game: `.ck3modding/` for CK3, `.vic3modding/` for Victoria 3, `.eu5modding/` for EU5.
+One config folder per mod, the same name on all three games. It replaces the per-game `.ck3modding/`, `.vic3modding/` and `.eu5modding/` folders; an existing one keeps working and is renamed the first time the toolkit writes to it. A toolkit upload always leaves the folder out.
 
 - **`playset.json`** - `{ "parents": ["path/to/parent/mod", ...] }`: index parent mods so total-conversion submods resolve names correctly. Shareable, unlike a machine-specific setting.
 - **`schema.json`** - extend or override the bundled folder schema (folders → kinds → loc requirements) for frameworks the toolkit does not know. This is also the escape hatch for a wrong or missing EU5 folder mapping, since that table is community-sourced (see [[Supported Games]]); please file a **Schema gap** issue as well, so the fix reaches everyone.
-- **`tiger-baseline.json`** - written by **Paradox Tiger: Create Baseline (snapshot current problems)**.
+- **`calendar.json`** - the mod's display calendar, written by **Paradox: Declare Calendar**. See [[Custom Calendars]].
+- **`tiger-baseline.json`** - written by **Paradox Tiger: Create Baseline (snapshot current problems)**, and `<game>-tiger.conf` by **Generate tiger.conf**, which a run passes to tiger with `--config`. A conf you keep at the mod root still wins, because tiger loads that one itself.
+- **`workshop.json`** and, by default, the **`workshop/`** listing folder. See [[Steam Workshop]].

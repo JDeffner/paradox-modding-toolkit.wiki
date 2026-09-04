@@ -8,10 +8,14 @@ reader, so it is deliberately kept out of `_Sidebar.md`.
 The 0.4.0 documentation pass (2026-09-01) added four pages and reworked five,
 all text-only for now. Worth capturing, in rough value order:
 
-- **[[Steam Workshop]]**: the panel with a published item (Item section plus
-  the Statistics tiles); the upload confirmation dialog (three switches and
-  the no-rollback note); the description Edit | Preview toggle rendering
-  BBCode.
+- **[[Content Creators]]** (new page, 2026-09-05): the Trait Creator with its
+  tooltip preview; the Dynasty Legacy Creator's track row with five perk
+  tiles; the Dynasty Tree; the Coat of Arms Designer's two panels with a
+  frame picked.
+- **[[Steam Workshop]]**: the panel with a published item (Item card plus the
+  Statistics tiles); the Publish card with its part switches and Not uploaded
+  chips; the Changenote card on the Changelog source; the Requirements DLC
+  grid; the upload confirmation dialog with the no-rollback note.
 - **[[Examples Wiki]]**: a scope article with its "Effects in faith scope"
   chip wall; an example site block with the highlighted match line; a
   variable article with its SET/READ sites; the Wiki hub with a diagnostic
@@ -24,7 +28,9 @@ all text-only for now. Worth capturing, in rough value order:
   Mod location quick pick.
 - **Stale**: `project-view.png` predates the top-level launcher sections and
   the Paths section; `mod-report.png` shows the old markdown preview instead
-  of the styled panel page.
+  of the styled panel page; `wiki-hub.png` predates the Steam Error Codes,
+  Steam BBCode and Modding Tools cards and the game switch; the Create-group
+  and View-group shots predate the creator rows.
 
 ## Screenshots to retake
 

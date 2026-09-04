@@ -1,6 +1,6 @@
 # px-lsp wire protocol
 
-> Mirror of [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PROTOCOL.md) (the canonical copy, versioned with the protocol package). Current as of `@px-lsp/protocol` 0.2.0.
+> Mirror of [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PROTOCOL.md) (the canonical copy, versioned with the protocol package). Current as of `@px-lsp/protocol` 0.2.1.
 
 The contract between the px-lsp language server (`@px-lsp/server`)
 and any client — the bundled VSCode extension, neovim, or an embedding

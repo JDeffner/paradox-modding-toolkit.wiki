@@ -1,4 +1,22 @@
-# Upgrading from the CK3 Modding Toolkit
+# Upgrading
+
+Two upgrades are worth reading before you hit them: the 0.3.0 rename of the whole product, and the 0.4.0 config-folder rename. The 0.4.0 one is short, so it comes first.
+
+## Coming from 0.3.x to 0.4.0
+
+**The per-mod config folder is now `.px-toolkit/` on every game.** It replaces `.ck3modding/`, `.vic3modding/` and `.eu5modding/`, and it holds `playset.json`, `schema.json`, `calendar.json`, `tiger-baseline.json`, the generated tiger conf, the GUI preview values, `workshop.json` and, by default, the Workshop listing folder.
+
+Nothing to do. An existing folder keeps working and is renamed the first time the toolkit writes to it. If you reference the old path in a script or a README of your own, that is the one place to update. `.ck3modding/` is the only name still read as a fallback in the settings and docs you may have written.
+
+Three more changes a 0.3.x user meets:
+
+- **The Workshop listing moved inside the mod.** `px.workshop.dir` now defaults to empty, which resolves to `.px-toolkit/workshop`. An existing `workshop` folder next to the mod is still picked up, so the projects layout is untouched. **Paradox: Move Workshop Listing** moves it either way, and clears an explicit `px.workshop.dir` when both places resolve the same. See [[Steam Workshop]].
+- **The generated tiger conf moved too**, from the mod root to `.px-toolkit/<game>-tiger.conf`, passed to tiger with `--config`, so an upload never ships your validator settings. A conf you keep at the mod root still wins, because tiger loads that one itself. Regenerate it once with **Paradox Tiger: Generate tiger.conf**.
+- **A display calendar belongs in the mod.** `<mod>/.px-toolkit/calendar.json` wins over the `px.calendar` setting, which stays as the fallback. **Paradox: Declare Calendar** writes the file, and a stray calendar in a mod's own `.vscode/settings.json` is offered a **Move Into Mod** button. See [[Custom Calendars]].
+
+New in 0.4.0: `px.coaLibraryDir`. Everything else in the release is additive, and the full list is in the [changelog](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/packages/vscode/CHANGELOG.md).
+
+## Coming from the CK3 Modding Toolkit
 
 Version 0.3.0 renamed the product. The old **CK3 Modding Toolkit** (`JDeffner.ck3-modding-toolkit`) and the new **Paradox Modding Toolkit** (`JDeffner.px-toolkit`) are two separate Marketplace listings, so **the old one will not update into the new one**. You have to install the new listing yourself, and there are a handful of renames to sweep up afterwards.
 
@@ -6,7 +24,7 @@ The whole migration is about five minutes. Nothing about your mod files changes.
 
 ## Why it happened
 
-A CK3-only name and a `ck3.*` settings namespace stopped describing the product once Victoria 3 and Europa Universalis V arrived. Rather than keep a misleading name, the extension took the rename cost once. Internally the split is: **`px` names the product** (extension id, settings, commands, npm packages, the suppression comment) and **`ck3` still names the game** (`gameId`, the `.ck3modding/` folder, ck3-tiger, the `ck3-script` diagnostic source). So the things that are genuinely about CK3 kept their names.
+A CK3-only name and a `ck3.*` settings namespace stopped describing the product once Victoria 3 and Europa Universalis V arrived. Rather than keep a misleading name, the extension took the rename cost once. Internally the split is: **`px` names the product** (extension id, settings, commands, npm packages, the suppression comment) and **`ck3` still names the game** (`gameId`, ck3-tiger, the `ck3-script` diagnostic source; the `.ck3modding/` folder was one of these until 0.4.0 made it `.px-toolkit/`). So the things that are genuinely about CK3 kept their names.
 
 CK3 users lose nothing. Same schema, same bundled wiki data, same tiger integration, byte-identical completion ranking.
 
@@ -66,9 +84,9 @@ Note that `Ctrl+Alt+P` now opens the **GUI editor** rather than the retired GUI 
 
 ## What did not change
 
-- **`.ck3modding/`** keeps its name for CK3 mods (Victoria 3 and EU5 use `.vic3modding/` and `.eu5modding/`). Your `playset.json`, `schema.json` and `tiger-baseline.json` are picked up as before.
+- **`.ck3modding/`** kept its name through 0.3.x; your `playset.json`, `schema.json` and `tiger-baseline.json` were picked up as before. 0.4.0 renamed the folder to `.px-toolkit/`, and still reads the old one (see the 0.4.0 section above).
 - **Diagnostic codes** are identical, and so are tiger's report keys.
-- **The `ck3-script` diagnostic source** for CK3, and `ck3-tiger.conf`.
+- **The `ck3-script` diagnostic source** for CK3, and the `ck3-tiger.conf` file name.
 - **Cached indexes** survive: CK3 deliberately kept its legacy cache filenames.
 - Your mod files. Nothing in this release writes to them.
 

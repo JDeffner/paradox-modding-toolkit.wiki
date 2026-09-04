@@ -1,8 +1,8 @@
 # Flag Builder
 
-A visual editor for coat-of-arms script: compose a flag from the game's and your mods' patterns, emblems and sub-flags, see it exactly as the game recolors it, and save it back as script. Open it with **Paradox: Open Flag Builder** or its row in the Project panel.
+A visual editor for coat-of-arms script: compose a flag from the game's and your mods' patterns, emblems and sub-flags, see it exactly as the game recolors it, and save it back as script. Open it with **Paradox: Open Flag Builder** or the coat-of-arms row in the Project panel's Create group.
 
-**Victoria 3 and Europa Universalis V.** CK3 does not currently get the Flag Builder.
+**Victoria 3 and Europa Universalis V.** On Crusader Kings III the same command opens the **Coat of Arms Designer** instead, which is built against CK3's own designer data: preset layouts, the dynasty, house and title frames with their six tiers, multi-select and alignment tools, a snapping grid and a design library. It is documented on [[Content Creators]]. **Paradox: New Coat of Arms…** is the door to both: it asks what the arms are for and opens whichever panel the game has.
 
 ![The Flag Builder: pattern plus colored emblems, with the shared color picker open on an rgb color](images/flag-editor.png)
 

@@ -72,13 +72,19 @@ Inside an `.info` doc, another title-bar button lists the vanilla files in the s
 
 ![The Examples Wiki searching for "faith": category tabs, ranked results with usage counts, and the faith event-target article listing triggers and effects in faith scope](images/examples-wiki.png)
 
-The Project panel's **Wiki** row opens the same knowledge as a hub: the image guidelines, every diagnostic code's explanation page, and launchers for the Examples Wiki and the format docs, all searchable by title and body text.
+The Project panel's **Wiki** row opens the same knowledge as a hub: the image guidelines, every diagnostic code's explanation page, the mod report, Steam's result codes and BBCode tags, a curated Modding Tools list of what other modders built for the game, and a launcher for the Examples Wiki, all searchable by title and body text. A game switch at the top of its sidebar reads another game's pages without changing the workspace.
 
-![The wiki front page: a Contents sidebar and six cards for Examples Wiki, Format Docs, Image Guidelines, Diagnostics, Mod Report and Credits](images/wiki-hub.png)
+![The wiki front page: a Contents sidebar and a card per reference page](images/wiki-hub.png)
+
+## Write CK3 content in a form
+
+The Create group of the Project panel opens a creator per kind: **Trait**, **Dynasty Legacy**, **Culture**, **Tradition**, the **Dynasty Tree** and the **Coat of Arms Designer**. Each one is a form over the keys the game's own docs describe, with a picker wherever the index knows the values, the value vanilla writes most as every placeholder, and a preview drawn from the game's own art and text: a trait's tooltip, a legacy row with its five perk tiles, the culture window header, a family tree.
+
+They write ordinary script. Open something you already have and only the lines you changed are written back, so comments and formatting survive; the localization lands in the loc file named after the script file; the whole save is one undo step. ck3-tiger stays the validator. See [[Content Creators]].
 
 ## Publish to the Steam Workshop
 
-The Workshop panel puts your mod's Workshop item on one page, through the running Steam client: title, description, tags, preview image, translations and live statistics. Uploads are selective (mod files, details and translations are separate switches), always confirm first, and happen nowhere else in the toolkit. The listing lives as files in a `workshop` folder next to your mod content, in Steam's BBCode with highlighting, completion and a live preview, and changenotes come straight from your changelog, converted on the way. A first publish starts private and writes the item id back where the game's tooling expects it. See [[Steam Workshop]].
+The Workshop panel puts your mod's Workshop item on one page, through the running Steam client: title, description, tags, the preview gallery, required DLC and items, translations, changenote and live statistics. Every part of an upload is its own switch (mod files, details, requirements, each translation, changenote), pre-upload checks run before anything reaches Steam, and uploads always confirm first. The listing lives as files in `.px-toolkit/workshop` inside the mod, in Steam's BBCode with highlighting, completion and a live preview, and the changenote comes from your changelog, your last commit or a box you type in, whichever you pick. A first publish starts private and writes the item id back where the game's tooling expects it. See [[Steam Workshop]].
 
 ## Start the game from the editor
 
@@ -104,6 +110,8 @@ Three things it does that a preview cannot: it writes **your file** with one sur
 
 **Open Flag Builder** (Victoria 3 and EU5) composes a coat of arms from the game's and your mods' patterns and emblems, recolored exactly as the game does it. Drag emblems on the canvas, scrub positions and scales, pick colors in the game's own formats, browse every existing flag as a live preview, and save the result as script into the mod you choose. See [[Flag Builder]].
 
+On CK3 the same command opens the **Coat of Arms Designer**, which adds the game's preset layouts, its dynasty, house and title frames with their six tiers, multi-select and alignment tools, a snapping grid, and a library that keeps your designs outside any mod. See [[Content Creators]].
+
 ![The Flag Builder editing a Victoria 3 flag](images/flag-editor.png)
 
 ## DDS textures and images
@@ -122,9 +130,9 @@ Translation tooling goes as far as generating a **complete standalone translatio
 
 ## And more
 
-- **New Mod and the mod projects layout**: **New Mod** creates a mod with its descriptor, recommended into a projects folder where the content lives in `<project>/mod` and the game finds it through a link, so git history, notes and the Workshop listing sit next to the mod instead of inside the upload. See [[Getting Started]].
-- **Content scaffolding**: **New Content** generates events, decisions, interactions and on_action hooks that are correct by construction (right folder, BOM, namespace declared, on_actions written as appends).
-- **Custom calendars**: a total-conversion mod declares its era mapping once (`px.calendar`) and every script date shows its in-game form as an inlay hint, with a command that generates the in-game date localization. See [[Custom Calendars]].
+- **New Mod and the two layouts**: **New Mod** creates a mod with its descriptor, either in the game's own mod folder with `.px-toolkit/workshop/` and `.pxignore` inside it, or in a projects folder where the content lives in `<project>/mod` and the game finds it through a link. **Move Mod** converts one into the other later, listing included. See [[Getting Started]].
+- **Content scaffolding and snippets**: **New Content** generates events, decisions, interactions and on_action hooks that are correct by construction (right folder, BOM, namespace declared, on_actions written as appends). Inside a file, typing offers the measured skeleton of that folder's definition kind and its common child blocks, and **Insert Snippet** (`Ctrl+Alt+I`) lists them next to the engine's own block examples.
+- **Custom calendars**: a total-conversion mod declares its era mapping once, in `<mod>/.px-toolkit/calendar.json`, and every script date shows its in-game form as an inlay hint, with a command that generates the in-game date localization. See [[Custom Calendars]].
 - **Multi-mod workspaces**: every mod in the workspace is indexed together, with read-only parent mods for submods and compatibility patches, and no primary mod to configure.
 - **Setup and health check**: detects the game, the install, the mod folder and the dump folder, and tells you what is missing.
 - **Not tied to VS Code**: the language server is standard LSP over `--stdio` and runs from neovim, Zed, Helix or your own application. See [[Outside VS Code]].

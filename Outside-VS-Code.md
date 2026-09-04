@@ -8,7 +8,11 @@ This page is the orientation. The setup reference that ships with the server and
 
 Ranked completion, hover docs, go-to-definition, find references, rename, document and workspace symbols, folding, formatting, semantic tokens, inlay hints, and the structural and localization diagnostics, for all three games.
 
-Completion also offers block templates, in every client. When an engine token's `script_docs` `usage:` example qualifies, completing the token inserts the block that example shows (`if = { limit = { … } … }`) instead of the bare name.
+Completion also offers block templates, in every client. When an engine token's `script_docs` `usage:` example qualifies, completing the token inserts the block that example shows (`if = { limit = { … } … }`) instead of the bare name. An example that marks fields `# optional` offers two, the required fields and every field.
+
+A host that wants a snippet list of its own asks `paradox/snippets`: the measured skeleton of the folder's definition kind, that kind's child blocks, and the engine tokens legal at the cursor ([[Protocol Reference]]).
+
+The display calendar needs no settings plumbing either. A mod that declares one in `<mod>/.px-toolkit/calendar.json` gets its date inlay hints and hovers in any client, because the server reads the file itself; the `calendar` initialization option is the fallback ([[Custom Calendars]]).
 
 ## What the server does about your client
 

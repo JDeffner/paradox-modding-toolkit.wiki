@@ -1,6 +1,6 @@
 # The npm packages
 
-Two packages let you use the toolkit's engine without VS Code and without the release tarballs: **`@px-lsp/server`** (the language server) and **`@px-lsp/protocol`** (the wire contract and shared helpers). They version independently of the extension and of each other: **`@px-lsp/server` 0.3.0** and **`@px-lsp/protocol` 0.2.0** ship with the toolkit's Steam Workshop release (the 0.3.5 pre-release, becoming 0.4.0). Each package bumps only when it changes, and each ships its own `CHANGELOG.md`.
+Two packages let you use the toolkit's engine without VS Code and without the release tarballs: **`@px-lsp/server`** (the language server) and **`@px-lsp/protocol`** (the wire contract and shared helpers). They version independently of the extension and of each other: **`@px-lsp/server` 0.3.1** and **`@px-lsp/protocol` 0.2.1** ship with the toolkit's 0.4.0 release. Each package bumps only when it changes, and each ships its own `CHANGELOG.md`.
 
 Who this page is for: you are wiring the server into an editor we do not document, embedding it in your own application (a mod manager, a web tool, a custom editor), or writing a client that talks the custom `paradox/*` protocol. For neovim, Zed or Helix as a plain editor, [[Outside VS Code]] plus the [server README](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/packages/server/README.md) already cover it.
 
@@ -72,7 +72,9 @@ import { parseDescriptor, validateDescriptor } from "@px-lsp/protocol/descriptor
 
 The request exports are plain method-name strings (`modOverviewRequest === "paradox/modOverview"`), so they plug into any JSON-RPC library; the value of the package is that your payloads compile against the same types the server compiles against. Clients in other languages code against the [[Protocol Reference]] instead, which documents the same contract method by method.
 
-0.2.0 added the two [[Examples Wiki]] requests (`paradox/exampleWiki` and `paradox/exampleWikiEntry`), the `hoverIcons` client capability, the `hoverDetail` setting, the `kinds` map that gives one concept one glyph across hover, completion and tree views, and the `workshopMeta` reader/writer behind [[Steam Workshop]] publishing. Nothing was renamed or removed.
+0.2.0 added the two [[Examples Wiki]] requests (`paradox/exampleWiki` and `paradox/exampleWikiEntry`), the `hoverIcons` client capability, the `hoverDetail` setting, the `kinds` map that gives one concept one glyph across hover, completion and tree views, and the `workshopMeta` reader/writer behind [[Steam Workshop]] publishing.
+
+0.2.1 added the wire pair the [[Content Creators]] are built on (`paradox/definitionForm` and `paradox/definitionEdit`), `paradox/dynastyTree`, `paradox/modifierFormats` (how the game prints a modifier), `paradox/locText` (a loc value as the player reads it), `paradox/snippets`, and the `calendarFile` helpers for `<mod>/.px-toolkit/calendar.json`. Nothing was renamed or removed in either release.
 
 ## Embedding quickstart
 
@@ -126,7 +128,7 @@ Do not set the `client` capability object: it is how the VS Code client announce
 
 ## Versioning and support
 
-- The packages version independently of the extension and of each other; a package bumps only when it changes. Current: `@px-lsp/server` 0.3.0 and `@px-lsp/protocol` 0.2.0, both shipping with the Steam Workshop release (0.3.5 pre-release, then 0.4.0). First release: 0.1.0 for both.
+- The packages version independently of the extension and of each other; a package bumps only when it changes. Current: `@px-lsp/server` 0.3.1 and `@px-lsp/protocol` 0.2.1, both shipping with the toolkit's 0.4.0 release. First release: 0.1.0 for both.
 - Wire-contract changes are treated as API changes: they bump `@px-lsp/protocol` and land in the [[Protocol Reference]] in the same release. Additions are backward-compatible; a rename or a removal is called out in the package changelog.
 - License: GPL-3.0-or-later. The server package bundles third-party data with its own terms (`THIRD-PARTY-NOTICES.md`, `data/ck3/wikidocs/ATTRIBUTION.md`).
 - Something broken or missing? [Open an issue](https://github.com/JDeffner/paradox-modding-toolkit/issues).

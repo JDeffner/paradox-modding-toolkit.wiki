@@ -22,11 +22,11 @@ The panel at the top of the container, and the first thing to look at. Everythin
 
 Then five launcher sections, in this order:
 
-- **View** - Event Graph, Simulate Event, GUI Widget Tree, GUI Editor, Convert Image to DDS, and on the games that have coats of arms the Flag Builder.
-- **Share** - the Steam Workshop panel and a shortcut to the mod's Workshop page in the browser. See [[Steam Workshop]].
-- **Create** - **New Mod...** (a mod with its descriptor, recommended into the mod projects layout, see [[Getting Started]]) and **New Content...** (an event, decision, trait and so on, scaffolded into the right folder with its localization keys).
-- **Info** - Join the Discord, the **Wiki** hub (the image guidelines, every diagnostic code's explanation and the mod report as pages, with the Format Docs and the [[Examples Wiki]] one card away), Credits, and the Examples Wiki itself.
-- **Test & Troubleshoot** - the tiger commands you reach for occasionally: Create Tiger Baseline, Find Unused Definitions, Generate the tiger config (`ck3-tiger.conf`, `vic3-tiger.conf`), Update the binary. A **Clear Game Problems (N)** row joins them while the error.log watcher has left something to clear. Running tiger itself is the status-bar item, not a row here, and on EU5, which has no tiger, the section holds nothing but that Clear row.
+- **View** - Event Graph, Simulate Event, GUI Widget Tree, GUI Editor, Convert Image to DDS.
+- **Share** - the Steam Workshop panel and a shortcut to the mod's Workshop page. See [[Steam Workshop]].
+- **Create** - **New Mod...** (a mod with its descriptor, in the game's mod folder or in the mod projects layout, see [[Getting Started]]), **New Content...** (an event, decision, trait and so on, scaffolded into the right folder with its localization keys), then the visual creators the active game has, and one row for the coat-of-arms panel: **Coat of Arms Designer** on CK3, **Flag Builder** on Victoria 3 and EU5. On CK3 the creator rows are the Trait Creator, the Dynasty Legacy Creator, the Culture Creator, the Tradition Creator and the Dynasty Tree. See [[Content Creators]].
+- **Info** - Join the Discord, the **Wiki** hub (image guidelines, every diagnostic code's explanation, the mod report, the Steam error-code and BBCode tables, and the Modding Tools list for the game you pick), Credits, and the [[Examples Wiki]].
+- **Test & Troubleshoot** - the tiger commands you reach for occasionally: Create Tiger Baseline, Find Unused Definitions, Generate the tiger config (written to `<mod>/.px-toolkit/ck3-tiger.conf` or `vic3-tiger.conf`, so an upload never ships it), Update the binary. A **Clear Game Problems (N)** row joins them while the error.log watcher has left something to clear. Running tiger itself is the status-bar item, not a row here, and on EU5, which has no tiger, the section holds nothing but that Clear row.
 
 ![The View group: Event Graph, Simulate Event, GUI Widget Tree and GUI Editor](images/project-view-group.png)
 
@@ -53,7 +53,7 @@ Rows you never use go away with **Paradox: Customize Project Panel Rows**, and e
 | Workshop listing | `px.workshop.dir` | set, default, not found |
 | Tiger | `px.tigerPath` | set, downloaded, not found |
 
-"detected" means Steam, your Documents folder or the workspace answered; "downloaded" is the tiger copy the extension manages; "default" is `../workshop` resolved against the mod. The Tiger row only appears for games a tiger exists for. Click any row to browse for a new value (a file picker for the tiger binary, a folder picker otherwise), and the setting is written for you.
+"detected" means Steam, your Documents folder or the workspace answered; "downloaded" is the tiger copy the extension manages; "default" is what an empty `px.workshop.dir` resolves to, `.px-toolkit/workshop` inside the mod or an existing `workshop` folder beside it. The Tiger row only appears for games a tiger exists for. Click any row to browse for a new value (a file picker for the tiger binary, a folder picker otherwise), and the setting is written for you.
 
 ![The Paths group listing the game, script_docs logs, mod, mod projects, Workshop listing and tiger paths, each with a detected, set, default or downloaded chip and its path](images/project-paths.png)
 
@@ -73,7 +73,7 @@ Rows you never use go away with **Paradox: Customize Project Panel Rows**, and e
 
 **Why you care:** it groups problems by *what kind* they are, so you can knock out a whole class at once instead of walking a flat list.
 
-**How to use it:** expand a severity, then a source and code, then click a file to jump to the problem.
+**How to use it:** expand a severity, then a source and code, then click a file to jump to the problem. The title bar carries **Open the Problems Panel** and **Clear Game Problems**. A code row offers **Explain Code**, which opens that code's page in the Wiki hub, and **Suppress Code**, which adds it to `px.diagnostics.ignore` after a confirm. A file row offers **Reveal in Explorer** and **Next Problem in File**.
 
 ## Localization Coverage
 
@@ -95,7 +95,7 @@ The translation launchers sit in this view's title bar, next to the numbers they
 
 **What it shows:** for the definition at your cursor, what references it and what it references, grouped by kind.
 
-**How to use it:** run **Paradox: Show Dependencies of Definition at Cursor**, then click any entry to jump to the site.
+**How to use it:** run **Paradox: Show Dependencies of Definition at Cursor**, then click any entry to jump to the site. The title bar has **Show for Cursor**, **Clear the Dependencies View** and an info note saying what the view answers; each row offers **Show Dependencies of This**, **Find All References** and **Copy Name**.
 
 ## Event Graph
 
