@@ -44,7 +44,7 @@ A calendar has exactly one `epoch`, so it has at most two eras: `before` it and 
 { "epoch": 4031, "after": "TA", "before": "SA" }
 ```
 
-Script year 4031 reads `1 TA` and 4030 reads `1 SA`, but the Second Age counts backwards from its end rather than forwards from its start, and the First Age has no display form at all. Dates outside the two eras keep their script form in the hints and the hover, and Insert Date does not accept them. A list of eras is a possible extension, not a planned one; ask on the [Discord](https://discord.gg/DfEJ2H9hj4) if your mod needs it.
+Script year 4031 reads `1 TA` and 4030 reads `1 SA`, but the Second Age counts backwards from its end rather than forwards from its start, and a First Age year reads as a Second Age year counted further back (script year 500 reads `3531 SA`). Leave `before` out instead and every year under the epoch keeps its script form in the hints and the hover, and Insert Date does not accept it. A list of eras is a possible extension, not a planned one; ask on the [Discord](https://discord.gg/DfEJ2H9hj4) if your mod needs it.
 
 ## The setting, and where it has to live
 
