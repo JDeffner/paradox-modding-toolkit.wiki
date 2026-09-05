@@ -34,7 +34,7 @@ The point of the extra level: the Paradox launcher ships everything inside the m
 
 The game still has to find the mod, so New Mod writes a link into the game's own mod folder under `Documents/Paradox Interactive/<game>/mod`. On CK3 that is a small `<name>.mod` file whose `path=` line points at your project's `mod` folder. On Victoria 3 and EU5, which use `.metadata/metadata.json` instead of a descriptor, it is a folder link (a junction on Windows, so no admin rights are needed). If the Documents folder cannot be found, the toolkit says so rather than pretending the launcher will see the mod.
 
-Either way you are offered **Open in New Window** or **Add to Workspace** when the mod is ready, and **Paradox: Move Mod (between game folder and project folder)** converts a mod from one layout to the other later, carrying the Workshop listing with it.
+Either way you are offered **Open in New Window** or **Add to Workspace** when the mod is ready, and **Paradox: Move Mod (between game folder and project folder)** converts a mod from one layout to the other later, carrying the Workshop listing with it. The folder is copied and verified before the original goes, the launcher link is rewritten, and the window switches to the moved folder. A move to the game folder leaves the project folder behind when it still holds git history or notes, and a later move back puts the mod into that same project folder again.
 
 ### Opening an existing mod
 

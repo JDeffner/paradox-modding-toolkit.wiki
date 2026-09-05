@@ -95,7 +95,7 @@ The description, its translations and the gallery are text and images you will e
 
 `px.workshop.dir` sets the location, resolved against the mod's content folder (absolute paths work too). Left empty it resolves to `.px-toolkit/workshop` inside the mod, which the upload leaves out; an existing `workshop` folder next to the mod, the `<project>/mod` plus `<project>/workshop` layout of [[Getting Started]], is still picked up when it is there. The listing versions and diffs like code.
 
-**Paradox: Move Workshop Listing** (command palette) moves the folder between the two layouts in either direction. A mod that only has drafts in `workshop.json` gets its listing files created at the target. An explicit `px.workshop.dir` is cleared afterwards, since both places are what the empty default resolves to. **Paradox: Move Mod**, which converts a whole mod between the game folder and the mod projects layout, carries the listing with it the same way.
+**Paradox: Move Workshop Listing** (command palette) moves the folder between the two layouts in either direction. A mod that only has drafts in `workshop.json` gets its listing files created at the target. An explicit `px.workshop.dir` is cleared afterwards, since both places are what the empty default resolves to. A mod that sits directly in the game's mod folder is offered no sibling: `../workshop` there would be one folder shared by every installed mod. **Paradox: Move Mod**, which converts a whole mod between the game folder and the mod projects layout, carries the listing with it the same way.
 
 Old root language folders (`german/` rather than `translations/german/`) are still read and move on the next save. A listing that still holds a `description.md` is converted to `description.bbcode` once, the first time the panel reads it, with a notice; the text is the BBCode the upload sent Steam anyway.
 
@@ -103,7 +103,7 @@ Old root language folders (`german/` rather than `translations/german/`) are sti
 
 The download button in the toolbar asks which parts to write, the same list as Publish plus the main preview image: details into `item.json` (title, tags, visibility), the description, the translations, the gallery images and videos, the requirements, the preview.
 
-This overwrites. The confirmation dialog lists the exact folder, the exact files, and the fact that local text never uploaded to Steam is lost. Commit or copy first if it matters. Steam is asked about every Workshop language in one query, so translations you added on the website come down too.
+This overwrites. The confirmation dialog lists the exact folder, the exact files, and the fact that local text never uploaded to Steam is lost. A gallery image Steam's CDN no longer serves (it answers 404 for a while after a gallery is replaced) is reported as not downloaded, and every other part still lands. Commit or copy first if it matters. Steam is asked about every Workshop language in one query, so translations you added on the website come down too.
 
 The button is also how you set the folder up in the first place, which is why it warns before creating one **inside the game's Documents mod folder** in the older sibling layout. Every installed mod lives there, and their listings would overwrite each other.
 
