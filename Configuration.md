@@ -86,7 +86,7 @@ One trap in the sibling layout: if your mods live directly in the game's Documen
 - **A single file with headlines**: the section under the headline containing the version, so `## 1.2.0` in Markdown or `[h2]1.2.0[/h2]` in BBCode.
 - **A single file without headlines**: the whole file.
 
-Markdown is converted to Steam BBCode on the way up. The panel's Changenote card offers four sources, Changelog, Release (the newest GitHub release's notes, through `gh`), Last commit and Write, and the one you pick is what uploads. See [[Steam Workshop]].
+Markdown is converted to Steam BBCode on the way up ([[Steam BBCode]] lists what each construct becomes). The panel's Changenote card offers four sources, Changelog, Release (the newest GitHub release's notes, through `gh`), Last commit and Write, and the one you pick is what uploads. See [[Steam Workshop]].
 
 ### The per-mod config folder, `.px-toolkit/`
 

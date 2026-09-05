@@ -24,6 +24,7 @@
 
 - [[Configuration]]
 - [[Steam Workshop Error Codes]]
+- [[Steam BBCode]]
 - [[Multi Mod and Translation]]
 - [[Outside VS Code]]
 - [[npm Packages]]

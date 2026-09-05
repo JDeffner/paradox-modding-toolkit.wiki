@@ -168,7 +168,7 @@ A preview starts at a fixed height, scrolls its own content on both axes so a wi
 - Tag completion on `[` with snippets that place the closing tag and put the cursor inside, and a plain closer list after `[/`. The set is what Steam actually renders: `h1` to `h3`, `b`, `i`, `u`, `strike`, `spoiler`, `url`, `img`, `list`, `olist`, `*`, `quote`, `code`, `noparse`, `hr`, tables and `previewyoutube`.
 - A live preview, exactly like Markdown's. Two buttons in the editor title bar open it to the side (`Ctrl+K V`) or in place (`Ctrl+Shift+V`), the second with the codicon preview glyph. The preview tab has its own eye icon, and its title button (**Paradox: Show BBCode Source**) jumps back to the file. It follows whichever `.bbcode` file you are editing, and it uses the same renderer and styles as the panel.
 - **Paradox: Edit BBCode as Markdown** (palette) opens the same file as Markdown, named `<file>.bbcode.md`: what you see is the BBCode converted, a save converts it back and writes the `.bbcode`, and no second file appears. VS Code's own Markdown preview and buttons work on it, and the Markdown face keeps a **Back to BBCode** button. **Convert to Markdown File** in the palette is the one that writes a real second file.
-- A **?** button in the title bar opens the Steam BBCode page in the wiki hub, which lists every tag Steam renders. The Workshop panel's description hint links to the same page.
+- A **?** button in the title bar opens the Steam BBCode page in the wiki hub, which lists every tag Steam renders. The Workshop panel's description hint links to the same page. [[Steam BBCode]] is that list here, with how the markup works and the Markdown mapping.
 - A blue `BB` file icon in the Explorer.
 
 ## When something goes wrong
@@ -190,6 +190,7 @@ The descriptor's `picture=` must be a **bare file name in the mod root**, which 
 ## Related
 
 - [[Steam Workshop Error Codes]] for every `k_EResult` an upload can come back with, and what to do about each.
+- [[Steam BBCode]] for the markup the description, translations and changenotes are written in, and what each Markdown construct becomes.
 - [[Getting Started]] for the two mod layouts and where the listing sits in each.
 - [[Configuration]] for `px.workshop.dir`, `px.workshop.changelog` and `px.modProjectsDir` in the full settings list.
 - [[Multi Mod and Translation]] for the localization work that feeds the suggested translation languages.

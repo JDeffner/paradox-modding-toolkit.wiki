@@ -116,6 +116,7 @@ The numbers themselves come from the Steamworks SDK, through the generated enum 
 ## Related
 
 - The same table inside VS Code: the **Steam Error Codes** page of the Wiki hub, next to the Steam BBCode page ([[Examples Wiki]]).
+- [[Steam BBCode]] for the 8000-byte description limit behind `k_EResultLimitExceeded`, and the markup itself.
 - [[Steam Workshop]] for the panel itself: publishing, the listing files, translations and changenotes.
 - [[Configuration]] for `px.workshop.dir` and the rest of the Workshop settings.
 - [[Supported Games]] for where each game stores the item id.

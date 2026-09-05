@@ -109,7 +109,7 @@ Every `rgb { }`, `hsv { }`, `hsv360 { }`, `hex { }` and `color = { }` value in s
 
 ## BBCode descriptions
 
-A Steam Workshop description is written as BBCode. `.bbcode` files get their own language mode with syntax highlighting and their own file icon, and a preview that opens to the side, so the text reads as it will be rendered while you write it. The title bar also carries **Edit as Markdown**, which shows the same file converted and converts it back on save, and a question-mark button that opens the Steam BBCode page with every tag Steam renders.
+A Steam Workshop description is written as BBCode. `.bbcode` files get their own language mode with syntax highlighting and their own file icon, and a preview that opens to the side, so the text reads as it will be rendered while you write it. The title bar also carries **Edit as Markdown**, which shows the same file converted and converts it back on save, and a question-mark button that opens the Steam BBCode page with every tag Steam renders. [[Steam BBCode]] has the same list, how the markup works, and what each Markdown construct turns into on save.
 
 ![A description.bbcode file with syntax highlighting and the BBCode preview open to the side](images/bbcode-preview-side-by-side.png)
 
