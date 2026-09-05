@@ -20,7 +20,6 @@ The toolkit covers three Jomini-engine games. CK3 is the game it grew up on and 
 | [[Steam Workshop]] panel and publishing | yes | yes | yes |
 | [[Custom Calendars]] in the editor (hints, hover, Insert Date) | yes | yes | yes |
 | Generate Calendar Localization (the game side) | yes | no | no |
-| Bundled AI modding skill | yes | no (CK3 content) | no (CK3 content) |
 
 **No CK3 behavior was traded away for the other two games.** Same schema, same bundled wiki data, same tiger integration, byte-identical completion ranking.
 

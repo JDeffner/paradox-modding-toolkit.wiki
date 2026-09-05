@@ -9,7 +9,7 @@ Everything the toolkit "knows" is derived from the game itself: your `script_doc
 Two more things worth knowing up front:
 
 - **It is not tied to VS Code.** The language server is standard LSP over `--stdio` and runs from neovim, Zed, Helix or your own application. See [[Outside VS Code]] and [[npm Packages]].
-- **It ships a Claude / agent skill for CK3 modding** you can drop into any AI agent that reads `SKILL.md` files ([`packages/vscode/skills/ck3-modding/`](https://github.com/JDeffner/paradox-modding-toolkit/tree/main/packages/vscode/skills/ck3-modding)). That is a separate headline feature, not part of the extension runtime.
+- **Modding with an AI agent** is a sibling project, not part of the extension: [paradox-ai-modding](https://github.com/JDeffner/paradox-ai-modding) holds the agent skills for Crusader Kings III and Victoria 3, for any agent that reads `SKILL.md` files.
 
 ## Beta notice
 

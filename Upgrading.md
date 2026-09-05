@@ -55,7 +55,7 @@ Every setting kept its name and meaning and only changed its prefix.
 
 The fastest path is to open `settings.json` (user and workspace) and replace `"ck3.` with `"px.` in those lines, then delete any `ck3.*` leftovers. Or simply delete them all and run **Paradox: Run Setup & Health Check** once: the machine paths are auto-detected anyway, and there is a new `px.gameId` to go with them (see [[Supported Games]]).
 
-New in 0.3.0: `px.gameId` and `px.trace.perf`. Gone: `ck3.tutorial`, along with the bundled 10-chapter tutorial, which is becoming a tutorial website. The AI modding skill stays.
+New in 0.3.0: `px.gameId` and `px.trace.perf`. Gone: `ck3.tutorial`, along with the bundled 10-chapter tutorial, which is becoming a tutorial website. The AI modding skill has since moved to its own repository, [paradox-ai-modding](https://github.com/JDeffner/paradox-ai-modding).
 
 ## 3. Suppression comments: `# ck3m:ignore` becomes `# px:ignore`
 
