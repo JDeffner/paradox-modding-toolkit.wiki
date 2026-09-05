@@ -36,6 +36,16 @@ Commit it with the mod and everyone working on it gets the same dates. One calen
 
 A calendar that does not make sense is ignored rather than half-applied: a missing or non-integer `epoch`, an empty `after`, a `before` that reads the same as `after`, a duplicate month name, or a `months` list that is not exactly twelve names. Typed input picks the era by its label and the month by its name, so two labels that collide would resolve to the wrong one. An older file that wrote months as `{ "name", "days" }` objects still reads; the day counts are ignored, since they never reached the game.
 
+## One epoch, two eras
+
+A calendar has exactly one `epoch`, so it has at most two eras: `before` it and `after` it. A world with several ages, a First, Second and Third Age each counted from its own year 1, cannot be declared in full. Pick the age most of your dates fall in as `after`, and the age just before it as `before`:
+
+```json
+{ "epoch": 4031, "after": "TA", "before": "SA" }
+```
+
+Script year 4031 reads `1 TA` and 4030 reads `1 SA`, but the Second Age counts backwards from its end rather than forwards from its start, and the First Age has no display form at all. Dates outside the two eras keep their script form in the hints and the hover, and Insert Date does not accept them. A list of eras is a possible extension, not a planned one; ask on the [Discord](https://discord.gg/DfEJ2H9hj4) if your mod needs it.
+
 ## The setting, and where it has to live
 
 `px.calendar` is still there as the fallback for a mod with no calendar file, and it takes the same shape. The file wins wherever both exist.
