@@ -60,6 +60,8 @@ The setting is window-scoped: VS Code reads it from the folder you actually open
 
 The month takes a number or a name, and a unique prefix is enough (`Mar`, `Narv`). The input box shows the conversion as you type, so `1000 BC March 15 → inserts 3000.3.15` sits under the field before you press Enter, and a bad date says why (`February has 28 days`). The command replaces your selection, or inserts at every cursor in a multi-cursor edit.
 
+**The creators read it too.** The Dynasty Tree shows every card's years and every date control in the mod's eras and month names, with a Calendar / Script toggle in its toolbar for the game's own `year.month.day`, and the Culture Creator checks a hybrid culture's creation date the same way ([[Content Creators]]).
+
 **Nothing rewrites your files.** The hints and the hover are display only, and Insert Date writes only where you asked it to. No existing date in your mod is ever converted.
 
 ## Making the game show the same calendar

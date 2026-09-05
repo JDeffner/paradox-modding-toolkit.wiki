@@ -16,7 +16,7 @@ The panel at the top of the container, and the first thing to look at. Everythin
 
 ![The panel header naming Crusader Kings III with an "auto-detected" chip, and the tooltip saying it is the game this workspace mods](images/project-detected-game.png)
 
-**Workspace Mods.** Every mod in the workspace as a row with two controls: a **focus dot** (pin the sidebar views to this mod, or leave "Follow active editor" selected) and an **index switch** (turn indexing off for a mod you are not working on, backed by `px.excludedMods`). The focus dots only appear once two or more mods are indexed, since with one mod there is nothing to choose. If the folder has no mod descriptor, the empty state offers **Create descriptor.mod** rather than a dead end.
+**Workspace Mods.** Every mod in the workspace as a row with two controls: a **focus dot** (pin the sidebar views to this mod, or leave "Follow active editor" selected) and an **index switch** (turn indexing off for a mod you are not working on, backed by `px.excludedMods`). The focus dots only appear once two or more mods are indexed, since with one mod there is nothing to choose. The row the views are on is lit with its name in bold, and carries a `showing` tag while the views follow the editor or a `pinned` tag once you pin it. If the folder has no mod descriptor, the empty state offers **Create descriptor.mod** rather than a dead end.
 
 ![Four workspace mods under a "Follow active editor" row, each with a focus radio and an index switch, one dimmed because its indexing is switched off](images/project-workspace-mods.png)
 
@@ -24,13 +24,15 @@ Then five launcher sections, in this order:
 
 - **View** - Event Graph, Simulate Event, GUI Widget Tree, GUI Editor, Convert Image to DDS.
 - **Share** - the Steam Workshop panel and a shortcut to the mod's Workshop page. See [[Steam Workshop]].
+- **Info** - Join the Discord, the **Wiki** hub (image guidelines, every diagnostic code's explanation, the mod report, the Steam error-code and BBCode tables, and the Modding Tools cards for the game you pick), Credits, and the [[Examples Wiki]]. The reference links sit before the creators, so they are reached without scrolling past the list of creators.
 - **Create** - **New Mod...** (a mod with its descriptor, in the game's mod folder or in the mod projects layout, see [[Getting Started]]), **New Content...** (an event, decision, trait and so on, scaffolded into the right folder with its localization keys), then the visual creators the active game has, and one row for the coat-of-arms panel: **Coat of Arms Designer** on CK3, **Flag Builder** on Victoria 3 and EU5. On CK3 the creator rows are the Trait Creator, the Dynasty Legacy Creator, the Culture Creator, the Tradition Creator and the Dynasty Tree. See [[Content Creators]].
-- **Info** - Join the Discord, the **Wiki** hub (image guidelines, every diagnostic code's explanation, the mod report, the Steam error-code and BBCode tables, and the Modding Tools list for the game you pick), Credits, and the [[Examples Wiki]].
 - **Test & Troubleshoot** - the tiger commands you reach for occasionally: Create Tiger Baseline, Find Unused Definitions, Generate the tiger config (written to `<mod>/.px-toolkit/ck3-tiger.conf` or `vic3-tiger.conf`, so an upload never ships it), Update the binary. A **Clear Game Problems (N)** row joins them while the error.log watcher has left something to clear. Running tiger itself is the status-bar item, not a row here, and on EU5, which has no tiger, the section holds nothing but that Clear row.
 
 ![The View group: Event Graph, Simulate Event, GUI Widget Tree and GUI Editor](images/project-view-group.png)
 
 ![The Info group: Join the Discord, Wiki, Credits and Examples Wiki](images/project-info-group.png)
+
+![The Create group on CK3: New Mod, New Content, the five creators and the Coat of Arms Designer](images/project-create-group.png)
 
 ![The Test & Troubleshoot group: Create Tiger Baseline, Find Unused Definitions, Generate ck3-tiger.conf and Update ck3-tiger](images/project-test-troubleshoot-group.png)
 

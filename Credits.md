@@ -2,7 +2,9 @@
 
 This toolkit stands on a lot of other people's work. Everything it "knows" is derived from a verifiable source, and much of its design was learned from tools that came before it. Thank you to the projects, data sets and communities below, and to the Paradox modding community generally for documenting engines that ship largely undocumented.
 
-The same list is in the extension: **Paradox: Credits**, the Credits row in the Project panel's Info group, or the Credits card in the Wiki hub. It names each project, what the toolkit uses it for, its license and a link, and an author with a public profile is linked too.
+The same list is in the extension: **Paradox: Credits**, the Credits row in the Project panel's Info group, or the Credits card in the Wiki hub. It lays the projects out as one grid of cards, each wearing its group (tools and data, design and icons, libraries) as an icon, with the name as the link, the license beside it and what the toolkit uses it for under it; an author with a public profile is linked too. Chips above the grid filter by group, and the hub's search reads every card.
+
+![The Credits page of the Wiki hub as a grid of cards with the group filter above it](images/wiki-credits.png)
 
 Two projects deserve singling out as the giants whose shoulders this stands on: **[cwtools](https://github.com/cwtools/cwtools)**, which pioneered editor intelligence for Paradox script and mapped out what good tooling here even looks like, and **[tiger](https://github.com/amtep/tiger)**, the validator this wraps rather than competes with. The deep diagnostics are tiger's work, surfaced in the editor.
 

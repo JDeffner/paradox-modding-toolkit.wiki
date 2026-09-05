@@ -14,18 +14,20 @@ Works for all three games. Crusader Kings III keeps the item id in `descriptor.m
 
 **Paradox: Open Steam Workshop Page** opens the item, in the Steam client when Steam is installed and in the browser otherwise. Both commands sit in the Share group, and the panel's own external-link button follows the same rule.
 
-The panel queries Steam once per mod, not on every keystroke, so editing fields costs nothing. The circular arrow button in the toolbar re-queries on demand. The line next to it reads `updated 2 Sep 2026` as Steam reports it, `asking Steam…` or `Steam unreachable`, and the unreachable state carries the reason as a tooltip.
+The panel queries Steam once per mod, not on every keystroke, so editing fields costs nothing. The circular arrow button in the toolbar re-queries on demand. The line next to it reads `asking Steam…` or `Steam unreachable`, and the unreachable state carries the reason as a tooltip.
 
-The panel lays out as one column of cards until there is real room for two, from about 1160px, with a centered cap on very wide panes. Two columns put **Item** and **Publish** first, then **Previews** and **Requirements**; the description and the translations follow at full width. Labels sit above their fields, so a narrow sidebar-open window still reads.
+The panel lays out as one column of cards until there is real room for two, from about 1160px, with a centered cap on very wide panes. On a wide pane the cards stack in two independent columns that each pack their own: **Details**, **Description** and **Previews** on the left, **Publish**, **Mod files**, **Changenote** and **Requirements** on the right, **Translations** across the bottom. A narrow pane reads them top to bottom in that order. Labels sit above their fields, so a narrow sidebar-open window still reads.
+
+![The Workshop panel on a published item: Details, Description and Previews on the left, Publish with its six part rows, Mod files, Changenote and Requirements on the right](images/workshop-panel.png)
 
 ## What the panel shows
 
-The **Item** card puts what your mod says next to what Steam says:
+The **Details** card puts what your mod says next to what Steam says:
 
-- the **preview image** (from the mod, or the item's current preview when the mod has none), with a Change button,
+- the **preview image** (from the mod, or the item's current preview when the mod has none), with a Change button, and the image rules on a chip in its corner that turns red when the image is too large,
 - **Title**, **Mod version** and **Game version**, all editable,
 - **Visibility**, **Tags** as chips, and a **Files** row whose info tip names the listing folder and the `px.workshop.dir` setting that moves it,
-- the item id, or a **Link existing item…** button when the mod has never been published,
+- the item id, or "not on the Workshop yet" for a mod that has never been published,
 - the created and last-updated dates, and a `BANNED by Steam` note if that ever applies.
 
 **Statistics** appears once Steam answers, on one row: subscribers, favorites, page visits, votes up, votes down and comments. Steam does not return every counter for every item, so a tile that has no number is left out rather than shown as zero.
@@ -34,21 +36,26 @@ While an upload or a download runs, a step strip under the toolbar names each st
 
 ## Publish and update
 
-Every part of an upload is a switch in the **Publish** card, and the switches are what actually uploads:
+Every part of an upload is a switch in the title row of the card it belongs to, and the switches are what actually uploads. The **Publish** card lists the six parts, each with a check or a cross and what it sends right now: how many previews replace the gallery, which DLC and items, how many translations, where the changenote comes from.
 
 - **Mod files**: every file of the mod, replacing what subscribers have.
-- **Details**: title, description, visibility, tags, preview image.
+- **Details**: title, description, visibility, tags and the thumbnail.
+- **Previews**: the gallery images and videos, replacing the item's gallery.
 - **Requirements**: the required DLC and Workshop items the item declares.
 - **Translations**: all of them, or one language at a time.
 - **Changenote**: the entry that shows on the item's Change Notes tab.
 
-A part that is switched off is dimmed and marked **Not uploaded**, so the card reads as a plan rather than a form. **Enable all** asks before it turns everything back on. The upload confirmation repeats the same list, plus the changenote source and the visibility riding along, and it says plainly what Steam does not: an update reaches subscribers within minutes, there is no rollback, Steam keeps no previous version, and the toolkit cannot recover anything an upload overwrote. Switch everything off and the upload is skipped with a notice.
+A part that is switched off is dimmed and marked **Not uploaded**, so the card reads as a plan rather than a form. **Enable all** asks before it turns everything back on. The upload confirmation reads as a last check: it lists the five parts with their switches and the sentence each carries on the Publish card, counts what goes as switches move, shows the changenote rendered the way Steam will show it with where it comes from, and states in a plain note that subscribers get an update within minutes and Steam keeps no previous version. The button says **Publish** for a new item and **Upload** for an existing one, and the line under the title names the item and its visibility. Switch everything off and the upload is skipped with a notice.
+
+![The upload confirmation: the parts with their switches, the changenote as Steam renders it, and the note that Steam keeps no previous version](images/workshop-upload-confirm.png)
 
 **Pre-upload checks** run in the Publish card before anything reaches Steam. A missing or overlong title, a description over 8000 bytes and a preview of 1 MB or more block the upload. A missing preview, an empty description, no tags, or a supported game version that does not cover the installed game only warn.
 
 A new item is created **private**. Nothing is visible to anyone else until you set the visibility yourself, in the panel or on the Workshop page. The dropdown offers Private, Friends only, Unlisted and Public.
 
-When the upload finishes, the toast names your mod and what was sent ("Upload complete: <your mod> updated. Sent: mod files, details, changenote."), with buttons to the item page in the Steam client and in the browser.
+When the upload finishes, the toast names your mod and what was sent, with buttons to the item page in the Steam client and in the browser.
+
+![The upload complete notification: what was sent, and Open in Steam](images/workshop-upload-done.png)
 
 **Version stamps.** Every details upload also sets the mod version, the supported game version and the game as key/value tags and metadata on the item. None of it shows on the page; it lets tools compare listings without downloading them.
 
@@ -67,9 +74,9 @@ On first publish the toolkit creates the item, writes the id down, and only then
 - **Crusader Kings III**: `remote_file_id` in `descriptor.mod`, which is where the game's own tooling looks. Because the id is written before the upload, the uploaded descriptor carries it.
 - **Victoria 3 and EU5**: `publishedFileId` in `<mod>/.px-toolkit/workshop.json`.
 
-### Link an existing item
+### A mod first published through the launcher
 
-Mods first uploaded through the launcher already have an item. Click **Link existing item…**, and the panel lists your published items for this game with their ids and last update dates. Pick one and its id is written down exactly as a fresh publish would write it. The next upload updates that item instead of creating a second one.
+A CK3 mod the launcher uploaded already carries its id in `descriptor.mod`, so the next upload from the panel updates that item. For Victoria 3 and EU5, write `"publishedFileId": "<id>"` into `<mod>/.px-toolkit/workshop.json` by hand. There is no button that picks an item from a list, on purpose: one careless pick would replace a published mod's files, and a Workshop update has no rollback.
 
 ## The listing as files
 
@@ -116,13 +123,16 @@ Add images from the panel or drop files into the folder. Video tiles lead the ga
 
 ## Changenotes
 
-The **Changenote** card offers three sources as a segmented choice, and the one you pick is exactly what uploads:
+The **Changenote** card offers four sources as a segmented choice, and the one you pick is exactly what uploads:
 
 - **Changelog**: the entry for the mod's current version, shown as rendered BBCode with its file named and an **Edit file** button beside it.
+- **Release**: the notes of the mod's newest GitHub release, a pre-release included, read through the `gh` CLI signed in as you and converted from Markdown to BBCode. A tag alone carries no text, which is why the release is read and not the tag; a release without notes says so, and a mod with no GitHub remote or no `gh` says what is missing.
 - **Last commit**: the subject of the mod's last git commit, shown as the plain text it is sent as. A mod with no commit yet says so on the card, and the upload simply carries no changenote.
 - **Write**: a box for this upload only.
 
-A missing entry says which one is missing and offers to create it. The Publish summary and the upload confirmation both name the source, so nothing is prefilled behind your back.
+The default is the changelog entry when the version has one, else the release when it has notes, else the last commit. A missing entry says which one is missing and offers to create it. The Publish card and the upload confirmation both name the source, so nothing is prefilled behind your back.
+
+![The Changenote card on the Release source: the latest GitHub release's notes rendered as BBCode](images/workshop-changenote-release.png)
 
 `px.workshop.changelog` says where the changelog lives, resolved against the workshop folder. The default is `changelog`, and it accepts three shapes:
 
@@ -146,7 +156,7 @@ Translation submits carry no changenote of their own. One upload should read as 
 
 **Description and translations are previews, not text boxes.** The panel renders the BBCode the way the Workshop page will, and the text itself is edited in its file. Every row, the default description and each translation, carries the same three buttons: **Edit file**, which opens `description.bbcode` (a language's own file for a translation) in the editor group beside the panel and creates the listing folder from your drafts when there is none yet; **Reload**, which re-reads the files; and **Fetch from Steam**, whose tooltip shows what Steam currently serves for that language. Each preview also has an edit button in its top left corner. Save the file and the preview follows: the panel watches the listing's text files.
 
-A preview starts at a fixed height, scrolls its own content on both axes so a wide table cannot push the panel sideways, and has a drag grip on its bottom edge for as much of the text as you want to see.
+A preview starts at a fixed height, scrolls its own content on both axes so a wide table cannot push the panel sideways, and is resized by a drag strip of the panel's own under the box, for as much of the text as you want to see. The preview draws `[hr]` as the one thin bright line Steam draws and headings in blue with no rule of their own, the way the Workshop page does.
 
 **Translations.** Add a language and you get a title and a description for it, shown to Workshop visitors browsing Steam in that language. The languages your mod already has localization folders for are offered first, marked `in this mod's localization`. An empty row says `empty - will not upload`. Uploading translations is one Steam submit per language, done in the same session as the main submit.
 
@@ -156,8 +166,8 @@ A preview starts at a fixed height, scrolls its own content on both axes so a wi
 
 - Syntax highlighting for tags and their parameters, headings, bold, italic, underline and strikethrough content, `[code]` and `[noparse]` blocks, and bare links. Bracket matching and auto-closing come with it.
 - Tag completion on `[` with snippets that place the closing tag and put the cursor inside, and a plain closer list after `[/`. The set is what Steam actually renders: `h1` to `h3`, `b`, `i`, `u`, `strike`, `spoiler`, `url`, `img`, `list`, `olist`, `*`, `quote`, `code`, `noparse`, `hr`, tables and `previewyoutube`.
-- A live preview, exactly like Markdown's. Two buttons in the editor title bar open it to the side (`Ctrl+K V`) or in place (`Ctrl+Shift+V`). The preview tab has its own eye icon, and its title button (**Paradox: Show BBCode Source**) jumps back to the file. It follows whichever `.bbcode` file you are editing, and it uses the same renderer as the panel.
-- **Edit as Markdown** opens the same file as Markdown, named `<file>.bbcode.md`: what you see is the BBCode converted, a save converts it back and writes the `.bbcode`, and no second file appears. VS Code's own Markdown preview and buttons work on it, and **Back to BBCode** returns. **Convert to Markdown File** in the palette is the one that writes a real second file.
+- A live preview, exactly like Markdown's. Two buttons in the editor title bar open it to the side (`Ctrl+K V`) or in place (`Ctrl+Shift+V`), the second with the codicon preview glyph. The preview tab has its own eye icon, and its title button (**Paradox: Show BBCode Source**) jumps back to the file. It follows whichever `.bbcode` file you are editing, and it uses the same renderer and styles as the panel.
+- **Paradox: Edit BBCode as Markdown** (palette) opens the same file as Markdown, named `<file>.bbcode.md`: what you see is the BBCode converted, a save converts it back and writes the `.bbcode`, and no second file appears. VS Code's own Markdown preview and buttons work on it, and the Markdown face keeps a **Back to BBCode** button. **Convert to Markdown File** in the palette is the one that writes a real second file.
 - A **?** button in the title bar opens the Steam BBCode page in the wiki hub, which lists every tag Steam renders. The Workshop panel's description hint links to the same page.
 - A blue `BB` file icon in the Explorer.
 

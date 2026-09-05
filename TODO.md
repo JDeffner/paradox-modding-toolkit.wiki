@@ -3,19 +3,23 @@
 Maintenance notes for this wiki. Not user documentation. Nothing here blocks a
 reader, so it is deliberately kept out of `_Sidebar.md`.
 
-## Screenshots to take for the 0.4.0 pages
+## Screenshots taken for the 0.4.0 pages (2026-09-05)
 
-The 0.4.0 documentation pass (2026-09-01) added four pages and reworked five,
-all text-only for now. Worth capturing, in rough value order:
+Captured on the test mod *Does The Folder Leak* (mod projects layout, a
+calendar declared, one of each creator's definitions, a private Workshop item),
+full VS Code window at 1584x992 with the side bar hidden for the panel shots:
+`trait-creator.png`, `legacy-creator.png`, `culture-creator.png`,
+`tradition-creator-layers.png`, `dynasty-tree.png`, `dynasty-tree-picker.png`
+(top crop), `coa-designer.png`, `workshop-panel.png`,
+`workshop-changenote-release.png` (card crop), `workshop-upload-confirm.png`
+(dialog crop), `workshop-upload-done.png` (notification crop), `wiki-hub.png`,
+`wiki-modding-tools.png`, `wiki-credits.png`, and the side-bar crops
+`project-view.png` and `project-create-group.png`. Vanilla definitions were
+opened where the mod's own were empty (Brave, Norse, the Abbadid dynasty), so
+the previews have something to show.
 
-- **[[Content Creators]]** (new page, 2026-09-05): the Trait Creator with its
-  tooltip preview; the Dynasty Legacy Creator's track row with five perk
-  tiles; the Dynasty Tree; the Coat of Arms Designer's two panels with a
-  frame picked.
-- **[[Steam Workshop]]**: the panel with a published item (Item card plus the
-  Statistics tiles); the Publish card with its part switches and Not uploaded
-  chips; the Changenote card on the Changelog source; the Requirements DLC
-  grid; the upload confirmation dialog with the no-rollback note.
+Still worth capturing, in rough value order:
+
 - **[[Examples Wiki]]**: a scope article with its "Effects in faith scope"
   chip wall; an example site block with the highlighted match line; a
   variable article with its SET/READ sites; the Wiki hub with a diagnostic
@@ -25,12 +29,11 @@ all text-only for now. Worth capturing, in rough value order:
 - **[[Running the Game]]**: the Run button dropdown on a CK3 script file; the
   Run and Debug dropdown listing the five CK3 presets.
 - **[[Sidebar Views]]**: the Paths section with its origin badges; the New
-  Mod location quick pick.
-- **Stale**: `project-view.png` predates the top-level launcher sections and
-  the Paths section; `mod-report.png` shows the old markdown preview instead
-  of the styled panel page; `wiki-hub.png` predates the Steam Error Codes,
-  Steam BBCode and Modding Tools cards and the game switch; the Create-group
-  and View-group shots predate the creator rows.
+  Mod location quick pick; a multi-mod Workspace Mods list with the focused
+  row lit and a `pinned` tag.
+- **Stale**: `mod-report.png` shows the old markdown preview instead of the
+  styled panel page; the Info-group and View-group shots predate the creator
+  rows and the Info-above-Create order.
 
 ## Screenshots to retake
 
@@ -91,7 +94,7 @@ the Setup & Health Check report, and one of the Settings UI showing the four
 Taken on 2026-08-11 for 0.3.0, or 2026-08-25 for the tool pages. Leave them
 alone.
 
-`project-view.png`, `event-simulator.png`, `dds-viewer.png`,
+`event-simulator.png`, `dds-viewer.png`,
 `sticky-scroll-outline.png`, `gui-tree-focus-subtree.png`,
 `info-docs-side-by-side.png`, `vanilla-examples-picker.png`,
 `gui-editor-overview.png`, `gui-editor-inspector.png`,
@@ -108,7 +111,8 @@ embeds `event-graph.png`.
 
 Match the current set so the wiki reads as one session:
 
-- Same mod: *Cultivation: The Path to Immortality*, opened as a CK3 workspace.
+- Same mod: *Cultivation: The Path to Immortality*, opened as a CK3 workspace,
+  or *Does The Folder Leak* for the 0.4.0 panel shots.
 - Same dark theme and window size as the 0.3.0 shots.
 - Full window, not a cropped panel, except where the current set crops.
 - PNG, written over the existing filename, so no page link has to change.

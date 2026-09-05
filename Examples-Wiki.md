@@ -110,11 +110,13 @@ It holds:
 - **One page per diagnostic code**, each with its severity, what the toolkit saw, and what the game does with the file if you leave it. A row leads with one coloured symbol for its severity, in the theme's own Problems colours, with the word on hover.
 - **Mod Report**, the content counts, problems, localization coverage and overrides of the focused mod, built when you open it.
 - **Steam Error Codes**, the full table of Workshop result codes ([[Steam Workshop Error Codes]]), and **Steam BBCode**, every tag Steam renders in a description or changenote. The question-mark button in a `.bbcode` file's title bar opens the second one.
-- **Modding Tools**, the tools other modders built for the game you mod, curated from that game's own wiki list: validators, translators, map and history editors, audio and 3D tools, each row linking the tool. Tools the toolkit does the job of are left out, so the page never sends you to install something you already have, and an "Add a tool" section says how to tell the maintainer about one that fills a gap.
-- **Credits**, the same page as [[Credits]], listing every project the toolkit builds on.
+- **Modding Tools**, the tools other modders built for the game the switch is on, curated from each game's own wiki list: validators, translators, map and history editors, audio and 3D tools, as one grid of cards, each wearing its type as an icon, with chips above the grid filtering by type. A tool that serves several games is one card. Tools the toolkit does the job of are left out, so the page never sends you to install something you already have, and an "Add a tool" section says how to tell the maintainer about one that fills a gap.
+- **Credits**, the same page as [[Credits]], every project the toolkit builds on as the same kind of card grid.
 - A **launcher** for the Examples Wiki.
 
-**A game switch** sits at the top of the hub's sidebar. It picks the game the pages are shown for, so you can read another game's Modding Tools without changing your workspace, and it starts on the workspace's own game.
+![The Modding Tools page: cards by type with the filter chips above them](images/wiki-modding-tools.png)
+
+**A game switch** sits at the top of the hub's sidebar, the toolkit's own dropdown. It picks the game the pages are shown for, so you can read another game's Modding Tools without changing your workspace, and it starts on the workspace's own game.
 
 The search box reads titles *and* the text of every page, so searching `UTF-8` finds the encoding diagnostic whose code you would otherwise have to know.
 
