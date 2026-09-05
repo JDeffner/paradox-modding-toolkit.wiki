@@ -68,7 +68,7 @@ A mod declares its own display calendar in `<mod>/.px-toolkit/calendar.json`, wh
 "px.calendar": { "epoch": 4000, "after": "AD", "before": "BC" }
 ```
 
-`epoch` is the script year displayed as year 1 of the later era, `after` labels years from the epoch on, `before` labels the years underneath it (omit `before` for a single-era calendar, and give the two eras different labels). An optional `months` array replaces the standard twelve with your own distinct names and day counts: `[{ "name": "Narvinye", "days": 30 }, …]`. **Paradox: Generate Calendar Localization** writes the matching game-side loc, era math plus date-format overrides, into the mod.
+`epoch` is the script year displayed as year 1 of the later era, `after` labels years from the epoch on, `before` labels the years underneath it (omit `before` for a single-era calendar, and give the two eras different labels). An optional `months` array of twelve strings gives the engine's months your own names: `["Narvinye", "Nenime", …]`. **Paradox: Generate Calendar Localization** writes the matching game-side loc, era math plus date-format overrides, into the mod.
 
 The setting is **window-scoped**, which decides where it goes. VS Code reads a `.vscode/settings.json` only when that exact folder is the one you opened, so a calendar declared inside a mod subfolder (`<project>/mod/.vscode/settings.json`) is ignored and every calendar feature silently stays off. When the toolkit finds such a stray declaration it warns once per workspace and offers **Move Into Mod**, which writes the calendar file where it counts, alongside a button that opens the ignored settings file.
 

@@ -21,20 +21,20 @@ Commit it with the mod and everyone working on it gets the same dates. One calen
 | `epoch` | yes | Script year shown as year 1 of the `after` era. A whole number, 1 or more |
 | `after` | yes | Era label for script years at or past the epoch: `AD`, `TA`, `AC` |
 | `before` | no | Era label for earlier years. Leave it out for a single-era calendar, and years before the epoch get no display form |
-| `months` | no | Your own months, first month first, each with a `name` and a `days` count. Left out, you get the standard twelve (February 28, since the engine has no leap years) |
+| `months` | no | The engine's twelve months under your own names, first month first, as twelve strings. Left out, you get January to December. Only the names are yours: the game's month lengths (31 28 31 30 31 30 31 31 30 31 30 31, no leap years) cannot be changed |
 
 ```json
 {
   "epoch": 4000,
   "after": "TA",
   "months": [
-    { "name": "Narvinye", "days": 30 },
-    { "name": "Nenime", "days": 30 }
+    "Narvinye", "Nenime", "Sulime", "Viresse", "Lotesse", "Narie",
+    "Cermie", "Urime", "Yavannie", "Narquelie", "Hisime", "Ringare"
   ]
 }
 ```
 
-A calendar that does not make sense is ignored rather than half-applied: a missing or non-integer `epoch`, an empty `after`, a `before` that reads the same as `after`, a duplicate month name, or a month with fewer than 1 or more than 999 days. Typed input picks the era by its label and the month by its name, so two labels that collide would resolve to the wrong one.
+A calendar that does not make sense is ignored rather than half-applied: a missing or non-integer `epoch`, an empty `after`, a `before` that reads the same as `after`, a duplicate month name, or a `months` list that is not exactly twelve names. Typed input picks the era by its label and the month by its name, so two labels that collide would resolve to the wrong one. An older file that wrote months as `{ "name", "days" }` objects still reads; the day counts are ignored, since they never reached the game.
 
 ## The setting, and where it has to live
 
@@ -74,8 +74,7 @@ These are the only calendar files the command touches, and the names are fixed. 
 Four things to know before you run it:
 
 - **CK3 only for now.** The date-format key names are verified against the game's own files and binary, and only CK3's are. On Victoria 3 and EU5 the command says so and writes nothing; the editor-side hints, hover and Insert Date work on all three games regardless.
-- **The number of months is engine-fixed.** Twelve, and no loc key changes that. Declare twelve custom months and their names replace the vanilla ones. Declare a different count and the command skips the month names and tells you why.
-- **Custom `days` counts are editor-side only.** They decide which dates the hints and Insert Date accept. The game keeps 31/28/31 and so on.
+- **The months are engine-fixed.** Twelve, with the lengths above, and no loc key changes either. Declare twelve names and they replace the vanilla ones everywhere a date is written.
 - **One language per run.** Other languages your mod ships need the same two files in their own folders. Switch `px.locLanguage` and run again.
 
 The generated files carry a header saying they came from your calendar declaration, because hand-editing them and then regenerating loses the edit.
