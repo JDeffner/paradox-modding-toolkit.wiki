@@ -2,6 +2,8 @@
 
 This page gets the extension installed and pointed at your game in about five minutes.
 
+New to modding? Follow [[First Mod]] after setup. If a step fails, use [[Troubleshooting]]. For non-default installations and remote editors, read [[Platform Support]] first.
+
 ## 1. Install the extension
 
 The extension is **Paradox Modding Toolkit**, id `JDeffner.px-toolkit`. The Marketplace listing is live and carries the current beta.
@@ -55,7 +57,7 @@ Open the command palette (Ctrl+Shift+P) and run **Paradox: Run Setup & Health Ch
 - checks the dump folder (where the game writes `error.log` and the `script_docs` dumps),
 - offers to download **tiger**, the validator the diagnostics integration wraps, where one exists for the game.
 
-The default answer to "what do I need to configure?" is **nothing**. Setup auto-detects the machine paths, and everything in [[Configuration]] is optional. Run Setup once and you are ready to edit.
+On a detected Steam installation, Setup fills in the paths. Check that it names the intended game and mod, finds the game data folder, and reports a usable data source. Open a script file: its language mode should say Paradox Script for that game, completion should offer engine words, and hovering one should show documentation. If any of those checks fail, use [[Troubleshooting]] before creating content.
 
 The walkthrough (`Get started with the Paradox Modding Toolkit`, in VS Code's Welcome page) covers the same ground step by step if you prefer that.
 

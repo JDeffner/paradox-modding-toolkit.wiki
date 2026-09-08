@@ -1,6 +1,6 @@
 # Embedding px-lsp in an application
 
-> Mirror of [`docs/EMBEDDING.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/EMBEDDING.md) (the canonical copy, versioned with the server). Current as of `@px-lsp/server` 0.3.1.
+> Mirror of [`docs/EMBEDDING.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/EMBEDDING.md), the canonical copy versioned with the server.
 
 How to run the px-lsp language server (`@px-lsp/server`) inside a desktop
 application that already knows where the game, the logs and the mod live.
@@ -536,6 +536,8 @@ that ships `script_docs` (add `-- --game <id>` for one). They carry
 a version that `createBrowserLanguageService` checks, so a payload baked by a
 different server version fails loudly at startup instead of producing subtly
 wrong answers.
+
+Browser hovers use plain Markdown without VS Code command links, HTML spans, theme variables or codicons. Completion items retain snippet tabstops for the host to expand. Each synchronous browser feature call restores the surrounding host's output capabilities before it returns.
 
 ### What a browser build cannot know
 

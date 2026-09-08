@@ -1,13 +1,13 @@
 # Supported Games
 
-The toolkit covers three Jomini-engine games. CK3 is the game it grew up on and is where every feature exists; the other two get the same language core, and this page says exactly where they stop.
+The toolkit covers three Jomini-engine games. CK3 is the game it grew up on. The three games share the language core, with different visual tools and validation support as listed below.
 
 ## What each game gets
 
 | | Crusader Kings III | Victoria 3 | Europa Universalis V |
 |---|---|---|---|
 | Language support (completion, hover, navigation, references, rename, diagnostics) | full | full | full |
-| Folder schema | 156 entries, verified against a live install | 72 entries, verified against a live install | 518 entries, **community-sourced and not yet verified against a live install** |
+| Folder schema | 156 entries, verified against a live install | verified against a live install | 518 entries, **community-sourced and not yet verified against a live install** |
 | Engine vocabulary before you dump `script_docs` | bundled wiki tables + dump snapshot | bundled dump snapshot | none yet |
 | Deep validation | ck3-tiger, auto-download | vic3-tiger, auto-download | none exists yet |
 | Sidebar views, event graph, event simulator, mod report, coverage | yes | yes | yes |
@@ -56,7 +56,7 @@ The dump format differs too: CK3 emits the classic block format, Vic3 and EU5 em
 
 First-class as of 0.3.0, verified against a live install rather than assumed:
 
-- **72 schema entries**, checked folder by folder against the real game tree. Its required-localization patterns follow the same rule as CK3's: a pattern only ships if at least 95% of vanilla definitions actually satisfy it, measured against the real loc keys, so a `missing-required-loc` warning means something.
+- **Folder schema checked folder by folder** against the real game tree. Its required-localization patterns follow the same rule as CK3's: a pattern only ships if at least 95% of vanilla definitions actually satisfy it, measured against the real loc keys, so a `missing-required-loc` warning means something.
 - A **579-widget GUI schema** for `.gui` completion and the widget tree.
 - **vic3-tiger** auto-downloads and runs like ck3-tiger does. error.log diagnostics are sourced `vic3-game`, structural ones `vic3-script`.
 - **Simulate Event reads Vic3 events properly**: the `flavor` line (present on 2,073 of 2,261 vanilla events) resolves through your localization and shows under the description, and `cancellation_trigger` is walked as its own step right after the trigger it re-checks.

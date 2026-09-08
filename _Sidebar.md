@@ -1,10 +1,16 @@
+**Start here**
+
+- [[First Mod]]
+- [[Getting Started]]
+- [[Supported Games]]
+- [[Platform Support]]
+- [[Troubleshooting]]
+
 <details open>
 <summary><strong>Using the extension</strong></summary>
 
 - [[Home]]
 - [[Feature Overview]]
-- [[Getting Started]]
-- [[Supported Games]]
 - [[Editor Features]]
 - [[Examples Wiki]]
 - [[Sidebar Views]]

@@ -1,6 +1,6 @@
 # Outside VS Code
 
-The language server is standard LSP over `--stdio`. Everything that is not a webview works from neovim, Zed, Helix or any other LSP client, and the server can be embedded in your own application. A web page, which cannot spawn a process at all, gets the language service as a plain library instead (see below).
+The language server is standard LSP over `--stdio`. The language features listed below work through LSP. Neovim has a tested setup; Zed and Helix integrations have not been verified by this project. The server can also be embedded in your own application. A web page, which cannot spawn a process at all, gets the language service as a plain library instead (see below).
 
 This page is the orientation. The setup reference that ships with the server and is updated alongside it is [`packages/server/README.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/packages/server/README.md).
 
@@ -22,7 +22,7 @@ Hovers, code actions and completion inserts adapt to the client automatically, o
 - `hoverIcons` is off by default, and the default is the point: a hover kind badge is a `■` square rather than a `$(codicon)` glyph, because a client that does not render theme icons would print the literal text `$(symbol-method)`.
 - `fileLinks` is off, so every location a hover would link (provenance, variable and saved-scope set sites, define sources, `#format` sources, datafunction examples, texture paths) renders as the same `file.txt:12` label with no link. No dead links.
 - `commands` lists the `px.*` command ids your client registers, and the server only emits links and code actions for the listed ones. Unlisted, the localization quick fix becomes a real `WorkspaceEdit`, and the hover's reference count (`px.showReferences`) and its Examples Wiki link (`px.showExamplesWiki`) are dropped rather than rendered unclickable.
-- File watching is the server's job unless you claim it: it registers `workspace/didChangeWatchedFiles` dynamically, so external edits re-index without a restart. Index health goes to `window/logMessage` either way.
+- For clients that advertise dynamic file-watcher registration, the server registers `workspace/didChangeWatchedFiles` unless the host claims its own watcher. Without either mechanism, external edits need a server restart; open-document edits still reach the server through LSP document sync. Index health goes to `window/logMessage` either way.
 
 Nothing has to be configured for any of this. Do **not** declare the `client` capability flags, they are how the VS Code client announces itself.
 
@@ -100,6 +100,12 @@ vim.lsp.enable("px_lsp")
 Do **not** set the `client` capability flags: they are how the VS Code client announces itself, and declaring none of them gives the plain-client behavior described above. On neovim 0.10, use `require("lspconfig.configs")` with the same `cmd`/`init_options` and `root_dir = require("lspconfig.util").root_pattern("descriptor.mod", ".metadata")`.
 
 **Failure modes to recognize:** a file with no diagnostics, no highlighting and an empty completion popup is almost always a filetype problem. Check `:set filetype?` first, a `.txt` that stayed `text` never reaches the server. If `root_markers` never match, the server falls back to the first workspace folder and mod-scoped features stay silent. `:LspLog` carries the server's self-diagnosis lines (resolved data folder, token and definition counts).
+
+## Zed and Helix: integration status
+
+These clients are not covered by the project's current editor verification. Do not treat the server's standard transport as proof that filetypes, snippets and external file watching are configured in your editor.
+
+Helix supports custom language entries and initialization options in `languages.toml` ([official configuration reference](https://docs.helix-editor.com/languages.html)). A future tested recipe must set the language IDs, descriptor root markers and `settings.gameId`, and check file watching as well as completion. This project does not currently ship a tested Zed integration. Use the Neovim recipe above for the verified alternative.
 
 ## Dump your own game data
 

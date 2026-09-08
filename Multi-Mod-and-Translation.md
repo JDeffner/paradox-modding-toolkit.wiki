@@ -55,7 +55,7 @@ Then work through the remaining keys with **Translate Missing Keys (one by one)*
 
 All three launchers live on that view's title bar: Add Language and Translate Missing Keys as buttons, New Translation Mod in the `...` menu.
 
-> **Current limitation:** the translation-mod scaffolder writes a launcher-style `descriptor.mod`. That is correct for CK3, but Victoria 3 and EU5 mods use the `.metadata/metadata.json` form, so on those two games you will need to write the descriptor yourself. Everything else the scaffolder produces is game-independent.
+> **Descriptors are generated for the active game.** CK3 gets `descriptor.mod`; Victoria 3 and EU5 get `.metadata/metadata.json`. A metadata dependency uses the source mod's `id` when present. Check the launcher playset before testing the translation.
 
 To add a language to *your own* mod instead, use **Paradox Localization: Add Language (scaffold files)**.
 
