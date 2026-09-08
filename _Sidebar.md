@@ -6,6 +6,13 @@
 - [[Platform Support]]
 - [[Troubleshooting]]
 
+**Use the language server**
+
+- [[Editor setup|Outside VS Code]]
+- [[Install packages|npm Packages]]
+- [[Embed in an application|Embedding]]
+- [[Wire protocol|Protocol Reference]]
+
 <details open>
 <summary><strong>Using the extension</strong></summary>
 
@@ -32,10 +39,6 @@
 - [[Steam Workshop Error Codes]]
 - [[Steam BBCode]]
 - [[Multi Mod and Translation]]
-- [[Outside VS Code]]
-- [[npm Packages]]
-- [[Embedding]]
-- [[Protocol Reference]]
 - [[Upgrading]]
 - [[Contributing]]
 - [[Credits]]

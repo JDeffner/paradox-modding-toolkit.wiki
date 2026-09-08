@@ -1,11 +1,11 @@
 # px-lsp wire protocol
 
-> Mirror of [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PROTOCOL.md) (the canonical copy, versioned with the protocol package). Current as of `@px-lsp/protocol` 0.2.1.
+> Mirror of [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PROTOCOL.md) (the canonical copy, versioned with the protocol package). Current as of `@px-lsp/protocol` 0.2.3.
 
 The contract between the px-lsp language server (`@px-lsp/server`)
 and any client — the bundled VSCode extension, neovim, or an embedding
 application spawning `px-lsp --stdio`. TypeScript clients should import
-the method constants and payload types from `@px-lsp/protocol` (see [[npm Packages]])
+the method constants and payload types from `@px-lsp/protocol/protocol` (see [[npm Packages]])
 (the single source of truth); this document mirrors that file for
 non-TypeScript consumers.
 
@@ -84,6 +84,7 @@ interface ParadoxSettings {
   workspaceMods?: string[];    // mods being EDITED (reference indexing + diagnostics)
   locLanguage: string;         // "english", ...
   scopeInlayHints: boolean;
+  indexAssets?: boolean;      // default true; index .asset definitions and references
   hoverDetail?: "compact" | "standard" | "full"; // how much a hover shows; default "standard"
   calendar?: CalendarSetting;  // FALLBACK custom era calendar for date display (inlay hints + hover); absent = off.
                                //   A mod's own <mod>/.px-toolkit/calendar.json (same shape) wins for files under
@@ -97,6 +98,8 @@ interface ParadoxSettings {
   diagnosticsVanilla: boolean;         // false (default) = never diagnose game files
 }
 ```
+
+`indexAssets` defaults to `true`. Set it to `false` to skip `.asset` definition and reference indexing across workspace mods, dependency mods and vanilla, including on-demand reference searches. Changing it through `paradox/configChanged` rebuilds the index without a restart. Open-file syntax features and on-demand texture previews remain available. Support for `.asset` indexing comes from the active game profile.
 
 Every capability in `client` is independent and defaults to **off**, so a
 client declares exactly what it implements and the server tailors its output

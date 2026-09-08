@@ -13,7 +13,7 @@ initialization options an application should send, the wire surface beyond
 standard LSP, and what deliberately does not exist for a non-VS Code client.
 
 The wire types are the contract. TypeScript hosts should import them from
-`@px-lsp/protocol` (see [[npm Packages]]); everyone else reads the [[Protocol Reference]], which
+`@px-lsp/protocol/protocol` (see [[npm Packages]]); everyone else reads the [[Protocol Reference]], which
 mirrors that file method by method.
 
 ## The process contract
@@ -167,6 +167,8 @@ concrete:
   dependency mods go in `parentPaths` instead, base first, in load order.
 - **`locLanguage`** selects the localization language for inlay previews and
   coverage.
+
+Set `indexAssets: false` to skip graphics `.asset` definition and reference indexing in all roots. It defaults to `true` for profiles that support `.asset` files. Send the changed settings through `paradox/configChanged` to rebuild the index without a restart. This does not disable open-file syntax features or on-demand texture previews.
 
 The remaining settings (`parentPaths`, `scopeInlayHints`, `diagnosticsIgnore`,
 `diagnosticsIgnorePatterns`, `diagnosticsVanilla`) are documented in

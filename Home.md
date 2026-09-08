@@ -6,6 +6,8 @@ The extension bundles a language server with a real Paradox-script parser, so yo
 
 Everything the toolkit "knows" is derived from the game itself: your `script_docs` dumps, the vanilla files, Paradox's own `_*.info` format docs, a small verified schema table. After a game patch, regenerate your dumps to update the engine vocabulary. Bundled snapshots, schemas and visual layout rules may still need a toolkit update.
 
+**Build with the language server:** [[Editor setup|Outside VS Code]] · [[Install packages|npm Packages]] · [[Embed in an application|Embedding]] · [[Wire protocol|Protocol Reference]]
+
 Two more things worth knowing up front:
 
 - **Other editors and applications:** the language server uses standard LSP over `--stdio`. The Neovim setup is tested; Zed and Helix integrations are unverified. See [[Outside VS Code]] and [[npm Packages]].
