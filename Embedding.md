@@ -1,19 +1,19 @@
 # Embedding px-lsp in an application
 
-> Mirror of [`docs/EMBEDDING.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/EMBEDDING.md) (the canonical copy, versioned with the server). Current as of `@px-lsp/server` 0.3.1.
+> Mirror of [`docs/EMBEDDING.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/EMBEDDING.md), the canonical copy. Includes unreleased changes.
 
 How to run the px-lsp language server (`@px-lsp/server`) inside a desktop
 application that already knows where the game, the logs and the mod live.
 
 The audience is the person wiring the server into a host application, not an
 editor user. If you are configuring neovim or another editor, read
-the [server README](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/packages/server/README.md) instead: it covers filetypes, root markers and the
+[server README](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/packages/server/README.md) instead: it covers filetypes, root markers and the
 setup failure modes. This document covers the process contract, the
 initialization options an application should send, the wire surface beyond
 standard LSP, and what deliberately does not exist for a non-VS Code client.
 
 The wire types are the contract. TypeScript hosts should import them from
-`@px-lsp/protocol` (see [[npm Packages]]); everyone else reads the [[Protocol Reference]], which
+`@px-lsp/protocol/protocol`; everyone else reads [[Protocol Reference]], which
 mirrors that file method by method.
 
 ## The process contract
@@ -168,9 +168,17 @@ concrete:
 - **`locLanguage`** selects the localization language for inlay previews and
   coverage.
 
+Set `indexAssets: false` to skip graphics `.asset` definition and reference indexing in all roots. It defaults to `true` for profiles that support `.asset` files. Send the changed settings through `paradox/configChanged` to rebuild the index without a restart. This does not disable open-file syntax features or on-demand texture previews.
+
+Set `texturePreviewBackground` to `checkerboard` (the default), `dark`, `light`, or a six-digit hex color to choose the background behind texture hover images. Invalid values use checkerboard. The background is part of the generated thumbnail, so it works with ordinary Markdown image rendering. A settings update changes subsequent hovers without an index rebuild. VS Code uses the same workspace choice for its DDS editors; source files and exported PNGs retain their transparency.
+
+Declare the supported completion documentation formats in `textDocument.completion.completionItem.documentationFormat`, in preference order. Omit it or send `["plaintext"]` for plain insertion previews and value hints. The exported snippet catalogue keeps its explicitly documented Markdown format regardless of these capabilities.
+
+Set `completionMode` to `minimal` (the default), `examples`, or `names` to control ordinary script keyword insertion. Minimal adds the documented operator and blank values and the fields from valid documented examples or scripted parameters, omitting fields marked optional. Examples restores the documented example values and scripted-call parameters. Names inserts only the keyword. Explicit definition templates and the `paradox/snippets` catalogue retain their full templates in every mode. The standard `snippetSupport` capability still decides whether inserts carry tabstops or plain text. This setting applies through `paradox/configChanged` without an index rebuild. Resolving a completion adds an insertion preview and expected-value descriptions from the token documentation or the definition's `@param` tags. Example values are not treated as confirmed datatypes. These hints are documentation only; `insertText` is unchanged.
+
 The remaining settings (`parentPaths`, `scopeInlayHints`, `diagnosticsIgnore`,
 `diagnosticsIgnorePatterns`, `diagnosticsVanilla`) are documented in
-the [[Protocol Reference]]. Push the whole settings object again as
+[[Protocol Reference]]. Push the whole settings object again as
 `paradox/configChanged` whenever the user changes any of it; the server
 re-resolves without a restart.
 
@@ -249,7 +257,7 @@ The full set an embedder should consider, and what each one buys:
 
 The concrete per-capability behavior (what the hover looks like without
 `hoverHtml`, which quick fix replaces which) is the "Degraded modes" section of
-the [[Protocol Reference]].
+[[Protocol Reference]].
 
 ### dataDir
 
@@ -272,9 +280,9 @@ that **contains** the per-game folders, not one of them.
 Both files resolve independently under `<dataDir>/<gameId>/`, and the whole
 path is re-derived when `paradox/configChanged` switches the game, so the
 override stays profile-correct. A `<gameId>/` folder holding only one of the
-two assets, or missing entirely, is a supported state and not an error: only
-CK3 ships a wiki mirror, so Vic3 and EU5 report `tokens: 0` in `paradox/status`
-until the user dumps `script_docs`.
+two assets, or missing entirely, is a supported state and not an error.
+
+CK3 and Victoria 3 ship script-doc snapshots, and all three games ship data-type dump snapshots. User-generated dumps take priority; a missing bundle remains a supported state.
 
 `wikidocsDir` is the **deprecated** predecessor. It overrides the `wikidocs/`
 folder alone, leaves `freqs.json` on the bundle root, and does not follow a
@@ -343,13 +351,13 @@ special, which is the point. Two things follow:
 ## The paradox/* methods, by audience
 
 Beyond standard LSP the server answers a set of custom requests. A plain client
-can ignore all of them. Full payload shapes are in the [[Protocol Reference]] and
-[`packages/protocol/src/protocol.ts`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/packages/protocol/src/protocol.ts).
+can ignore all of them. Full payload shapes are in [[Protocol Reference]] and
+[protocol types](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/packages/protocol/src/protocol.ts).
 
 | If you are building | Wire these |
 |---|---|
 | Anything at all | `paradox/configChanged` (push settings without a restart), `paradox/status` and `paradox/indexChanged` (server to client; index health and a re-query signal) |
-| A status bar or an index panel | `paradox/status`, `paradox/indexStats`, `paradox/reloadDocs` (re-parse `script_docs` after the user dumps them) |
+| A status bar or an index panel | `paradox/status`, `paradox/indexStats`, `paradox/reloadDocs` (reload both script docs and data types after the user generates them) |
 | A scope indicator | `paradox/scopeAt` (see below) |
 | An “insert a definition” command or palette | `paradox/snippets` (see below) |
 | Localization tooling | `paradox/lookupLoc`, `paradox/locCoverage` |
@@ -362,6 +370,8 @@ can ignore all of them. Full payload shapes are in the [[Protocol Reference]] an
 The mod-scoped requests (`modOverview`, `locCoverage`, `overrides`) take
 `{ modRoot?: string | null }`: one workspace mod by absolute root path, or
 absent for all of them.
+
+For data health, show the script-doc and data-type sources separately. `tokensFromScriptDocs && !tokensFromBundledDumps` means a generated script dump is loaded. `StatusPayload.dataTypesSource` reports `generated`, `bundled` or `none`; absent means the server does not report it. The optional `status` in `paradox/reloadDocs` is the refreshed status, also sent through `paradox/status`. Recommend generating both dumps after game patches, then reloading. The status identifies their source, not their age.
 
 ### paradox/guiSourceEdit
 
@@ -537,6 +547,8 @@ a version that `createBrowserLanguageService` checks, so a payload baked by a
 different server version fails loudly at startup instead of producing subtly
 wrong answers.
 
+Browser hovers use plain Markdown without VS Code command links, HTML spans, theme variables or codicons. Completion items retain snippet tabstops for the host to expand. Each synchronous browser feature call restores the surrounding host's output capabilities before it returns.
+
 ### What a browser build cannot know
 
 The service has exactly one file: the one you opened. `capabilities` states
@@ -676,3 +688,7 @@ license as `NODE-LICENSE`, the bundled CK3 wiki token lists are CC BY-SA 3.0
 (`data/ck3/wikidocs/ATTRIBUTION.md`) and the EU5 schema table derives from
 MIT-licensed community CWT rules. `THIRD-PARTY-NOTICES.md` ships in both
 archives with the full texts.
+
+### Exporting generated snippets
+
+Call `paradox/snippetCatalogue` with `{}` for the full active-game catalogue, without requiring an open document or applying the cursor picker's cap. The response includes engine templates, definition and child-block skeletons, and effective indexed scripted calls. Every available variant includes snippet syntax, plain insertion text and completion-preview Markdown. An `indexing: true` response has no entries; request again after indexing finishes. VS Code uses this request for `px.exportSnippets`, which saves a self-contained, searchable HTML file with copy and print controls. See the Protocol Reference for the response fields.
