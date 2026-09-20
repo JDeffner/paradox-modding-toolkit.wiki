@@ -21,9 +21,15 @@ Select the **PX Toolkit** icon in the activity bar. Before the toolkit detects a
 1. Select **Follow the Tutorial**, then **I've never created a mod**. This turns on scope inlay hints, which label the target of scope-changing script blocks. The ordinary **Create a Mod** action keeps your current hint preference.
 2. Choose Crusader Kings III, Victoria 3 or Europa Universalis V, then enter a mod name. When you are already in a mod workspace, creation uses its active game.
 3. Keep **Game mod folder (recommended)**. The toolkit finds the folder, writes the mod descriptor and registers the mod with the launcher. It refuses to replace a mod or launcher link with the same name.
-4. Choose **Add to Current Workspace** or **Open in New Window**. Adding keeps this window and adds a folder to Explorer. A new window keeps your original workspace open. Cancelling here leaves the new mod on disk without opening it.
+4. Choose **Add to Current Workspace** or **Open in New Window**. Adding keeps this window, opens Explorer and shows the new mod's files. A new window keeps your original workspace open.
+
+The creation wizard stays open when you switch to another window or click outside its inputs. You can still cancel with Escape.
 
 ![Choose whether to add a selected mod to the current workspace or open a new window](images/mod-destination-current.png)
+
+**Created a mod but cannot see it?** If you cancel the final opening step, the files remain on disk. A notification shows the saved folder and offers **Add to Current Workspace** and **Open in New Window**. If the toast has disappeared, open **Notifications** from the bell in VS Code's status bar to use its actions. If the notification is no longer available, select **Find Existing Mod**, search for the mod's name and open it from there. This also works on older builds without the recovery notification.
+
+![A newly created CK3 mod and its descriptor are visible in Explorer after Add to Current Workspace](images/new-mod-explorer-current.png)
 
 Creating a mod does not publish it or enable it in a launcher playset. Enable it in the game's launcher when you are ready to test it.
 

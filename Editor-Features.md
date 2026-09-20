@@ -65,6 +65,8 @@ The engine's default failure mode is silent: a wrong encoding, a folder typo, or
 - references to mod-namespace events that do not exist,
 - schema-required loc keys that are missing.
 
+**Cross-file updates (unreleased).** Problems for missing events and required localization update in open scripts when another file changes. This includes unsaved edits, discarding those edits, and creating or deleting a referenced file. You do not need to edit the script that reports the problem to refresh these warnings.
+
 Descriptors get their own checks. Anything deeper than structure is tiger's job, by design. Every code, its severity and its in-game consequence is listed in [[Configuration]], and each code has a page of its own in the Wiki hub (see [[Examples Wiki]]).
 
 ## tiger integration
