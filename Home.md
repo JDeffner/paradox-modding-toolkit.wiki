@@ -2,7 +2,7 @@
 
 Mod development for **Crusader Kings III**, **Victoria 3** and **Europa Universalis V**, in VS Code, end to end.
 
-The extension bundles a language server with a real Paradox-script parser, so you get completion that knows what scope you are in, hover docs merged from the game's own `script_docs` dumps, instant diagnostics for the silent-failure class of bugs (unbalanced braces, missing BOM, folder-name traps), deep [tiger](https://github.com/amtep/tiger) integration, an event simulator, an interactive event graph, a pixel-accurate visual GUI editor, visual creators for CK3 content (traits, cultures, traditions, dynasty legacies, dynasties, coats of arms), DDS texture tooling, a searchable Examples Wiki built from vanilla usage, Steam Workshop publishing straight from the editor, and a set of activity-bar views (mod inventory, localization coverage, overrides and conflicts).
+The extension bundles a language server with a real Paradox-script parser, so you get completion that knows what scope you are in, hover docs merged from the game's own `script_docs` dumps, instant diagnostics for the silent-failure class of bugs (unbalanced braces, missing BOM, folder-name traps), deep [tiger](https://github.com/amtep/tiger) integration, an event simulator, an interactive event graph, a pixel-accurate visual GUI editor, visual creators for CK3 content (traits, cultures, traditions, dynasty legacies, dynasties, coats of arms), DDS texture tooling, a searchable Examples Wiki built from vanilla usage, Steam Workshop publishing straight from the editor, and Project controls and Explorer views for mod inventory, localization coverage, overrides and conflicts.
 
 Everything the toolkit "knows" is derived from the game itself: your `script_docs` dumps, the vanilla files, Paradox's own `_*.info` format docs, a small verified schema table. So it stays current across patches instead of rotting.
 
@@ -13,7 +13,9 @@ Two more things worth knowing up front:
 
 ## Beta notice
 
-The current release is **0.4.0 (beta)**: the visual content creators, the reworked Steam Workshop panel, the wiki hub with its Modding Tools pages, and one `.px-toolkit/` config folder per mod. It is already useful day to day, but it is a young project: features, commands, settings and defaults will still move, and you will hit rough edges. That also means your feedback lands directly on the roadmap.
+The latest published release is **[0.4.4](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.4.4)**. The wiki also documents the **unreleased editor improvements**, marked on the affected pages: a guided start, clearer Project controls, current-workspace mod discovery, batch image conversion and safer navigation through unsaved edits. A Marketplace install may not yet show these controls.
+
+This is beta software. Features, commands and defaults can change; please report a reproducible problem when you find one.
 
 - **GitHub issues:** <https://github.com/JDeffner/paradox-modding-toolkit/issues>
 - Wrong or missing folder mappings, especially for EU5, have their own **Schema gap** issue form.
@@ -29,11 +31,11 @@ Want to work on the toolkit itself? [[Contributing]] covers setup, the developme
 **Getting the extension running**
 
 - **[[Feature Overview]]** - the visual tour: every major feature with a screenshot.
-- **[[Getting Started]]** - install the extension, open your mod folder, run Setup, and dump your own game data.
+- **[[Getting Started]]** - create or find a mod, choose its window, make a first edit and connect optional tools.
 - **[[Supported Games]]** - what CK3, Victoria 3 and EU5 each get, how the game is detected, and where each one writes its dumps.
 - **[[Editor Features]]** - the day-to-day guided tour: completion, hover, navigation, diagnostics, tiger, and the workflow commands.
 - **[[Examples Wiki]]** - the searchable browser over every trigger, effect, target, modifier, datafunction and variable your game knows, with real vanilla examples and per-scope listings.
-- **[[Sidebar Views]]** - the Project dashboard and the activity-bar views (mod overview, problems, localization coverage, overrides, event graph, GUI widget tree).
+- **[[Sidebar Views]]** - the Project controls and Explorer views (mod overview, problems, localization coverage, overrides, event graph, GUI widget tree).
 - **[[Content Creators]]** - the CK3 forms that write a trait, a culture, a tradition, a legacy track, a dynasty or a coat of arms into your mod.
 - **[[GUI Editor]]** - the visual `.gui` designer: select, drag, inspect, and write your file surgically.
 - **[[Event Graph]]** - the event workbench: chains laid out left to right in firing order, with an inspector that edits events as words, not script.

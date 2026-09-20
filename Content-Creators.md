@@ -119,3 +119,7 @@ Textures decode on worker threads, so opening the designer on a large mod does n
 - [[Flag Builder]] for the Victoria 3 and EU5 coat-of-arms editor.
 - [[Custom Calendars]] for the calendar the Dynasty Tree writes dates in.
 - [[Editor Features]] for the completion, snippets and diagnostics that take over once you are in the file.
+
+## Coat of Arms source actions (unreleased)
+
+Source-backed Coat of Arms definitions expose native PX source actions. Use the context menu on the definition, or Shift+F10 while it is focused. Definitions without a source location do not offer a source-navigation action.

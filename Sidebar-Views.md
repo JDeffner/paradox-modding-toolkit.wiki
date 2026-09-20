@@ -1,65 +1,52 @@
 # Sidebar Views
 
-The toolkit adds a **Paradox activity-bar container** (its icon appears in the far-left strip of VS Code) holding the Project panel and a set of views that give you a live picture of your mod. This page covers each one.
+> **Unreleased editor improvements:** the new welcome flow, Project layout and related controls below describe the development build. The latest published release is [0.4.4](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.4.4).
 
-## The views are mod-scoped
+The **PX Toolkit** activity-bar icon holds the Project controls and tool launchers. **Explorer** holds the views that describe your mod's files. Existing custom view placements are preserved; drag a view header to move it.
 
-With multiple mods open, these views show **one mod at a time**. By default they follow the active editor: the mod that owns the file you are editing. To pin a specific mod instead, use the focus dot in the Project panel or run **Paradox: Pick Focus Mod** (there is a button in the view headers). Switching is instant, because all mods are indexed once at launch and the views just re-filter in memory. See [[Multi Mod and Translation]].
+Before a mod is detected, PX Toolkit shows **Start Here** with create, find and tutorial actions. See [[Getting Started]].
 
 ## Project
 
-The panel at the top of the container, and the first thing to look at. Everything below the game header is a collapsible section, and each one remembers whether you left it open.
+Project contains Workspace Mods, View, Create, Publish, Info and Settings in one scrolling panel. Groups remember whether you left them open. **Utils**, **Test & Troubleshoot** and **Paths** are separate views that you can move independently.
 
-![The Project view: active game, workspace mods with focus and index switches, toggles, and the grouped tools](images/project-view.png)
+![Project with selected focus mode, compact mod buttons and editor settings](images/project-sidebar-current.png)
 
-**Header.** Names the active game with an "auto-detected" or "set manually" badge. Click it to open the extension's settings with the Workspace scope selected, which is where `px.gameId` lives when detection guessed wrong.
+### Workspace Mods
 
-![The panel header naming Crusader Kings III with an "auto-detected" chip, and the tooltip saying it is the game this workspace mods](images/project-detected-game.png)
+Use the small **+** button beside the heading to create a mod. Use the **folder** button to add a mod or the base game to this workspace. It first offers Documents, configured projects, Steam Workshop and the base game, then lists mods for the active game. It does not open another window. The same action is **Paradox: Add Mod or Base Game to Workspace**.
 
-**Workspace Mods.** Every mod in the workspace as a row with two controls: a **focus dot** (pin the sidebar views to this mod, or leave "Follow active editor" selected) and an **index switch** (turn indexing off for a mod you are not working on, backed by `px.excludedMods`). The focus dots only appear once two or more mods are indexed, since with one mod there is nothing to choose. The row the views are on is lit with its name in bold, and carries a `showing` tag while the views follow the editor or a `pinned` tag once you pin it. If the folder has no mod descriptor, the empty state offers **Create descriptor.mod** rather than a dead end.
+With two or more indexed mods, the filled **focus dot** shows the selected mode: **Follow active editor**, or a pinned mod. In follow mode, the mod that owns the active file carries the **showing** tag. Pinning keeps views on that mod while you switch files. Focus changes what the views show; it does not turn indexing off.
 
-![Four workspace mods under a "Follow active editor" row, each with a focus radio and an index switch, one dimmed because its indexing is switched off](images/project-workspace-mods.png)
+Each mod also has an **index switch**, backed by `px.excludedMods`. Turn it off to exclude that mod from language features and diagnostics. The list scrolls after five visible rows. If the folder is missing a descriptor, the empty state offers a descriptor action.
 
-Then five launcher sections, in this order:
+### Tools and settings
 
-- **View** - Event Graph, Simulate Event, GUI Widget Tree, GUI Editor, Convert Image to DDS.
-- **Share** - the Steam Workshop panel and a shortcut to the mod's Workshop page. See [[Steam Workshop]].
-- **Info** - Join the Discord, the **Wiki** hub (image guidelines, every diagnostic code's explanation, the mod report, the Steam error-code and BBCode tables, and the Modding Tools cards for the game you pick), Credits, and the [[Examples Wiki]]. The reference links sit before the creators, so they are reached without scrolling past the list of creators.
-- **Create** - **New Mod...** (a mod with its descriptor, in the game's mod folder or in the mod projects layout, see [[Getting Started]]), **New Content...** (an event, decision, trait and so on, scaffolded into the right folder with its localization keys), then the visual creators the active game has, and one row for the coat-of-arms panel: **Coat of Arms Designer** on CK3, **Flag Builder** on Victoria 3 and EU5. On CK3 the creator rows are the Trait Creator, the Dynasty Legacy Creator, the Culture Creator, the Tradition Creator and the Dynasty Tree. See [[Content Creators]].
-- **Test & Troubleshoot** - the tiger commands you reach for occasionally: Create Tiger Baseline, Find Unused Definitions, Generate the tiger config (written to `<mod>/.px-toolkit/ck3-tiger.conf` or `vic3-tiger.conf`, so an upload never ships it), Update the binary. A **Clear Game Problems (N)** row joins them while the error.log watcher has left something to clear. Running tiger itself is the status-bar item, not a row here, and on EU5, which has no tiger, the section holds nothing but that Clear row.
+- **View:** Event Graph, Simulate Event, GUI Widget Tree and GUI Editor where supported.
+- **Create:** New Content and the creators available for the active game. See [[Content Creators]].
+- **Publish:** Steam Workshop tools. See [[Steam Workshop]].
+- **Info:** Getting Started, Discord, the Wiki hub, Credits and Examples Wiki. Getting Started uses its own flag icon.
+- **Settings:** scope inlay hints, suggestion verbosity, hover detail and **All settings**. Changes apply immediately. An existing workspace override is kept; otherwise the choice is saved in user settings. Cancelling a picker keeps its previous value.
 
-![The View group: Event Graph, Simulate Event, GUI Widget Tree and GUI Editor](images/project-view-group.png)
+The **package icon** in Project's title bar opens **All Tools**. The **...** menu holds **Customize Project Panel Rows**. Its checklist contains only the Project tool rows, not Utils, Test & Troubleshoot or Paths. Uncheck rows you do not use; All Tools and the Command Palette remain available.
 
-![The Info group: Join the Discord, Wiki, Credits and Examples Wiki](images/project-info-group.png)
+![Project row customization lists only View, Create, Publish and Info actions](images/project-customize-current.png)
 
-![The Create group on CK3: New Mod, New Content, the five creators and the Coat of Arms Designer](images/project-create-group.png)
+Selecting the active game header or **All settings** opens native Settings filtered to the toolkit, with Workspace scope selected. On VS Code builds that use modal Settings, it can briefly appear as a pop-up before the toolkit moves it into a tab. The toolkit does not change your global modal preference.
 
-![The Test & Troubleshoot group: Create Tiger Baseline, Find Unused Definitions, Generate ck3-tiger.conf and Update ck3-tiger](images/project-test-troubleshoot-group.png)
+## Utils, Test & Troubleshoot and Paths
 
-Rows you never use go away with **Paradox: Customize Project Panel Rows**, and every row explains itself in a hover tooltip.
+**Utils** contains image conversion and BBCode conversion. Image commands accept multiple files, with folder conversion available from Explorer. See [[DDS and Images]] and [[Steam BBCode]].
 
-![The "Customize the Project panel rows" quick pick, opened from the panel's ... menu, with a checkbox and a command id per row](images/project-panel-customize-rows.png)
+**Test & Troubleshoot** contains the validator baseline, unused-definition scan, generated validator configuration and binary update where supported. It also has controls for the validator's new-problems-only filter, watching the game log and vanilla diagnostics. **Clear Game Problems** appears when there are game-log problems to clear. The validator itself can be run from its status-bar item. EU5 has no tiger commands.
 
-**Toggles.** Live switches for the tiger new-problems-only filter (hidden for games with no tiger), the game error.log watcher (greyed out until the logs folder is known), vanilla diagnostics and scope inlay hints.
+**Paths** shows the actual game, script-docs, mod, mod-projects, Workshop-listing and validator paths, including whether each was configured, detected, downloaded or is missing. Auto-detected values are useful here because native Settings shows the configured value, which can be empty. Select a path row to browse for a replacement.
 
-![The Toggles group: tiger new problems only, watch game error.log, diagnose vanilla files, and scope inlay hints](images/project-toggles.png)
+## Mod views in Explorer
 
-**Paths.** What the extension is *actually* using, which is the question the settings UI cannot answer: an auto-detected value looks exactly like an empty setting there. Each row names a folder or binary, the value in use, and where it came from.
+**Mod Overview** and **Localization Coverage** appear in Explorer and start collapsed. **Problems by Type**, **Overrides & Conflicts** and **Dependencies** start hidden; open them through VS Code's view controls when needed. Custom placements are not reset.
 
-| Row | Setting | Badges |
-|---|---|---|
-| Game | `px.gamePath` | set, detected, not found |
-| script_docs logs | `px.logsPath` | set, detected, not found |
-| Mod | `px.modPath` | set, detected, not found |
-| Mod projects | `px.modProjectsDir` | set, not set |
-| Workshop listing | `px.workshop.dir` | set, default, not found |
-| Tiger | `px.tigerPath` | set, downloaded, not found |
-
-"detected" means Steam, your Documents folder or the workspace answered; "downloaded" is the tiger copy the extension manages; "default" is what an empty `px.workshop.dir` resolves to, `.px-toolkit/workshop` inside the mod or an existing `workshop` folder beside it. The Tiger row only appears for games a tiger exists for. Click any row to browse for a new value (a file picker for the tiger binary, a folder picker otherwise), and the setting is written for you.
-
-![The Paths group listing the game, script_docs logs, mod, mod projects, Workshop listing and tiger paths, each with a detected, set, default or downloaded chip and its path](images/project-paths.png)
-
-**Footer.** A quiet **Join the Discord** button. The view's own title bar has a button for this extension's keyboard shortcuts (the Keyboard Shortcuts editor filtered to the extension, see [[Configuration]]), and its `...` menu holds **Extension Settings** (Workspace scope) and **Customize Project Panel Rows**.
+With multiple mods open, the views follow the active editor or the mod pinned in Project. All indexed workspace mods still participate in language features. See [[Multi Mod and Translation]].
 
 ## Mod Overview
 

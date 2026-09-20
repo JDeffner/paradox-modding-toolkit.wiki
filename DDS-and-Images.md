@@ -19,18 +19,34 @@ Click any `.dds` file in the Explorer to open a zoomable preview panel. No more 
 - The **alpha checkerboard** makes transparency visible, and the corner readout names the dimensions, format and file size.
 - **Copy path** copies the path from the `gfx/` root, exactly as script references it. **Reveal** shows the file in the system file explorer. **Save PNG** decodes the texture and saves it as a `.png` for editing. Clicking the file name copies it.
 
-## Convert an image to DDS
+## Convert several images or a folder
 
-Right-click a `.png`, `.jpg` or `.webp` in the Explorer and choose **Convert Image to DDS** (also on the command palette as **Paradox: Convert Image to DDS**, and in the Project view's Images group). A format picker appears:
+> **Unreleased editor improvements:** the changes below describe the development build after [0.4.4](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.4.4).
 
-- **Auto (recommended)**: BC3 (DXT5) when the image has transparency, BC1 (DXT1) otherwise,
-- **BC1 / DXT1**: compressed, no alpha, smallest files (photos, illustrations),
-- **BC3 / DXT5**: compressed, with smooth alpha,
-- **uncompressed A8R8G8B8**: exact pixels, the right call for crisp small icons.
+Use **Utils > Convert Images...**, or the image-conversion commands under **Paradox** in the Command Palette. The file picker opens directly; select one or more images. **Convert Images to DDS...** and **Convert DDS to Images...** provide the narrower conversion paths.
 
-The result is written next to the source as `<name>.dds`.
+In Explorer, select files and right-click for the **PX:** conversion actions. You can also right-click a folder. Folder conversion asks whether to include subfolders; the ordinary file picker does not have a files-versus-folders step.
 
-**About mipmaps:** the converter writes none, which matches most vanilla interface textures. The vanilla exceptions that *do* ship a mipmap chain are trait icons, lifestyle perks, coat-of-arms emblems and patterns, and clothing textures. A missing chain still renders fine in the UI; for 3D-mapped textures (clothing) it costs some shimmer at distance.
+1. Select the inputs, if you did not start from Explorer.
+2. Choose the output format. DDS asks for its encoding; JPEG asks for a white or black background because it cannot preserve transparency.
+3. Choose an output folder, or **Beside source files**.
+
+![The output picker offers PNG, JPEG, WebP and DDS](images/conversion-formats-current.png)
+
+If an output already exists, a notification offers **Skip Existing** or **Overwrite Outputs**. That choice applies to existing outputs in the batch. There is no overwrite question for a conflict-free batch. Dismissing the notification stops the remaining conversion; files already converted remain on disk.
+
+![Only an existing output triggers the skip-or-overwrite notification](images/conversion-conflict-current.png)
+
+Source images are preserved, including when an output name would collide with another selected source. The result reports written, skipped and failed files. Cancel stops the remaining work; it does not roll back completed outputs. Folder hierarchies are preserved when exporting to another folder.
+
+### DDS encoding
+
+- **Auto:** BC3 / DXT5 for images with transparency, BC1 / DXT1 otherwise.
+- **BC1 / DXT1:** compressed, without alpha.
+- **BC3 / DXT5:** compressed, with smooth alpha.
+- **Uncompressed (A8R8G8B8):** exact pixels, useful for small interface icons.
+
+The converter does not generate mipmaps. Use another texture tool when the target asset needs a mipmap chain. See the image guidelines for the game's format and size expectations.
 
 ## Know the sizes and formats vanilla uses
 

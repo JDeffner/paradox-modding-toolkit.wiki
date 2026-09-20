@@ -1,89 +1,93 @@
 # Getting Started
 
-This page gets the extension installed and pointed at your game in about five minutes.
+> **Unreleased editor improvements:** the new welcome flow, Project layout and related controls below describe the development build. The latest published release is [0.4.4](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.4.4).
 
-## 1. Install the extension
+You can create your first mod without knowing where its folder belongs. If you already have a project, open it and keep your existing tools and layout.
 
-The extension is **Paradox Modding Toolkit**, id `JDeffner.px-toolkit`. The Marketplace listing is live and carries the current beta.
+## Install
 
-- **From the Marketplace:** search for "Paradox Modding Toolkit" in the Extensions view (Ctrl+Shift+X) and install it, or run `ext install JDeffner.px-toolkit` from Quick Open (Ctrl+P).
-- **From a `.vsix` file:** open the Extensions view, open the `...` menu at the top of the view, choose **Install from VSIX...**, and pick the downloaded file. Releases are attached to the [GitHub releases page](https://github.com/JDeffner/paradox-modding-toolkit/releases).
+Install **Paradox Modding Toolkit** (`JDeffner.px-toolkit`) from VS Code's Extensions view (`Ctrl+Shift+X`). For a downloaded test build, use **Extensions > ... > Install from VSIX...**, then reload the window. Published builds are on the [releases page](https://github.com/JDeffner/paradox-modding-toolkit/releases).
 
-> Already using the old **CK3 Modding Toolkit** (`JDeffner.ck3-modding-toolkit`)? That is a different Marketplace listing and it will not update into this one. See [[Upgrading]] for the (short) migration.
+The old **CK3 Modding Toolkit** listing is separate and does not update into this one. See [[Upgrading]]. For other editors, see [[Outside VS Code]].
 
-Not a VS Code user? The language server runs standalone from any LSP client. See [[Outside VS Code]].
+## Open Start Here
 
-## 2. Create a mod, or open the one you have
+Select the **PX Toolkit** icon in the activity bar. Before the toolkit detects a mod, **Start Here** offers **Create a Mod**, **Find Existing Mod** and **Follow the Tutorial**. You do not need to open the game's installation first.
 
-### Starting fresh
+![Start Here offers creation, discovery and the tutorial before a mod is open](images/start-here-current.png)
 
-Run **Paradox: New Mod** from the command palette (Ctrl+Shift+P), or click the **New Mod...** row in the Create section of the Project panel. It asks for a display name (three characters minimum, which is Steam's rule) and where the mod should live. Two layouts, and the first is offered first.
+### Your first mod
 
-**Game mod folder (the default).** The mod is created directly under the game's own mod folder, with `.px-toolkit/workshop/` for the Workshop listing and a `.pxignore` file inside it. Nothing has to be configured, and the `.pxignore` keeps git, editor and toolkit files out of toolkit uploads. The Paradox launcher still ships the whole folder, which is why the listing folder lives under `.px-toolkit/`: that one never uploads either way.
+1. Select **Follow the Tutorial**, then **I've never created a mod**. This turns on scope inlay hints, which label the target of scope-changing script blocks. The ordinary **Create a Mod** action keeps your current hint preference.
+2. Choose Crusader Kings III, Victoria 3 or Europa Universalis V, then enter a mod name. When you are already in a mod workspace, creation uses its active game.
+3. Keep **Game mod folder (recommended)**. The toolkit finds the folder, writes the mod descriptor and registers the mod with the launcher. It refuses to replace a mod or launcher link with the same name.
+4. Choose **Add to Current Workspace** or **Open in New Window**. Adding keeps this window and adds a folder to Explorer. A new window keeps your original workspace open. Cancelling here leaves the new mod on disk without opening it.
 
-**Mod projects folder.** Pick this and the toolkit asks once for a folder to keep your mod projects in, and remembers it as `px.modProjectsDir`. Each mod then gets its own subfolder there, with the mod content one level down:
+![Choose whether to add a selected mod to the current workspace or open a new window](images/mod-destination-current.png)
 
+Creating a mod does not publish it or enable it in a launcher playset. Enable it in the game's launcher when you are ready to test it.
+
+**Victoria 3:** the descriptor is `.metadata/metadata.json`. CK3 uses `descriptor.mod`; EU5 also uses metadata. Each newly created project remembers the selected game. A separate Victoria 3 or EU5 project uses a folder link in the game's mod folder, while CK3 uses a small `.mod` file pointing to the content.
+
+### An existing mod
+
+Select **Find Existing Mod**. It searches the games' Documents mod folders and your configured mod projects folder, including launcher links. Search by name or path, or select **Browse for a mod or project folder...** for a custom location or cloned repository.
+
+Choose the mod itself, or a project with its content in a `mod/` subfolder. Then choose **Add to Current Workspace** or **Open in New Window**. Cancelling the choice changes neither window. VS Code's **File > Open Folder** and **Open Workspace from File** also work.
+
+### Keep projects outside Documents
+
+Choose **Mod projects folder** during creation if you want git history, notes and Workshop listing files outside the content uploaded to the game. The toolkit asks for the folder once and stores it in `px.modProjectsDir`.
+
+```text
+Mod projects/
+  My Mod/
+    mod/          Game content and descriptor
+    workshop/     Listing files, created when you save a listing
 ```
-Mods/                     <- px.modProjectsDir
-  My Great Mod/           <- the project: git repo, notes, whatever else
-    mod/                  <- the mod itself: descriptor, common/, events/, ...
-    workshop/             <- the Steam Workshop listing as files
-```
 
-The point of the extra level: the Paradox launcher ships everything inside the mod folder, so a `.git` folder, design notes and the listing text are safest outside it. New Mod writes the `mod` folder; `workshop` appears the first time you save a listing in the Workshop panel. See [[Steam Workshop]].
+The launcher link in the game's mod folder points to `My Mod/mod`. If linking fails, the toolkit reports it. See [[Steam Workshop]] for upload exclusions and listing files.
 
-The game still has to find the mod, so New Mod writes a link into the game's own mod folder under `Documents/Paradox Interactive/<game>/mod`. On CK3 that is a small `<name>.mod` file whose `path=` line points at your project's `mod` folder. On Victoria 3 and EU5, which use `.metadata/metadata.json` instead of a descriptor, it is a folder link (a junction on Windows, so no admin rights are needed). If the Documents folder cannot be found, the toolkit says so rather than pretending the launcher will see the mod.
+**Paradox: Move Mod (between game folder and project folder)** moves an existing mod between layouts. It copies and verifies the content before retiring the source, updates the launcher link and carries the Workshop listing with it.
 
-Either way you are offered **Open in New Window** or **Add to Workspace** when the mod is ready, and **Paradox: Move Mod (between game folder and project folder)** converts a mod from one layout to the other later, carrying the Workshop listing with it. The folder is copied and verified before the original goes, the launcher link is rewritten, and the window switches to the moved folder. A move to the game folder leaves the project folder behind when it still holds git history or notes, and a later move back puts the mod into that same project folder again.
+## Add more mods to this window
 
-### Opening an existing mod
+Once Project is visible, use the **folder button beside Workspace Mods**, or **Paradox: Add Mod or Base Game to Workspace**. Pick a source first:
 
-Open the folder that contains your mod's descriptor (`File → Open Folder...`). For CK3 that is the folder with `descriptor.mod`, `common/`, `events/` and `localization/` inside it; for Victoria 3 and EU5 it is the folder with `.metadata/`. In the projects layout above, open the *project* folder: the toolkit finds the mod in the `mod` subfolder.
+- **Documents mod folder:** local mods and launcher links for the active game.
+- **Mod projects folder:** projects under `px.modProjectsDir`.
+- **Steam Workshop:** subscriptions found in Steam libraries for the active game.
+- **Base game:** the game's data folder for reference.
 
-If you keep several mods, open a parent directory that holds all of them, or add each mod as a folder in a multi-root workspace. All of them are treated as first-class mods, indexed together. There is no "primary mod" to pick. See [[Multi Mod and Translation]].
+The next picker lists the mods in that source. This action always adds to the current workspace. An already-open folder is not added twice. Steam can replace subscribed files during updates, so use your own source copy for edits you want to keep. Treat the base game as a reference, with changes in your mod.
 
-VS Code newcomers: the folder you open is your "workspace". Most of what this extension does is scoped to the mods it finds inside that workspace. Outside a mod workspace, the toolkit stays quiet: no status bar entry, no views, no commands cluttering the palette.
+![The source picker separates Documents, mod projects, Steam Workshop and the base game](images/workspace-source-picker-current.png)
 
-## 3. Run Setup
+A workspace uses one active game. Use separate windows for different games. See [[Multi Mod and Translation]] for parent mods and larger workspaces.
 
-Open the command palette (Ctrl+Shift+P) and run **Paradox: Run Setup & Health Check**. It:
+## Connect the game, then make an edit
 
-- detects which game this workspace mods (see [[Supported Games]]),
-- finds that game's install via Steam and saves the path,
-- lists the mods it will index, and any read-only parent mods,
-- recommends a mod projects folder while `px.modProjectsDir` is unset,
-- checks the dump folder (where the game writes `error.log` and the `script_docs` dumps),
-- offers to download **tiger**, the validator the diagnostics integration wraps, where one exists for the game.
+Run **Paradox: Run Setup & Health Check**, or follow **Connect your game** in the tutorial. Setup checks the game, mod and data paths. If Steam detection misses a custom installation, use **Choose Game Folder**. A validator download is optional; it is not required to start editing.
 
-The default answer to "what do I need to configure?" is **nothing**. Setup auto-detects the machine paths, and everything in [[Configuration]] is optional. Run Setup once and you are ready to edit.
+Use **Project > Create > New Content...** to create a supported definition, then open its file in Explorer. Try completion with `Ctrl+Space`, hover a name, and use `F12` to follow a reference. Watch **Problems** for structural issues. See [[Editor Features]] for the editing controls and [[Supported Games]] for differences between games.
 
-The walkthrough (`Get started with the Paradox Modding Toolkit`, in VS Code's Welcome page) covers the same ground step by step if you prefer that.
+![The tutorial starts with the mod, then game setup and the first edit, with validation and data refresh later](images/getting-started-tutorial-current.png)
 
-## 4. Dump your own game data
+Return with **Paradox: Get Started with the Toolkit**. Each step has **Read Instructions**, which opens the complete instructions in a Markdown tab when the tutorial pane is narrow. Existing modders can jump to **Bring an existing workflow**.
 
-Recommended on CK3, **essential on Victoria 3 and EU5**.
+## Optional validation and current game data
 
-CK3 and Vic3 ship bundled dump snapshots, so completion works out of the box; CK3 additionally has bundled wiki tables. EU5 ships neither yet. Your own dump always wins outright, because it matches your exact game version.
+For deeper checks on CK3 or Victoria 3, install the matching tiger validator from Setup or the validator command. EU5 has no tiger integration. These checks supplement the toolkit's structural diagnostics.
 
-1. Launch the game with the `-debug_mode` launch option, or run **Paradox: Launch Game (debug mode)** from the palette. See [[Running the Game]] for the Run button and the launch presets.
-2. In game, open the console with the backtick key (`` ` ``, above Tab).
-3. Type `script_docs` and press Enter. The game writes the dumps to its dump folder (`logs/` on CK3, `docs/` on Vic3 and EU5, see [[Supported Games]]).
-4. Back in VS Code, run **Paradox: Reload Game Data (script_docs)**.
+Refresh your game data after patches:
 
-This gives you the exact effect, trigger, scope, event-target and modifier data for your installed version, including the scope-transition data the scope engine relies on. Do it again after a game patch to stay current. The status bar tells you which source is active ("bundled script_docs snapshot" versus "script_docs + wiki").
+1. Launch the game with `-debug_mode`, or use **Paradox: Launch Game (debug mode)**.
+2. Open the in-game console and run `script_docs`.
+3. Where supported, also run `DumpDataTypes` on CK3 or `dump_data_types` on Victoria 3 and EU5.
+4. Return to VS Code and run **Paradox: Reload Game Data (script_docs)**.
 
-While you are in the console, the data-types dump does the same for the GUI and localization data-binding API (the `[Character.GetFather...]` chains). The command is `DumpDataTypes` on CK3 and `dump_data_types` on Vic3 and EU5; Setup names the right one for your game.
+CK3 and Victoria 3 have bundled reference snapshots; your generated data matches your installed patch. EU5 needs your generated data for the engine vocabulary. See [[Supported Games]] for dump locations and [[Running the Game]] for launch options.
 
-## 5. Find your way around
+## Find the tools
 
-- The **Paradox icon in the activity bar** opens the Project panel and the mod views. The panel is the one place every tool has a row: View, Share, Create and Test & Troubleshoot, plus the switches and the paths in use. See [[Sidebar Views]].
-- The **status bar** carries the toolkit item (click it to re-run Setup) and, in a game with a tiger, a tiger item (click it to validate).
-- Keybindings ship for the busiest commands, and everything else is on the command palette under **Paradox**, **Paradox Tiger** and **Paradox Localization**. See [[Configuration]].
-
-## Next
-
-- **[[Feature Overview]]** for the visual tour.
-- **[[Editor Features]]** for the day-to-day tour of what you get while editing.
-- **[[Configuration]]** if auto-detection missed something, or you want to tune diagnostics.
-
-Working in a workspace with a total conversion or a dozen mods? [[Multi Mod and Translation]] has the three indexing tiers and the command that stops VS Code itself from crawling the game's textures, and [`docs/PERFORMANCE.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PERFORMANCE.md) has the measured costs behind them.
+**PX Toolkit** holds Project, Utils, Test & Troubleshoot and Paths. Mod Overview and Localization Coverage are in **Explorer** by default. Project's **package icon** opens All Tools; its **...** menu holds Project row customization. **Project > Settings** controls scope hints, suggestion verbosity and hover detail. See [[Sidebar Views]] and [[Configuration]].

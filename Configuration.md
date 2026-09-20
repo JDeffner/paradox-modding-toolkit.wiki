@@ -6,6 +6,12 @@ Settings live under the `px.` prefix and are grouped in the VS Code Settings UI 
 
 > Coming from the old `ck3.*` settings? Every one of them moved to `px.*` in 0.3.0. See [[Upgrading]].
 
+## Project controls (unreleased)
+
+**Project > Settings** puts scope inlay hints, suggestion verbosity and hover detail beside the mod controls. Values update immediately, including when changed elsewhere. The controls update an existing workspace override; otherwise they use user settings. **I've never created a mod** in the tutorial turns on scope hints. Ordinary creation keeps the current preference.
+
+**All settings** and the game header open native Settings filtered to the toolkit. Recent VS Code builds can show it briefly as a pop-up before the toolkit moves it into an editor tab. This does not change `workbench.editor.useModal`. Setting that VS Code preference to `off` removes the pop-up for other affected editors too, not only the toolkit.
+
 ## Setup
 
 `px.gameId` picks the game. The three paths describe whichever game is **active**, are honored whenever you set them, and are auto-detected per game when left empty. All four are machine-scoped, so Settings Sync does not copy one computer's paths onto another.
@@ -47,11 +53,12 @@ Every workspace folder that is a mod of the active game is detected and indexed 
 
 | Setting | Type / default | Meaning |
 |---|---|---|
-| `px.hover.detail` | enum, `standard` | How much a hover shows. `compact` is head, facts and provenance only: no prose, no example, one meaning. `standard` shows everything with caps at 3 meanings, 3 example lines and 2 doc paragraphs. `full` lifts the example cap, lists every distinct meaning and always shows the scope chain. Nothing is hidden permanently: longer examples and extra meanings stay reachable from the disclosure inside the hover. |
-| `px.scopeInlayHints` | boolean, `false` | Show the inferred scope (e.g. `character`) after scope-changing block openers like `every_vassal = {`. Best-effort inference, display only. |
+| `px.completion.mode` | enum, `minimal` | `minimal`: documented fields with blank values and Tab stops; `examples`: documented example values; `names`: keyword only. Explicit definition templates and Insert Snippet remain available in all modes. |
+| `px.hover.detail` | enum, `standard` | How much a hover shows. `compact` is head, facts and provenance only: no prose, no example, one meaning. `standard` shows everything with caps at 3 meanings, 3 example lines and 2 doc paragraphs. `full` lifts the example cap, lists every distinct meaning and always shows the scope chain. Longer examples and additional meanings remain available through Examples Wiki or a higher hover-detail setting. |
+| `px.scopeInlayHints` | boolean, `false` | Show the inferred scope (e.g. `character`) after scope-changing block openers like `every_vassal = {`. Best-effort inference, display only. The first-mod tutorial action enables it; the normal default stays off. |
 | `px.calendar` | object, none | Custom era calendar for total-conversion mods, and the fallback for a mod with no calendar file of its own. See [[Custom Calendars]] and the section below. |
 | `px.enableForWorkspace` | boolean, `true` | Escape hatch: set it to `false` to stop this workspace's txt/yml files from being switched to the Paradox language modes. |
-| `px.sidebar.hidden` | array of command ids, `[]` | Rows to hide from the Project panel, e.g. `px.imageGuidelines`. A group whose rows are all hidden disappears with them. Easiest via **Paradox: Customize Project Panel Rows**, a checklist of every row. Because the list holds what you hid rather than what you keep, rows added by a later version always show up. See [[Sidebar Views]]. |
+| `px.sidebar.hidden` | array of command ids, `[]` | Rows to hide from the Project panel, e.g. `px.imageGuidelines`. A group whose rows are all hidden disappears with them. Easiest via **Paradox: Customize Project Panel Rows**, a checklist of Project tool rows only (View, Create, Publish and Info). Utils, Test & Troubleshoot and Paths are not listed. Because the list holds what you hid rather than what you keep, rows added by a later version always show up. See [[Sidebar Views]]. |
 | `px.workshop.dir` | string, empty | Where a mod's Steam Workshop listing lives as files. Empty resolves to `.px-toolkit/workshop` inside the mod, or to an existing `workshop` folder next to it. See the section below and [[Steam Workshop]]. |
 | `px.workshop.changelog` | string, `changelog` | Where the Workshop panel looks for changenotes. See the section below. |
 | `px.coaLibraryDir` | string, empty | Folder where the Coat of Arms Designer stores designs as script files, outside any mod, so a design survives the mod it was drawn for. Empty means `Documents/Paradox Interactive/<game folder>/px-toolkit/coat_of_arms`; the folder is created on the first save, and the designer's folder button writes this setting from a picker. Each file holds one `NAME = { … }` definition, the same text the designer's copy button puts on the clipboard. See [[Content Creators]]. |
@@ -100,7 +107,7 @@ Running the game is configured in `.vscode/launch.json`, not in settings. A `par
 
 ## Default keybindings
 
-Thirteen chords are bound out of the box, all rebindable like any VS Code shortcut and all inert outside a Paradox workspace or file type. **Paradox: Keyboard Shortcuts (this extension)**, also a button on the Project view title, opens the Keyboard Shortcuts UI filtered to this extension.
+Thirteen chords are bound out of the box, all rebindable like any VS Code shortcut and all inert outside a Paradox workspace or file type. **Paradox: Keyboard Shortcuts (this extension)**, also in the Project view menu, opens the Keyboard Shortcuts UI filtered to this extension.
 
 | Key | Command | When |
 |---|---|---|
@@ -120,7 +127,7 @@ Thirteen chords are bound out of the box, all rebindable like any VS Code shortc
 
 `Ctrl+Alt+<letter>` is AltGr on many European layouts (AltGr+L types `ł`, AltGr+O types `ó`), which is why the set stays small and avoids the letters that produce characters you type often. Everything else keeps its button and palette entry. The two BBCode chords deliberately match VS Code's Markdown preview keys and only apply inside a `.bbcode` file.
 
-To see and rebind the rest, open the Keyboard Shortcuts editor filtered to `@ext:jdeffner.px-toolkit`. The keyboard icon in the Project panel title opens it that way.
+To see and rebind the rest, open the Keyboard Shortcuts editor filtered to `@ext:jdeffner.px-toolkit`. Use **Paradox: Keyboard Shortcuts (this extension)** to open that filtered view.
 
 ![The Keyboard Shortcuts editor filtered to @ext:jdeffner.px-toolkit, listing every Paradox command with its default binding](images/keyboard-shortcuts.png)
 
@@ -151,7 +158,7 @@ The toolkit's own structural diagnostics carry a stable code. They target the **
 | `stray-close` | Error | The engine misreads the rest of the file |
 | `unterminated-string` | Warning | Following tokens get absorbed into the string |
 | `missing-value` | Warning | Assignment has no value; the setting is lost |
-| `missing-bom` | Error | The whole loc file is ignored (no UTF-8 BOM) |
+| `missing-bom` | Error for localization; Warning for editable mod `.txt` scripts in the unreleased build | Save the affected document with UTF-8 BOM. The quick fix opens VS Code's encoding picker without discarding unsaved text. |
 | `loc-header-mismatch` | Error | Loc entries do not load (header language and filename language differ) |
 | `loc-no-header` | Error | No `l_<lang>:` header, so no entries load |
 | `loc-bad-entry` | Warning | Malformed line skipped; the key shows raw |

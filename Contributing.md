@@ -43,32 +43,33 @@ Buttons at the bottom right switch between a Dark and a Light stand-in for the V
 
 ### 2. Live panels, for feature work
 
-Run the bundle watcher in the checkout:
+Use the separate **PXTK Development** profile for toolkit checks. F5 and `package:test` select it. Before the first test installation, create the profile by launching it:
 
+```sh
+code --new-window --profile "PXTK Development"
 ```
-pnpm run watch:webviews
+
+For Live Webview, install the companion into that profile:
+
+```sh
+code --profile "PXTK Development" --install-extension JDeffner.live-webview
 ```
 
-Then either:
+The companion must be enabled in the Extension Development Host. The current development build also needs the built helper from a Live Webview checkout: run `pnpm build` there and set `liveWebviewPath` in the toolkit's ignored `dev-paths.json`, or `PX_LIVE_WEBVIEW_PATH`, to that checkout. Installing the Marketplace companion alone does not supply the helper.
 
-- **Press F5** in VS Code. The tracked launch configuration builds everything and opens an Extension Development Host with the toolkit loaded. Panels in that window reload themselves whenever a bundle is rebuilt, and come back exactly where you were.
-- **Use an installed test build.** Run `pnpm run package:test` once (it builds a .vsix and installs it into your own VS Code), then set the `px.dev.webviewSource` setting to the checkout's `packages/vscode/dist/webview` folder, for example:
+Select **Run Extension + Live Webview** and press F5. It builds the development version and starts `pnpm run watch:webviews:live`. Successful frontend builds reload the affected panels; failed builds keep the current panel. Use the companion's Explorer view to pause, resume or reload an instance, and its logs to inspect callbacks.
 
-  ```
-  "px.dev.webviewSource": "C:/dev/paradox-modding-toolkit/packages/vscode/dist/webview"
-  ```
-
-  The installed extension now loads its webview bundles from your checkout and reloads open panels on every rebuild. Leave the setting empty when you are not developing; it does nothing for normal use.
-
-A reload loses no state: the host side of each panel owns the state and pushes it back to the rebooted app. Extension-host code itself (`panel.ts`, `extension.ts`, the language server) cannot hot-swap; rebuild with `pnpm run compile` and run `Developer: Reload Window`.
+Host code, HTML generators and their imported CSS require a rebuild and host restart. Reload restores state that the panel saves or requests from its host; unsaved DOM state can be lost. The normal `watch:webviews` loop and **Run Extension** remain available. See the canonical [webview guide](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/webviews.md) for the full setup.
 
 ### 3. The packaged artifact
 
-```
+```sh
 pnpm run package:test
 ```
 
-builds the real .vsix and installs it. Do this before calling a change done; it is the only loop that runs exactly what ships.
+This compiles, packages and installs the test VSIX into **PXTK Development**. Reload that window and exercise the affected action through its real entry point. Check the visible or saved result and a relevant failure case. Installation alone is not an editor check. Normal packaging removes the Live Webview helper.
+
+Automated extension-host suites should use disposable user-data and extensions folders under `.local/testing/`, with the same isolation arguments for installation and launch. Keep generated mods and test outputs in ignored local folders. Never commit a VSIX.
 
 ## Verify before you push
 

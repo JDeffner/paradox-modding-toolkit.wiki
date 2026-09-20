@@ -1,16 +1,22 @@
 # Feature Overview
 
-A tour of what the Paradox Modding Toolkit does. Every screenshot is the extension running on a real mod (*Cultivation: The Path to Immortality* for CK3, a workshop workspace for Victoria 3). Each section links to the wiki page with the full details.
+A tour of what the Paradox Modding Toolkit does. Screenshots show the packaged extension, using CK3 mods and Victoria 3 demonstration projects. Each section links to the wiki page with the full details.
 
 Three games are supported: **Crusader Kings III**, **Victoria 3** and **Europa Universalis V**. The feature matrix and what each one gets is on [[Supported Games]].
 
+> **Unreleased editor improvements:** the changes below describe the development build after [0.4.4](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.4.4).
+
+## Start without finding folders
+
+The welcome panel offers **Create a Mod**, **Find Existing Mod** and a tutorial. The first-mod tutorial action enables scope hints. After creating or finding a mod, choose **Add to Current Workspace** or **Open in New Window**. Existing projects can go straight to editing. See [[Getting Started]].
+
 ## The Project dashboard
 
-The Paradox icon in the activity bar opens the Project view: the detected game, every workspace mod with its own focus and indexing switches, the tool launchers in four sections (View, Share, Create, Test & Troubleshoot), and live toggles for the things you turn on and off all day. A Paths section at the bottom answers the question the settings UI cannot: which game folder, log folder, mod folder and tiger binary are actually in use, and where each value came from.
+The PX Toolkit icon opens Project, with the active game, workspace mods, tool groups and editor settings. Small **+** and **folder** buttons create or add mods. A filled focus dot marks Follow active editor or a pinned mod; indexing has a separate switch. The package icon opens All Tools, and row customization is in the **...** menu.
 
-![The Project view: active game, workspace mods with focus and index switches, toggles, and the grouped tools](images/project-view.png)
+![Project with visible focus selection and editor settings](images/project-sidebar-current.png)
 
-Underneath it sit the mod views: content inventory, Problems by Type, Localization Coverage, Overrides & Conflicts and Dependencies. With several mods open, they show one mod at a time, either following the file you are editing or pinned to the mod you picked. See [[Sidebar Views]].
+Mod Overview and Localization Coverage now live in **Explorer** by default. Problems by Type, Overrides & Conflicts and Dependencies are available there but start hidden. Custom placements are preserved. Utils, Test & Troubleshoot and Paths remain separate toolkit views. See [[Sidebar Views]].
 
 ## Smart editing
 
@@ -18,7 +24,7 @@ Underneath it sit the mod views: content inventory, Problems by Type, Localizati
 
 **Hover docs, merged.** Documentation from your own `script_docs` dumps and, on CK3, the bundled wiki lists, plus the supported scopes, the live scope chain at the cursor, resolved localization text, your own `#` comments above a definition, a clickable definition link and reference count, and inline `.dds` texture previews.
 
-**Navigation.** Go to definition, find all references, rename across script and localization at once, workspace symbols, signature help for `$PARAM$`s. It all spans your mod, its parent mods and vanilla.
+**Navigation.** Go to definition, references and workspace symbols span the mod, parents and vanilla. The unreleased build tracks unsaved definitions and keeps symbol kinds separate. Rename changes only supported, mod-owned symbols and refuses ambiguous, stale or read-only targets. See [[Editor Features]].
 
 ### Outlines that go all the way down
 
@@ -120,7 +126,7 @@ Hover any `.dds` path and the texture is decoded and shown inline, mod-first, wi
 
 ![The DDS viewer: alpha checkerboard, format and size, Copy path / Reveal / Save PNG](images/dds-viewer.png)
 
-Right-click a PNG, JPEG or WebP to convert it to DDS, and run **Show Image Guidelines** for the sizes and formats vanilla actually uses, measured from the game files. See [[DDS and Images]].
+The unreleased converter handles batches of DDS, PNG, JPEG and WebP files. Select images directly, or right-click an Explorer folder. Existing outputs trigger a skip-or-overwrite toast; source files are preserved. **Show Image Guidelines** lists sizes and formats measured from vanilla. See [[DDS and Images]].
 
 ## Localization
 
@@ -130,7 +136,7 @@ Translation tooling goes as far as generating a **complete standalone translatio
 
 ## And more
 
-- **New Mod and the two layouts**: **New Mod** creates a mod with its descriptor, either in the game's own mod folder with `.px-toolkit/workshop/` and `.pxignore` inside it, or in a projects folder where the content lives in `<project>/mod` and the game finds it through a link. **Move Mod** converts one into the other later, listing included. See [[Getting Started]].
+- **New Mod and the two layouts**: Choose the current workspace or a new window when creation finishes. **New Mod** creates a mod with its descriptor, either in the game's own mod folder with `.px-toolkit/workshop/` and `.pxignore` inside it, or in a projects folder where the content lives in `<project>/mod` and the game finds it through a link. **Move Mod** converts one into the other later, listing included. See [[Getting Started]].
 - **Content scaffolding and snippets**: **New Content** generates events, decisions, interactions and on_action hooks that are correct by construction (right folder, BOM, namespace declared, on_actions written as appends). Inside a file, typing offers the measured skeleton of that folder's definition kind and its common child blocks, and **Insert Snippet** (`Ctrl+Alt+I`) lists them next to the engine's own block examples.
 - **Custom calendars**: a total-conversion mod declares its era mapping once, in `<mod>/.px-toolkit/calendar.json`, and every script date shows its in-game form as an inlay hint, with a command that generates the in-game date localization. See [[Custom Calendars]].
 - **Multi-mod workspaces**: every mod in the workspace is indexed together, with read-only parent mods for submods and compatibility patches, and no primary mod to configure.

@@ -8,7 +8,7 @@ All three games are supported. Crusader Kings III keeps the item id in `descript
 
 ## Open the panel
 
-**Paradox: Open Steam Workshop Panel**, or the **Steam Workshop Panel** row in the Project panel's Share group ([[Sidebar Views]]). The panel opens on the focused mod; with several mods in the workspace, a dropdown in the toolbar switches between them. **Paradox: Open Steam Workshop Page** opens the item in the Steam client when Steam is installed, else in the browser, and the panel's external-link button does the same.
+**Paradox: Open Steam Workshop Panel**, or the **Steam Workshop Panel** row in the Project panel's Publish group (unreleased layout) ([[Sidebar Views]]). The panel opens on the focused mod; with several mods in the workspace, a dropdown in the toolbar switches between them. **Paradox: Open Steam Workshop Page** opens the item in the Steam client when Steam is installed, else in the browser, and the panel's external-link button does the same.
 
 The panel asks Steam once per mod, not on every keystroke. The circular arrow re-queries. The line beside it reads `asking Steam…` or `Steam unreachable`, with the reason in a tooltip.
 

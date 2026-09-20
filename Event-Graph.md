@@ -59,3 +59,7 @@ The localized **title, description and option texts** edit the same way and writ
 Edges come from `trigger_event` (in `immediate`, options and `after`), from on_action lists, from decisions' effects, and from calls **through scripted effects**: an event that fires another via a shared scripted effect is connected, labeled `via` the effect. References the index cannot resolve are shown as unresolved rather than guessed at.
 
 The graph is mod-scoped like the other views: it draws the focused mod, with parent-mod and vanilla definitions drawn where the chain reaches them (their border style says which is which). See [[Sidebar Views]] for how focus works.
+
+## Source actions (unreleased)
+
+Right-click a source-backed event node for the native PX source actions. A focused node also supports Shift+F10 or the context-menu key. These actions use that node's source coordinates rather than whichever text editor happens to be active.

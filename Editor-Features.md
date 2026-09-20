@@ -4,13 +4,17 @@ A guided tour of what the toolkit does while you edit. This is not an exhaustive
 
 Everything here works across your mod, any read-only parent mods, and the vanilla game files, and it is derived from the game's own data so it tracks your patch. Command names below are shown as they appear in the palette; the categories are **Paradox**, **Paradox Tiger** and **Paradox Localization**.
 
+> **Unreleased editor improvements:** the completion, navigation and file-action changes below describe the development build after [0.4.4](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.4.4).
+
 ## At the cursor
 
 **Completion that knows the grammar and the scope.** Key positions offer *verbs* (engine triggers / effects / scope targets plus your own scripted effects and triggers, filtered by whether you are in a trigger, an effect, or a script-value math block). Value positions offer *nouns*: `has_trait = ` lists traits, `trigger_event = ` lists events, `on_actions = { }` lists on_actions, loc-valued keys list your mod's loc keys, and prefixes like `scope:`, `var:`, `culture:`, `faith:`, `title:` complete their referents. Items valid in the *current scope* (character vs title vs province, inferred from the block chain) rank first by real-corpus frequency; other-scope items are annotated but never hidden, so you are never blocked by a wrong guess.
 
-**Blocks complete as blocks.** An engine token whose `script_docs` entry carries a usable `usage:` example completes as the whole block that example shows, filled in and ready to tab through: pick `if` and you get `if = { limit = { … } … }` instead of the bare word. That is 718 tokens in CK3 and 265 in Vic3, plus the roughly 700 CK3 keys the folder schema says open a block. Nothing here is inferred. An example that does not close its braces, or that pastes a sibling token's name, produces no template rather than a wrong one.
+**Control how much a suggestion inserts.** **Project > Settings > Suggestion verbosity** offers Minimal fields, Full examples and Names only (`px.completion.mode`). Minimal is the default: documented operators and blank fields with Tab stops, without example values or optional fields. Examples inserts documented example values; Names inserts the keyword. Explicit definition templates and Insert Snippet remain available in every mode. Completion details show an insertion preview and any documented value hints.
 
-An example that marks fields `# optional` yields two entries side by side, the required fields and every field: `create_holy_order` and `create_holy_order (all fields)`, 8 of the CK3 templates. Any other comment in an example still drops it, because "# or:" comments enumerate forms that cannot be collapsed into one block.
+**Event localization suggestions (unreleased).** CK3 and Victoria 3 can propose a new title, description or option key from the current event ID, including unsaved edits. CK3 uses `.t` and `.desc`; Victoria 3 uses `.t`, `.d` and `.f` for flavor text. Option names use `.a` through `.z`, skipping names assigned to another option. New keys are labelled, and existing keys remain available. Accepting inserts the reference only; you still write the localized text. EU5 retains existing-key completion without an assumed naming pattern.
+
+Automatic suggestions also work while a script keyword or unquoted value is unfinished. VS Code's word-suggestion setting is respected for Paradox language modes.
 
 **Hover docs, merged.** Hover a token to see documentation drawn from your `script_docs` dumps (authoritative, your exact patch) and, on CK3, the bundled wiki lists (so it works before you dump anything), the scopes it supports, the current scope chain at the cursor, and the resolved localization text for a loc key. Hover a `.dds` path and the texture renders inline (see [[DDS and Images]]).
 
@@ -20,7 +24,9 @@ In a huge multi-mod workspace, a word with many same-kind definitions renders as
 
 **`[ ... ]` datafunctions get the same card.** `GetPlayer` and `Character.GetName` open with the colored kind badge the rest of the product uses (blue for stored values, purple for functions, orange for data types) and the return type on the head line, then the description, the arguments vanilla is observed to pass, and vanilla example sites as links. A body too long for the card says how many more lines exist rather than folding them away inside a widget that closes when the pointer leaves. The full text, and much more about the name, is in the [[Examples Wiki]], which a `var:` hover also links to directly.
 
-**Navigation.** Go-to-definition (F12), find-all-references (Shift+F12), fuzzy workspace symbols (Ctrl+T) across your mod, parent mods and vanilla, and safe **rename** (F2), which updates a mod-defined name across both script and localization at once (it only renames names your mod owns, never vanilla).
+**Navigation.** Use F12 for definitions, Shift+F12 for references, Ctrl+T for workspace symbols and F2 for rename. In the unreleased build, definitions and references follow unsaved script and localization text. A trait and a localization key with the same name keep separate identities, as do scripted GUIs and scripted triggers. Same-kind override sites remain available.
+
+Rename only changes supported symbols owned by editable mods. It checks the selected kind, current source text and target name before returning edits. Ambiguous types, stale or unreadable sources, read-only targets and names already used by the same kind are rejected. Graphics and GUI symbols with incomplete reference coverage cannot be renamed. If a declaration repeats its name on one line, put the occurrences on separate lines first.
 
 Scripted triggers and effects declared **inline in an event file** are indexed too, at any nesting depth, so definition, hover and references work on them even while the vanilla index is still building.
 
@@ -81,6 +87,12 @@ Every onward `trigger_event` or on_action reference is a **step-into link**, so 
 
 Nothing is simulated that the files do not say: a reference to an event that is not indexed is labeled unresolvable rather than guessed at, and a block longer than 60 lines says how many lines it hid. It reads each game's own event vocabulary, so a Victoria 3 event shows its `flavor` line and walks its `cancellation_trigger` in place.
 
+## File actions and encoding (unreleased)
+
+Applicable toolkit actions appear directly in editor and Explorer context menus with a **PX:** prefix. Select files for image conversion, or use the relevant script, definition and GUI actions at their source.
+
+A mod script `.txt` file without a UTF-8 BOM gets a warning; localization files without one get an error. The **Save as UTF-8 with BOM** quick fix opens the affected document's native encoding picker. Choose **Save with Encoding**, then **UTF-8 with BOM**. This uses the current editor text, including unsaved changes. Other script extensions are not covered by the `.txt` warning.
+
 ## Workflow commands
 
 - **Paradox: New Content (event, decision, …)** scaffolds events, decisions, interactions and on_action hooks that are correct by construction: right folder, BOM'd loc stubs, namespace declared, and on_action hooks written as appends (never overwriting a vanilla on_action).
@@ -109,7 +121,7 @@ Every `rgb { }`, `hsv { }`, `hsv360 { }`, `hex { }` and `color = { }` value in s
 
 ## BBCode descriptions
 
-A Steam Workshop description is written as BBCode. `.bbcode` files get their own language mode with syntax highlighting and their own file icon, and a preview that opens to the side, so the text reads as it will be rendered while you write it. The title bar also carries **Edit as Markdown**, which shows the same file converted and converts it back on save, and a question-mark button that opens the Steam BBCode page with every tag Steam renders. [[Steam BBCode]] has the same list, how the markup works, and what each Markdown construct turns into on save.
+A Steam Workshop description is written as BBCode. `.bbcode` files have syntax highlighting and their own icon. In the unreleased build, **Reopen Editor With... > BBCode Preview** opens the rendered view through VS Code's editor selector. Use **Open BBCode Source** to return to text, or **Open BBCode Preview to the Side** to keep both visible. Preview follows unsaved text and does not change the document's language mode. **Edit as Markdown** remains available as a separate conversion workflow. See [[Steam BBCode]].
 
 ![A description.bbcode file with syntax highlighting and the BBCode preview open to the side](images/bbcode-preview-side-by-side.png)
 

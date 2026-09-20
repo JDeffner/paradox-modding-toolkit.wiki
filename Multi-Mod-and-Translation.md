@@ -12,6 +12,14 @@ The mod-scoped sidebar views (Mod Overview, Localization Coverage, Overrides & C
 
 To keep 20 mods tellable apart, hovers and completion label definitions with the owning mod's launcher name (from its descriptor) instead of a generic "mod", for example `trait group revealed_realm · Cultivation Expanded`. Mods without a descriptor fall back to their folder name. The Overrides view also flags definitions that two of your mods declare (launcher load order decides those).
 
+### Add folders without leaving the window (unreleased)
+
+The folder button beside **Project > Workspace Mods**, also **Paradox: Add Mod or Base Game to Workspace**, asks for Documents mods, configured projects, Steam Workshop or the base game. It lists mods for the active game and adds the selection to the current workspace. It rejects duplicate folders, including launcher links that resolve to content already open. The base game remains reference content rather than becoming a workspace mod.
+
+**Start Here > Find Existing Mod** and **Create a Mod** instead offer a destination choice: the current workspace or a new window. Use separate workspaces for different games. An added Workshop subscription remains managed by Steam; use your own source copy for persistent changes.
+
+The focus dot and indexing switch have different jobs. A filled dot selects Follow active editor or a pinned mod for the views. The switch excludes a mod from indexing. Mod Overview and Localization Coverage are in Explorer by default; existing custom placements stay where you put them.
+
 ## Large workspaces: the three indexing tiers
 
 A total conversion plus a dozen mods costs gigabytes of index, and **every VS Code window forks its own language server and builds its own full index**, so ten windows on one workspace cost ten times the memory. Past six indexed mod roots, or 10,000 script files under them, the toolkit says so once per workspace and offers the two commands below.
@@ -57,7 +65,9 @@ All three launchers live on that view's title bar: Add Language and Translate Mi
 
 > **Current limitation:** the translation-mod scaffolder writes a launcher-style `descriptor.mod`. That is correct for CK3, but Victoria 3 and EU5 mods use the `.metadata/metadata.json` form, so on those two games you will need to write the descriptor yourself. Everything else the scaffolder produces is game-independent.
 
-To add a language to *your own* mod instead, use **Paradox Localization: Add Language (scaffold files)**.
+To add a language to *your own* mod instead, use **Paradox Localization: Add Language (scaffold files)**. In the unreleased editor build, this can create the first localization file even when the mod has no localization folder. The filename, language header and UTF-8 BOM are written together.
+
+Localization editing, reference navigation and Translate Next use the selected mod, file and language. Looking up a requested translation does not change the completion-language setting or replace missing text with another language. Coverage updates reuse unchanged data and share concurrent reads; changing indexed data invalidates that cache.
 
 ## The Workshop listing as files
 
