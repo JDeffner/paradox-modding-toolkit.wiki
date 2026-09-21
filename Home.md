@@ -15,6 +15,8 @@ Two more things worth knowing up front:
 
 The latest published release is **[0.4.4](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.4.4)**. The wiki also documents the **unreleased editor improvements**, marked on the affected pages: a guided start, clearer Project controls, current-workspace mod discovery, batch image conversion and safer navigation through unsaved edits. A Marketplace install may not yet show these controls.
 
+**0.5.0 is being prepared in [PR #70](https://github.com/JDeffner/paradox-modding-toolkit/pull/70).** Read the [upcoming release summary](https://github.com/JDeffner/paradox-modding-toolkit/blob/5c265a5fcb5fe721d37d4c75c241d60e1e7478be/docs/release/0.5.0.md). Compatch is planned for 0.6.0.
+
 This is beta software. Features, commands and defaults can change; please report a reproducible problem when you find one.
 
 - **GitHub issues:** <https://github.com/JDeffner/paradox-modding-toolkit/issues>

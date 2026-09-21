@@ -1,13 +1,13 @@
 # Embedding px-lsp in an application
 
-> Mirror of [`docs/EMBEDDING.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/EMBEDDING.md), the canonical copy. Includes unreleased editor improvements documented on 20 September 2026.
+> Mirror of [`docs/EMBEDDING.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/5c265a5fcb5fe721d37d4c75c241d60e1e7478be/docs/EMBEDDING.md), the canonical copy at commit `5c265a5`. Documents the upcoming 0.5.0 release, which is awaiting release in [PR #70](https://github.com/JDeffner/paradox-modding-toolkit/pull/70). The latest published toolkit release is 0.4.4.
 
 How to run the px-lsp language server (`@px-lsp/server`) inside a desktop
 application that already knows where the game, the logs and the mod live.
 
 The audience is the person wiring the server into a host application, not an
 editor user. If you are configuring neovim or another editor, read
-[server README](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/packages/server/README.md) instead: it covers filetypes, root markers and the
+[server README](https://github.com/JDeffner/paradox-modding-toolkit/blob/5c265a5fcb5fe721d37d4c75c241d60e1e7478be/packages/server/README.md) instead: it covers filetypes, root markers and the
 setup failure modes. This document covers the process contract, the
 initialization options an application should send, the wire surface beyond
 standard LSP, and what deliberately does not exist for a non-VS Code client.

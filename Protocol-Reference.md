@@ -1,6 +1,6 @@
 # px-lsp wire protocol
 
-> Mirror of [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PROTOCOL.md), the canonical copy. Includes unreleased editor improvements documented on 20 September 2026.
+> Mirror of [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/5c265a5fcb5fe721d37d4c75c241d60e1e7478be/docs/PROTOCOL.md), the canonical copy at commit `5c265a5`. Documents the upcoming 0.5.0 release, which is awaiting release in [PR #70](https://github.com/JDeffner/paradox-modding-toolkit/pull/70). The latest published toolkit release is 0.4.4.
 
 The contract between the px-lsp language server (`@px-lsp/server`)
 and any client — the bundled VSCode extension, neovim, or an embedding
@@ -9,7 +9,7 @@ the method constants and payload types from `@px-lsp/protocol/protocol`
 (the single source of truth); this document mirrors that file for
 non-TypeScript consumers.
 
-Wiring the server into an application rather than an editor? `EMBEDDING.md`
+Wiring the server into an application rather than an editor? [[Embedding]]
 next to this file is the guide for that: the process contract, the
 initialization options worth sending, URI and document-sync conventions, and
 the in-tree reference clients. This document stays the per-method reference.
@@ -32,7 +32,7 @@ full contract below including `serverInfo` in the `initialize` result, the
   the underlying library, but nothing ships using them. Standard JSON-RPC 2.0
   LSP framing. The process-level contract around this (the `processId` orphan
   watchdog, the clean-stdout guarantee, the shutdown/exit sequence) is in
-  `EMBEDDING.md`.
+  [[Embedding]].
 - Standard LSP: the server implements completion (+resolve), signatureHelp,
   hover, definition, references, rename (+prepare), documentSymbol,
   workspaceSymbol, codeAction, inlayHint, foldingRange, documentFormatting,
