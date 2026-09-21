@@ -142,6 +142,6 @@ The gesture layer is a documented wire method, `paradox/guiSourceEdit`: one requ
 
 See the [[Protocol Reference]] and [[Outside VS Code]].
 
-## Source actions (unreleased)
+## Source actions (0.5.0)
 
 Source-backed widgets expose native PX source actions alongside the editor's own editing controls. Shift+F10 or the context-menu key opens the native menu on a focused source-backed item. Actions use that widget's source location.

@@ -60,6 +60,6 @@ Edges come from `trigger_event` (in `immediate`, options and `after`), from on_a
 
 The graph is mod-scoped like the other views: it draws the focused mod, with parent-mod and vanilla definitions drawn where the chain reaches them (their border style says which is which). See [[Sidebar Views]] for how focus works.
 
-## Source actions (unreleased)
+## Source actions (0.5.0)
 
 Right-click a source-backed event node for the native PX source actions. A focused node also supports Shift+F10 or the context-menu key. These actions use that node's source coordinates rather than whichever text editor happens to be active.

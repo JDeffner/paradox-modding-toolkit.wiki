@@ -12,7 +12,7 @@ The mod-scoped sidebar views (Mod Overview, Localization Coverage, Overrides & C
 
 To keep 20 mods tellable apart, hovers and completion label definitions with the owning mod's launcher name (from its descriptor) instead of a generic "mod", for example `trait group revealed_realm · Cultivation Expanded`. Mods without a descriptor fall back to their folder name. The Overrides view also flags definitions that two of your mods declare (launcher load order decides those).
 
-### Add folders without leaving the window (unreleased)
+### Add folders without leaving the window (0.5.0)
 
 The folder button beside **Project > Workspace Mods**, also **Paradox: Add Mod or Base Game to Workspace**, asks for Documents mods, configured projects, Steam Workshop or the base game. It lists mods for the active game and adds the selection to the current workspace. It rejects duplicate folders, including launcher links that resolve to content already open. The base game remains reference content rather than becoming a workspace mod.
 
@@ -65,7 +65,7 @@ All three launchers live on that view's title bar: Add Language and Translate Mi
 
 > **Current limitation:** the translation-mod scaffolder writes a launcher-style `descriptor.mod`. That is correct for CK3, but Victoria 3 and EU5 mods use the `.metadata/metadata.json` form, so on those two games you will need to write the descriptor yourself. Everything else the scaffolder produces is game-independent.
 
-To add a language to *your own* mod instead, use **Paradox Localization: Add Language (scaffold files)**. In the unreleased editor build, this can create the first localization file even when the mod has no localization folder. The filename, language header and UTF-8 BOM are written together.
+To add a language to *your own* mod instead, use **Paradox Localization: Add Language (scaffold files)**. Since 0.5.0, this can create the first localization file even when the mod has no localization folder. The filename, language header and UTF-8 BOM are written together.
 
 Localization editing, reference navigation and Translate Next use the selected mod, file and language. Looking up a requested translation does not change the completion-language setting or replace missing text with another language. Coverage updates reuse unchanged data and share concurrent reads; changing indexed data invalidates that cache.
 

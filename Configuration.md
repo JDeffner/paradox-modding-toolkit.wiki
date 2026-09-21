@@ -6,7 +6,7 @@ Settings live under the `px.` prefix and are grouped in the VS Code Settings UI 
 
 > Coming from the old `ck3.*` settings? Every one of them moved to `px.*` in 0.3.0. See [[Upgrading]].
 
-## Project controls (unreleased)
+## Project controls (0.5.0)
 
 **Project > Settings** puts scope inlay hints, suggestion verbosity and hover detail beside the mod controls. Values update immediately, including when changed elsewhere. The controls update an existing workspace override; otherwise they use user settings. **I've never created a mod** in the tutorial turns on scope hints. Ordinary creation keeps the current preference.
 
@@ -158,7 +158,7 @@ The toolkit's own structural diagnostics carry a stable code. They target the **
 | `stray-close` | Error | The engine misreads the rest of the file |
 | `unterminated-string` | Warning | Following tokens get absorbed into the string |
 | `missing-value` | Warning | Assignment has no value; the setting is lost |
-| `missing-bom` | Error for localization; Warning for editable mod `.txt` scripts in the unreleased build | Save the affected document with UTF-8 BOM. The quick fix opens VS Code's encoding picker without discarding unsaved text. |
+| `missing-bom` | Error for localization; Warning for editable mod `.txt` scripts since 0.5.0 | Save the affected document with UTF-8 BOM. The quick fix opens VS Code's encoding picker without discarding unsaved text. |
 | `loc-header-mismatch` | Error | Loc entries do not load (header language and filename language differ) |
 | `loc-no-header` | Error | No `l_<lang>:` header, so no entries load |
 | `loc-bad-entry` | Warning | Malformed line skipped; the key shows raw |

@@ -4,7 +4,7 @@ A guided tour of what the toolkit does while you edit. This is not an exhaustive
 
 Everything here works across your mod, any read-only parent mods, and the vanilla game files, and it is derived from the game's own data so it tracks your patch. Command names below are shown as they appear in the palette; the categories are **Paradox**, **Paradox Tiger** and **Paradox Localization**.
 
-> **Unreleased editor improvements:** the completion, navigation and file-action changes below describe the development build after [0.4.4](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.4.4).
+> **Available in [0.5.0](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0):** the editor improvements described below are included in this published release.
 
 ## At the cursor
 
@@ -12,7 +12,7 @@ Everything here works across your mod, any read-only parent mods, and the vanill
 
 **Control how much a suggestion inserts.** **Project > Settings > Suggestion verbosity** offers Minimal fields, Full examples and Names only (`px.completion.mode`). Minimal is the default: documented operators and blank fields with Tab stops, without example values or optional fields. Examples inserts documented example values; Names inserts the keyword. Explicit definition templates and Insert Snippet remain available in every mode. Completion details show an insertion preview and any documented value hints.
 
-**Event localization suggestions (unreleased).** CK3 and Victoria 3 can propose a new title, description or option key from the current event ID, including unsaved edits. CK3 uses `.t` and `.desc`; Victoria 3 uses `.t`, `.d` and `.f` for flavor text. Option names use `.a` through `.z`, skipping names assigned to another option. New keys are labelled, and existing keys remain available. Accepting inserts the reference only; you still write the localized text. EU5 retains existing-key completion without an assumed naming pattern.
+**Event localization suggestions (0.5.0).** CK3 and Victoria 3 can propose a new title, description or option key from the current event ID, including unsaved edits. CK3 uses `.t` and `.desc`; Victoria 3 uses `.t`, `.d` and `.f` for flavor text. Option names use `.a` through `.z`, skipping names assigned to another option. New keys are labelled, and existing keys remain available. Accepting inserts the reference only; you still write the localized text. EU5 retains existing-key completion without an assumed naming pattern.
 
 Automatic suggestions also work while a script keyword or unquoted value is unfinished. VS Code's word-suggestion setting is respected for Paradox language modes.
 
@@ -24,7 +24,7 @@ In a huge multi-mod workspace, a word with many same-kind definitions renders as
 
 **`[ ... ]` datafunctions get the same card.** `GetPlayer` and `Character.GetName` open with the colored kind badge the rest of the product uses (blue for stored values, purple for functions, orange for data types) and the return type on the head line, then the description, the arguments vanilla is observed to pass, and vanilla example sites as links. A body too long for the card says how many more lines exist rather than folding them away inside a widget that closes when the pointer leaves. The full text, and much more about the name, is in the [[Examples Wiki]], which a `var:` hover also links to directly.
 
-**Navigation.** Use F12 for definitions, Shift+F12 for references, Ctrl+T for workspace symbols and F2 for rename. In the unreleased build, definitions and references follow unsaved script and localization text. A trait and a localization key with the same name keep separate identities, as do scripted GUIs and scripted triggers. Same-kind override sites remain available.
+**Navigation.** Use F12 for definitions, Shift+F12 for references, Ctrl+T for workspace symbols and F2 for rename. Since 0.5.0, definitions and references follow unsaved script and localization text. A trait and a localization key with the same name keep separate identities, as do scripted GUIs and scripted triggers. Same-kind override sites remain available.
 
 Rename only changes supported symbols owned by editable mods. It checks the selected kind, current source text and target name before returning edits. Ambiguous types, stale or unreadable sources, read-only targets and names already used by the same kind are rejected. Graphics and GUI symbols with incomplete reference coverage cannot be renamed. If a declaration repeats its name on one line, put the occurrences on separate lines first.
 
@@ -65,7 +65,7 @@ The engine's default failure mode is silent: a wrong encoding, a folder typo, or
 - references to mod-namespace events that do not exist,
 - schema-required loc keys that are missing.
 
-**Cross-file updates (unreleased).** Problems for missing events and required localization update in open scripts when another file changes. This includes unsaved edits, discarding those edits, and creating or deleting a referenced file. You do not need to edit the script that reports the problem to refresh these warnings.
+**Cross-file updates (0.5.0).** Problems for missing events and required localization update in open scripts when another file changes. This includes unsaved edits, discarding those edits, and creating or deleting a referenced file. You do not need to edit the script that reports the problem to refresh these warnings.
 
 Descriptors get their own checks. Anything deeper than structure is tiger's job, by design. Every code, its severity and its in-game consequence is listed in [[Configuration]], and each code has a page of its own in the Wiki hub (see [[Examples Wiki]]).
 
@@ -89,7 +89,7 @@ Every onward `trigger_event` or on_action reference is a **step-into link**, so 
 
 Nothing is simulated that the files do not say: a reference to an event that is not indexed is labeled unresolvable rather than guessed at, and a block longer than 60 lines says how many lines it hid. It reads each game's own event vocabulary, so a Victoria 3 event shows its `flavor` line and walks its `cancellation_trigger` in place.
 
-## File actions and encoding (unreleased)
+## File actions and encoding (0.5.0)
 
 Applicable toolkit actions appear directly in editor and Explorer context menus with a **PX:** prefix. Select files for image conversion, or use the relevant script, definition and GUI actions at their source.
 
@@ -123,7 +123,7 @@ Every `rgb { }`, `hsv { }`, `hsv360 { }`, `hex { }` and `color = { }` value in s
 
 ## BBCode descriptions
 
-A Steam Workshop description is written as BBCode. `.bbcode` files have syntax highlighting and their own icon. In the unreleased build, **Reopen Editor With... > BBCode Preview** opens the rendered view through VS Code's editor selector. Use **Open BBCode Source** to return to text, or **Open BBCode Preview to the Side** to keep both visible. Preview follows unsaved text and does not change the document's language mode. **Edit as Markdown** remains available as a separate conversion workflow. See [[Steam BBCode]].
+A Steam Workshop description is written as BBCode. `.bbcode` files have syntax highlighting and their own icon. Since 0.5.0, **Reopen Editor With... > BBCode Preview** opens the rendered view through VS Code's editor selector. Use **Open BBCode Source** to return to text, or **Open BBCode Preview to the Side** to keep both visible. Preview follows unsaved text and does not change the document's language mode. **Edit as Markdown** remains available as a separate conversion workflow. See [[Steam BBCode]].
 
 ![A description.bbcode file with syntax highlighting and the BBCode preview open to the side](images/bbcode-preview-side-by-side.png)
 

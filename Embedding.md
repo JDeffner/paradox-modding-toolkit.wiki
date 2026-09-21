@@ -1,6 +1,6 @@
 # Embedding px-lsp in an application
 
-> Mirror of [`docs/EMBEDDING.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/5c265a5fcb5fe721d37d4c75c241d60e1e7478be/docs/EMBEDDING.md), the canonical copy at commit `5c265a5`. Documents the upcoming 0.5.0 release, which is awaiting release in [PR #70](https://github.com/JDeffner/paradox-modding-toolkit/pull/70). The latest published toolkit release is 0.4.4.
+> Mirror of [`docs/EMBEDDING.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/v0.5.0/docs/EMBEDDING.md), the canonical copy for the published [0.5.0 release](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0).
 
 How to run the px-lsp language server (`@px-lsp/server`) inside a desktop
 application that already knows where the game, the logs and the mod live.

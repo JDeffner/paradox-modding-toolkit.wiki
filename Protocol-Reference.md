@@ -1,6 +1,6 @@
 # px-lsp wire protocol
 
-> Mirror of [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/5c265a5fcb5fe721d37d4c75c241d60e1e7478be/docs/PROTOCOL.md), the canonical copy at commit `5c265a5`. Documents the upcoming 0.5.0 release, which is awaiting release in [PR #70](https://github.com/JDeffner/paradox-modding-toolkit/pull/70). The latest published toolkit release is 0.4.4.
+> Mirror of [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/v0.5.0/docs/PROTOCOL.md), the canonical copy for the published [0.5.0 release](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0).
 
 The contract between the px-lsp language server (`@px-lsp/server`)
 and any client — the bundled VSCode extension, neovim, or an embedding

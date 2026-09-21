@@ -21,7 +21,7 @@ Click any `.dds` file in the Explorer to open a zoomable preview panel. No more 
 
 ## Convert several images or a folder
 
-> **Unreleased editor improvements:** the changes below describe the development build after [0.4.4](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.4.4).
+> **Available in [0.5.0](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0):** the editor improvements described below are included in this published release.
 
 Use **Utils > Convert Images...**, or the image-conversion commands under **Paradox** in the Command Palette. The file picker opens directly; select one or more images. **Convert Images to DDS...** and **Convert DDS to Images...** provide the narrower conversion paths.
 

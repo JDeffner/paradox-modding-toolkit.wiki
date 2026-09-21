@@ -13,9 +13,9 @@ Two more things worth knowing up front:
 
 ## Beta notice
 
-The latest published release is **[0.4.4](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.4.4)**. The wiki also documents the **unreleased editor improvements**, marked on the affected pages: a guided start, clearer Project controls, current-workspace mod discovery, batch image conversion and safer navigation through unsaved edits. A Marketplace install may not yet show these controls.
+The latest published release is **[0.5.0](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0)**. It includes a guided start, clearer Project controls, current-workspace mod discovery, batch image conversion and safer navigation through unsaved edits.
 
-**0.5.0 is being prepared in [PR #70](https://github.com/JDeffner/paradox-modding-toolkit/pull/70).** Read the [upcoming release summary](https://github.com/JDeffner/paradox-modding-toolkit/blob/5c265a5fcb5fe721d37d4c75c241d60e1e7478be/docs/release/0.5.0.md). Compatch is planned for 0.6.0.
+Read the [release summary](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0) for the changes and detailed patch notes. Compatch is planned for 0.6.0.
 
 This is beta software. Features, commands and defaults can change; please report a reproducible problem when you find one.
 
@@ -27,6 +27,10 @@ Concrete bug reports (what you did, what happened, what you expected) are the mo
 Want to work on the toolkit itself? [[Contributing]] covers setup, the development loops and the PR flow.
 
 **Coming from the old CK3 Modding Toolkit?** The extension changed its identity in 0.3.0 and the old listing does not update into this one. Read [[Upgrading]] first, it is a five-minute migration.
+
+## Suggest a wiki addition
+
+If you know a guide, tip, tool or example that would help the modding community, contact me on [Discord](https://discord.gg/DfEJ2H9hj4) or [open a GitHub issue](https://github.com/JDeffner/paradox-modding-toolkit/issues/new). Share what you would like added to the wiki and why it would be useful. You do not need to write a complete page or make a pull request.
 
 ## Where to go next
 

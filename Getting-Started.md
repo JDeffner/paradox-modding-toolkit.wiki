@@ -1,6 +1,6 @@
 # Getting Started
 
-> **Unreleased editor improvements:** the new welcome flow, Project layout and related controls below describe the development build. The latest published release is [0.4.4](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.4.4).
+> **Available in [0.5.0](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0):** the editor improvements described below are included in this published release.
 
 You can create your first mod without knowing where its folder belongs. If you already have a project, open it and keep your existing tools and layout.
 

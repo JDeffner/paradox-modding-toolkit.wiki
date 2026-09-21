@@ -4,7 +4,7 @@ A tour of what the Paradox Modding Toolkit does. Screenshots show the packaged e
 
 Three games are supported: **Crusader Kings III**, **Victoria 3** and **Europa Universalis V**. The feature matrix and what each one gets is on [[Supported Games]].
 
-> **Unreleased editor improvements:** the changes below describe the development build after [0.4.4](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.4.4).
+> **Available in [0.5.0](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0):** the editor improvements described below are included in this published release.
 
 ## Start without finding folders
 
@@ -24,7 +24,7 @@ Mod Overview and Localization Coverage now live in **Explorer** by default. Prob
 
 **Hover docs, merged.** Documentation from your own `script_docs` dumps and, on CK3, the bundled wiki lists, plus the supported scopes, the live scope chain at the cursor, resolved localization text, your own `#` comments above a definition, a clickable definition link and reference count, and inline `.dds` texture previews.
 
-**Navigation.** Go to definition, references and workspace symbols span the mod, parents and vanilla. The unreleased build tracks unsaved definitions and keeps symbol kinds separate. Rename changes only supported, mod-owned symbols and refuses ambiguous, stale or read-only targets. See [[Editor Features]].
+**Navigation.** Go to definition, references and workspace symbols span the mod, parents and vanilla. Since 0.5.0, the toolkit tracks unsaved definitions and keeps symbol kinds separate. Rename changes only supported, mod-owned symbols and refuses ambiguous, stale or read-only targets. See [[Editor Features]].
 
 ### Outlines that go all the way down
 
@@ -126,7 +126,7 @@ Hover any `.dds` path and the texture is decoded and shown inline, mod-first, wi
 
 ![The DDS viewer: alpha checkerboard, format and size, Copy path / Reveal / Save PNG](images/dds-viewer.png)
 
-The unreleased converter handles batches of DDS, PNG, JPEG and WebP files. Select images directly, or right-click an Explorer folder. Existing outputs trigger a skip-or-overwrite toast; source files are preserved. **Show Image Guidelines** lists sizes and formats measured from vanilla. See [[DDS and Images]].
+The converter handles batches of DDS, PNG, JPEG and WebP files. Select images directly, or right-click an Explorer folder. Existing outputs trigger a skip-or-overwrite toast; source files are preserved. **Show Image Guidelines** lists sizes and formats measured from vanilla. See [[DDS and Images]].
 
 ## Localization
 

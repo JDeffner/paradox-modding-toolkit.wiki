@@ -1,6 +1,6 @@
 # Sidebar Views
 
-> **Unreleased editor improvements:** the new welcome flow, Project layout and related controls below describe the development build. The latest published release is [0.4.4](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.4.4).
+> **Available in [0.5.0](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0):** the editor improvements described below are included in this published release.
 
 The **PX Toolkit** activity-bar icon holds the Project controls and tool launchers. **Explorer** holds the views that describe your mod's files. Existing custom view placements are preserved; drag a view header to move it.
 

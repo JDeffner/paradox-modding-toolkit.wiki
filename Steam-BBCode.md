@@ -122,7 +122,7 @@ The one thing that changes shape on a round trip is the line breaks. Steam break
 
 A `.bbcode` file is its own language: highlighting, tag completion on `[`, a closer list after `[/`, and a live preview to the side (`Ctrl+K V`) or in place (`Ctrl+Shift+V`). The **?** button in its title bar opens the same tag list inside VS Code, as the **Steam BBCode** page of the Wiki hub. The Workshop panel renders the description and each translation with the same preview, and its **Edit file** button opens the `.bbcode` file. [[Editor Features]] and [[Steam Workshop]] have the details.
 
-### Preview through the editor selector (unreleased)
+### Preview through the editor selector (0.5.0)
 
 Open a `.bbcode` file and choose **Reopen Editor With... > BBCode Preview**. **Open BBCode Source** returns to text. **Open BBCode Preview to the Side** keeps the source and preview visible together. The preview reads current editor text, including unsaved edits, and leaves the file's language mode unchanged. These preview actions do not convert or save the document; **Edit as Markdown** is the separate round-trip editing mode described above.
 

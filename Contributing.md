@@ -12,6 +12,10 @@ This page is the short version, with the development loops spelled out.
 
 Concrete examples from real mods: a script snippet the toolkit handles wrongly, with the file it came from. Wrong or missing folder mappings (especially EU5) have their own **Schema gap** issue form, and the per-game schema tables (`packages/server/src/games/<game>/schema.ts`) are deliberately small and community-editable, so fixing one is a good first PR.
 
+## Wiki contributions
+
+Useful guides, tips, tools and examples are welcome too. [Contact me to suggest a wiki addition](https://github.com/JDeffner/paradox-modding-toolkit/wiki#suggest-a-wiki-addition) if you think it would help the community. No code contribution is needed.
+
 ## Setup
 
 You need Node 22 or newer and [pnpm](https://pnpm.io). A game install is not required for most work.
