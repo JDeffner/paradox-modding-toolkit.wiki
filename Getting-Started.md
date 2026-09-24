@@ -4,6 +4,8 @@
 
 You can create your first mod without knowing where its folder belongs. If you already have a project, open it and keep your existing tools and layout.
 
+New to VS Code? The [[VS Code Setup Guide]] uses annotated screenshots for installation, the editor layout, game setup, a first edit and Git checkpoints.
+
 ## Install
 
 Install **Paradox Modding Toolkit** (`JDeffner.px-toolkit`) from VS Code's Extensions view (`Ctrl+Shift+X`). For a downloaded test build, use **Extensions > ... > Install from VSIX...**, then reload the window. Published builds are on the [releases page](https://github.com/JDeffner/paradox-modding-toolkit/releases).

@@ -40,6 +40,7 @@ If you know a guide, tip, tool or example that would help the modding community,
 
 - **[[Feature Overview]]** - the visual tour: every major feature with a screenshot.
 - **[[Getting Started]]** - create or find a mod, choose its window, make a first edit and connect optional tools.
+- **[[VS Code Setup Guide]]** - annotated screenshots of the real editor, installation, layout, setup, editing and Git checkpoints.
 - **[[Supported Games]]** - what CK3, Victoria 3 and EU5 each get, how the game is detected, and where each one writes its dumps.
 - **[[Editor Features]]** - the day-to-day guided tour: completion, hover, navigation, diagnostics, tiger, and the workflow commands.
 - **[[Examples Wiki]]** - the searchable browser over every trigger, effect, target, modifier, datafunction and variable your game knows, with real vanilla examples and per-scope listings.

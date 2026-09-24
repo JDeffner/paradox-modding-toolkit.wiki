@@ -4,6 +4,7 @@
 - [[Home]]
 - [[Feature Overview]]
 - [[Getting Started]]
+- [[VS Code Setup Guide]]
 - [[Supported Games]]
 - [[Editor Features]]
 - [[Examples Wiki]]
