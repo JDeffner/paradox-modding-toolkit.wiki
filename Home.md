@@ -1,5 +1,7 @@
 # Paradox Modding Toolkit
 
+> **About this wiki:** This wiki is currently mainly AI-generated and has limited human review and moderation. The information is generally accurate, but errors and omissions may remain. It primarily describes the latest preview version of the toolkit, so some details may differ from the stable release or older versions. Please [report incorrect or outdated information](https://github.com/JDeffner/paradox-modding-toolkit/issues).
+
 Mod development for **Crusader Kings III**, **Victoria 3** and **Europa Universalis V**, in VS Code, end to end.
 
 The extension bundles a language server with a real Paradox-script parser, so you get completion that knows what scope you are in, hover docs merged from the game's own `script_docs` dumps, instant diagnostics for the silent-failure class of bugs (unbalanced braces, missing BOM, folder-name traps), deep [tiger](https://github.com/amtep/tiger) integration, an event simulator, an interactive event graph, a pixel-accurate visual GUI editor, visual creators for CK3 content (traits, cultures, traditions, dynasty legacies, dynasties, coats of arms), DDS texture tooling, a searchable Examples Wiki built from vanilla usage, Steam Workshop publishing straight from the editor, and Project controls and Explorer views for mod inventory, localization coverage, overrides and conflicts.

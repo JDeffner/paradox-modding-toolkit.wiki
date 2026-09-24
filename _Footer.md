@@ -1,4 +1,4 @@
-Paradox Modding Toolkit Beta wiki. The beta moves fast, so a page can run ahead of or behind the build you have installed.
+**Wiki notice:** This wiki is mainly AI-generated, with limited human review and moderation. Pages primarily describe the latest preview version of the toolkit and may contain errors or differ from stable and older releases.
 
 [Repository](https://github.com/JDeffner/paradox-modding-toolkit) · [Releases](https://github.com/JDeffner/paradox-modding-toolkit/releases) · [Changelog](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/packages/vscode/CHANGELOG.md) · [Report a bug](https://github.com/JDeffner/paradox-modding-toolkit/issues) · [[Credits]]
 
