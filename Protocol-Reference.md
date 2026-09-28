@@ -1,6 +1,6 @@
 # px-lsp wire protocol
 
-> Mirror of [`docs/PROTOCOL.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/v0.5.0/docs/PROTOCOL.md), the canonical copy for the published [0.5.0 release](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0).
+> **0.5.2 preview reference:** Mirror of [docs/PROTOCOL.md](https://github.com/JDeffner/paradox-modding-toolkit/blob/699788b28fb5c8b736e4fc6f01b01b193353e1c7/docs/PROTOCOL.md). These APIs can differ from the published 0.5.0 release.
 
 The contract between the px-lsp language server (`@px-lsp/server`)
 and any client — the bundled VSCode extension, neovim, or an embedding
@@ -9,7 +9,7 @@ the method constants and payload types from `@px-lsp/protocol/protocol`
 (the single source of truth); this document mirrors that file for
 non-TypeScript consumers.
 
-Wiring the server into an application rather than an editor? [[Embedding]]
+Wiring the server into an application rather than an editor? `EMBEDDING.md`
 next to this file is the guide for that: the process contract, the
 initialization options worth sending, URI and document-sync conventions, and
 the in-tree reference clients. This document stays the per-method reference.
@@ -32,7 +32,7 @@ full contract below including `serverInfo` in the `initialize` result, the
   the underlying library, but nothing ships using them. Standard JSON-RPC 2.0
   LSP framing. The process-level contract around this (the `processId` orphan
   watchdog, the clean-stdout guarantee, the shutdown/exit sequence) is in
-  [[Embedding]].
+  `EMBEDDING.md`.
 - Standard LSP: the server implements completion (+resolve), signatureHelp,
   hover, definition, references, rename (+prepare), documentSymbol,
   workspaceSymbol, codeAction, inlayHint, foldingRange, documentFormatting,
@@ -53,7 +53,7 @@ Symbol identity includes its definition kind. Source priority applies within eac
 
 Open script and localization documents are indexed from their current text. Send `didChange` before requesting completion, navigation or rename; a file watcher does not replace an open document's text. `didClose` restores the saved content or removes an unsaved-only definition. Watcher notifications also invalidate cached reference searches in dependency roots.
 
-For rename, declare standard `capabilities.workspace.workspaceEdit.documentChanges: true` and enforce each returned `TextDocumentEdit.textDocument.version`. Closed files carry a null version. Without this capability, rename returns `WorkspaceEdit.changes` only when all open sources match disk; otherwise the request fails and asks the user to save first. Rename rejects ambiguous symbol types, stale or unreadable source text, read-only targets and a target name already used by that kind. Graphics and GUI symbol types whose reference forms are not fully indexed cannot be renamed. A declaration with several occurrences of its name on one line must be split across lines before rename.
+For rename, declare standard `capabilities.workspace.workspaceEdit.documentChanges: true` and enforce each returned `TextDocumentEdit.textDocument.version`. Closed files carry a null version. Without this capability, rename returns `WorkspaceEdit.changes` only when all open sources match disk; otherwise the request fails and asks the user to save first. Rename rejects ambiguous symbol types, stale or unreadable source text, read-only targets and a target name already used by that kind. Graphics, GUI and nested symbol types whose reference forms are not fully indexed cannot be renamed. This includes CK3 faiths and laws, which are available for completion, hover, navigation and typed references. A declaration with several occurrences of its name on one line must be split across lines before rename.
 
 ## Initialization
 
@@ -249,6 +249,8 @@ across game and mods plus one, so a client can offer a free id without
 searching. A profile whose schema has no `dynasty` kind answers
 `supported: false` with empty lists, which a client says out loud instead of
 drawing an empty tree.
+
+`DynastyCharacter.deathReason` is the optional scalar `death_reason` from the first dated `death = { ... }` block. Scalar deaths such as `death = yes` omit it. `name` is the source value without quotation marks and can be a localization key; quotes do not identify whether it is localized. Clients must preserve fields they do not model, including other death-block fields such as `killer`. This additive field requires no client capability.
 
 Answering costs one full read of the character corpus, because the link points
 from a character to its dynasty and never back. The server does that read once

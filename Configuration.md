@@ -1,5 +1,13 @@
 # Configuration
 
+## Toolkit Settings (0.5.2 preview)
+
+In the **0.5.2 preview**, open **Project > Settings > All settings** for a dedicated Toolkit Settings tab. Search settings, filter by category or changed values, choose a sort order, and select User, Workspace or a supported folder scope before saving.
+
+The tab uses VS Code's native settings storage. Drafts remain when switching views. Failed or stale saves report the problem rather than replacing a newer value. Each setting has a reset action. Detected paths, setup and validation actions stay close to the settings they affect.
+
+The native VS Code Settings UI remains available. The reference below also applies to the published **0.5.0** release unless a feature is marked as preview.
+
 Settings live under the `px.` prefix and are grouped in the VS Code Settings UI under **Setup**, **Mods**, **Validation** and **Editor**. The default answer to "what do I need to configure?" is: nothing. Open your mod folder(s), run **Paradox: Run Setup & Health Check** once (see [[Getting Started]]), and everything below is optional.
 
 **Paradox: Extension Settings** (also in the Project panel's overflow menu) opens exactly these settings with the Workspace scope selected, which is where paths and toggles usually belong.

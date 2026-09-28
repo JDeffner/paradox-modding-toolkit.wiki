@@ -1,5 +1,13 @@
 # Steam Workshop
 
+## Legacy listings (0.5.2 preview)
+
+The **0.5.2 preview** can create an independent Workshop listing for a specific game version, initialized from the main item. The first upload sends the current mod files to the new item. Later updates change that legacy item's Workshop information. Saved versions appear in the upload view with a fixed game version and a distinct color.
+
+The preview reports DLC query failures instead of treating unknown requirements as empty. It detects stalled uploads and lets you stop waiting. If Steam's completion state is uncertain, the toolkit reports that uncertainty and does not retry the upload automatically. Messages for a different selected item and stale listing downloads are rejected.
+
+## Publishing workflow
+
 Publish and maintain your mod's Workshop item from VS Code, without the Paradox launcher. One panel holds the description, tags, previews, required DLC and items, translations, changenote and live statistics. It is the only place in the toolkit that uploads anything.
 
 Uploads go through the running Steam client's own API, the same one the launcher uses. There are no credentials to enter: your logged-in Steam session is the authorization, so Steam must be running and signed into an account that owns the game. During an upload Steam shows you as in-game, because the API starts under the game's app id. The native Steam binding runs in a child process, so a wedged client cannot take the extension host down; after five silent minutes the toolkit closes it and asks you to restart Steam.

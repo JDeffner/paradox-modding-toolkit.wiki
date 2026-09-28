@@ -46,7 +46,19 @@ Source images are preserved, including when an output name would collide with an
 - **BC3 / DXT5:** compressed, with smooth alpha.
 - **Uncompressed (A8R8G8B8):** exact pixels, useful for small interface icons.
 
-The converter does not generate mipmaps. Use another texture tool when the target asset needs a mipmap chain. See the image guidelines for the game's format and size expectations.
+In the published **0.5.0** build, the converter does not generate mipmaps. Use another texture tool when the target asset needs a mipmap chain. The preview adds the controls described below.
+
+## Mipmaps and reference textures (0.5.2 preview)
+
+The **0.5.2 preview** adds a full mip chain or a custom mip-level count to image conversion and creator picture imports. The count includes the base image: a count of 2 writes the base plus one smaller level.
+
+Choose a reference DDS to copy its format and mip count. The reference stays read-only, and dimension checks reject incompatible inputs. Texture array replacements must match the original dimensions, compression and mip levels.
+
+The DDS viewer can select stored mip levels and export the displayed level with **Save preview PNG**. This exports the displayed surface and level, not every surface in the file. Conversion rejects cubemaps, texture arrays and volume textures instead of silently exporting one surface.
+
+Creator picture imports use the same DDS format, reference and mipmap choices, with lossless full-chain defaults. Replacement needs confirmation, and a destination that changed after the preview is rejected. The preview also preserves PNG RGB channels under zero alpha for portrait masks. Auto chooses uncompressed output when dimensions are incompatible with BC1 or BC3.
+
+See the [preview release notes](https://github.com/JDeffner/paradox-modding-toolkit/blob/699788b/packages/vscode/CHANGELOG.md) for the exact changes.
 
 ## Know the sizes and formats vanilla uses
 

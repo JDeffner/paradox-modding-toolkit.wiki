@@ -1,5 +1,7 @@
 # Content Creators
 
+> **0.5.2 preview:** creator picture imports add shared DDS format, reference and mipmap controls. Dynasty Tree edits preserve character-history comments, spacing, quotation marks, trait groups and detailed death blocks. Forms read unsaved source text, reject stale input and retain drafts after failed saves. See [[DDS and Images]] for the image controls.
+
 Forms over the game's own documented keys, so a trait, a culture, a legacy track or a dynasty is something you fill in rather than something you type from memory. Each one writes ordinary script into your mod, and the script is the only artifact: nothing here keeps a project file you have to come back through.
 
 **Crusader Kings III only.** The creators are built against CK3's own files and the folders the schema table already indexes, so Victoria 3 and EU5 show no rows for them. The Coat of Arms Designer at the bottom of this page is the CK3 face of the [[Flag Builder]].

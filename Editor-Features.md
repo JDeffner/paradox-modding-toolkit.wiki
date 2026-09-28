@@ -1,5 +1,7 @@
 # Editor Features
 
+> **0.5.2 preview:** CK3 faiths and individual laws are indexed for completion, hover, navigation and typed references, including unsaved edits. Rename remains unavailable for these definitions while indirect references are incomplete. The preview also refreshes scope annotations when game data or schema context changes.
+
 A guided tour of what the toolkit does while you edit. This is not an exhaustive reference (the project is in beta and behavior is still moving), it is meant to show you what is there and when it helps.
 
 Everything here works across your mod, any read-only parent mods, and the vanilla game files, and it is derived from the game's own data so it tracks your patch. Command names below are shown as they appear in the palette; the categories are **Paradox**, **Paradox Tiger** and **Paradox Localization**.
