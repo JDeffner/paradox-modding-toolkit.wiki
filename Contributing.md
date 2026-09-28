@@ -88,3 +88,13 @@ Some test suites need paths to a game install or a mod corpus, read from a gitig
 ## Sending a PR
 
 Branch from `main` (`feat/`, `fix/`, `docs/`, `chore/`), add one changelog bullet under "Unreleased" in `packages/vscode/CHANGELOG.md`, and open the PR. CI and an automated review run on every PR; the maintainer squash-merges. The full rules, including the ones that will get a PR bounced (hand-written game knowledge, `vscode` imports in the server, per-game `if` checks), are in [`CONTRIBUTING.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/CONTRIBUTING.md).
+
+## Website and documentation
+
+Maintain shared guides, corrections and documentation screenshots in this wiki. Publish here first. The product website lives in `website/` in the main repository and imports these same pages. Wiki edits trigger its **Toolkit website** GitHub Actions workflow through `gollum`; a passing build updates the site independently of extension releases.
+
+The canonical [[Embedding]] and [[Protocol Reference]] documents remain `docs/EMBEDDING.md` and `docs/PROTOCOL.md` in the code repository. Update those with the implementation, then publish the wiki mirrors from the intended release or explicitly requested revision. Keep preview behavior labelled. The website consumes the published mirrors.
+
+Homepage copy, visual identity, navigation, release presentation, website-only credits and recordings use normal repository PRs. Do not maintain another editable copy of the handbook in the website.
+
+After publishing documentation, check the workflow and the changed website page. If a bulk Git update does not produce a `gollum` run, dispatch the same workflow with `gh workflow run website.yml --ref main`. Failed imports, broken links or browser checks stop deployment and leave the last successful site in place. See the [website README](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/website/README.md) and [agent publication rules](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/AGENTS.md#website-and-documentation-publication) for the local checks and full procedure.
