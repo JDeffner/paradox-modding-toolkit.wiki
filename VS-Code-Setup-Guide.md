@@ -52,7 +52,7 @@ Only the outer view headers move independently. View, Create, Publish, Info and 
 
 ### Make room if Chat opens there
 
-In Chat's **…** menu, turn off **Show View by Default**, then close or move that view. Keep the secondary sidebar visible for toolkit views. If you want to hide all built-in AI features, search Settings for **`chat.disableAIFeatures`**. This also disables Copilot features; it is not needed to use the toolkit. See the [VS Code Chat FAQ](https://code.visualstudio.com/docs/agents/agent-troubleshooting/faq#how-do-i-prevent-the-chat-view-from-opening-automatically).
+In Chat's **…** menu, turn off **Show View by Default**, then close or move that view. Keep the secondary sidebar visible for toolkit views. If you want to hide all built-in AI features, search Settings for **`chat.disableAIFeatures`**. This also disables Copilot features; it is not needed to use the toolkit. See the [VS Code Chat FAQ](https://code.visualstudio.com/docs/agents/agent-troubleshooting/faq#_how-do-i-prevent-the-chat-view-from-opening-automatically).
 
 ## Create or open a mod
 
