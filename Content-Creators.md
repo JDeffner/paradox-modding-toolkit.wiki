@@ -1,6 +1,6 @@
 # Content Creators
 
-> **0.5.2 preview:** creator picture imports add shared DDS format, reference and mipmap controls. Dynasty Tree edits preserve character-history comments, spacing, quotation marks, trait groups and detailed death blocks. Forms read unsaved source text, reject stale input and retain drafts after failed saves. See [[DDS and Images]] for the image controls.
+> **0.5.5 prerelease for 0.6.0:** creator picture imports share DDS format, reference and mip controls. Saves use current editor text and the selected editable mod, preserve unrelated content and report stale or failed writes. Province Painter and Artifact Creator are not included. See [[Upgrading]] and [[DDS and Images]].
 
 Forms over the game's own documented keys, so a trait, a culture, a legacy track or a dynasty is something you fill in rather than something you type from memory. Each one writes ordinary script into your mod, and the script is the only artifact: nothing here keeps a project file you have to come back through.
 
@@ -22,13 +22,13 @@ Open them from the **Create** group of the Project panel ([[Sidebar Views]]), or
 
 **Script stays in the editor.** A form field that holds script says so ("No completion or highlighting here. Edit in the file") and offers a button that saves the definition and opens it in the editor at its block. Completion, hover and diagnostics live there, not in a webview textarea.
 
-**Localization is written for you.** New loc keys go to `localization/<lang>/<the script file's name>_l_<lang>.yml` in the mod the definition was written to, through the normal localization writer. Name and description are both prefilled, so a save never leaves the game printing a raw key.
+**Localization follows the saved mod.** The shared writer keeps owned keys in their files and places new keys by author defaults, related entries and source script. Overrides use the mod's replace layout. Names and descriptions are prefilled, and new files receive the matching header and BOM. See [[Multi Mod and Translation]].
 
 **Pictures explain themselves.** Every picture field carries an (i) with the size, the format, the path the game builds and what has to be transparent, all read out of your installed game. A custom picture accepts PNG, JPEG, WebP, GIF, BMP, AVIF, ICO, SVG, TGA or DDS, asks which folder of your mod it belongs in, and writes the DDS.
 
-**One save, one undo.** The whole save lands as a single undo step, and the generated script is an ordinary section in the form, open by default, with a copy button beside Save.
+**Review and save.** Generated script is shown in the form with a copy button beside Save. Current unsaved source text is preserved. Stale forms, read-only references and linked paths outside the selected mod are refused. Save failures are reported instead of advancing the next write.
 
-**None of them validates your script.** ck3-tiger stays the validator ([[Editor Features]]).
+**Validate after saving.** The forms do not perform deep script validation. Use a Tiger version that supports your game build, then test in the game. Tiger 1.19 cannot certify Crozier output. See [[Editor Features]].
 
 ## Trait Creator
 
@@ -99,6 +99,12 @@ Click a card and the inspector opens. It edits your characters and adds a child 
 
 **New dynasty**, **New house** and a **Design coat of arms** button that hands the id to the coat-of-arms panel round it out. A save says what it wrote and offers the file, instead of throwing an editor over the tree.
 
+### Character history saves (0.5.5 prerelease)
+
+Dynasty edits preserve history comments, spacing, quotation marks, grouped traits and detailed death blocks. Death reason suggestions and per-field quotation controls remain editable. Quotation defaults can be shared through the selected mod's `project.json`.
+
+The panel reads unsaved source text, rejects a changed source and retains the draft after a failed save. New dynasty names stay with the mod where the dynasty was saved. Undo and redo protect intervening edits; an interrupted undo can be retried without repeating completed writes.
+
 ## Coat of Arms Designer
 
 ![The Coat of Arms Designer: the library, frame, grid and placement numbers on the left, the Emblems tab on the right, arms previewed in a house frame](images/coa-designer.png)
@@ -111,7 +117,7 @@ Two panels. What a design is (Background, Layout and Emblems tabs, from the game
 - **The grid** is one segmented row, Off beside 4, 8, 16, 32 and 64, the active segment pressed. An arrow key moves one grid cell and Shift four; with the grid off, 1/256 and 1/32 of the arms.
 - **Frames.** House and dynasty frames are sprite sheets of six tiers, so a tier picker sits beside the frame picker. Each frame is named after the heritages whose cultures wear it, read from `house_coa_frame` in `common/culture/cultures`: "House Frame 14 (Turkic, Mongolic, Tungusic)", up to three, then the rest in the button's tooltip. A frame no culture names keeps its number.
 - **The arms sit where the game puts them.** A frame widget draws the arms as a smaller icon inside the frame, and the house widget shrinks and raises them further by the `house_coa_mask_scale` and `house_coa_mask_offset` of the culture wearing the frame (house_frame_22 draws the arms at 0.85 of the icon and 0.11 of it higher, house_frame_12 at 0.95 and 0.04 higher); the title shield shrinks them to 0.9 and moves them down by 0.04 of the icon. The preview reads those numbers off the gui and the cultures, measured on 1.19, so a design lines up with the game's own designer previews. The band between the arms and the frame shows the arms' edge stretched, the way the game's texture sampling shows it, so an emblem placed across the edge streaks here as it does there. The grid's border marks the edge; with the grid off a dashed line does.
-- **The library** stores designs as script files outside any mod, so a design survives the mod it was drawn for. **Save** writes one, **Library** shows what is stored as pictures and loads the one you pick, and the folder button sets `px.coaLibraryDir` (default `Documents/Paradox Interactive/<game>/px-toolkit/coat_of_arms`). Each file holds exactly what Copy puts on the clipboard.
+- **The library** stores designs as script files outside any mod, so a design survives the mod it was drawn for. In the prerelease, its folder picker follows the selected mod's private library path; it does not reuse another mod's binding. **Save** writes one, **Library** shows what is stored as pictures and loads the one you pick, and the folder button sets `px.coaLibraryDir` (default `Documents/Paradox Interactive/<game>/px-toolkit/coat_of_arms`). Each file holds exactly what Copy puts on the clipboard.
 
 Textures decode on worker threads, so opening the designer on a large mod does not stall the editor.
 

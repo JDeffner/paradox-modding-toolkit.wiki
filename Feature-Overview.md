@@ -4,7 +4,7 @@ A tour of what the Paradox Modding Toolkit does. Screenshots show the packaged e
 
 Three games are supported: **Crusader Kings III**, **Victoria 3** and **Europa Universalis V**. The feature matrix and what each one gets is on [[Supported Games]].
 
-> **Available in [0.5.0](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0):** the editor improvements described below are included in this published release.
+> **Preview availability:** new sections below describe **0.5.5**, a prerelease of the upcoming **0.6.0** update. The latest stable release is 0.5.0. Existing screenshots remain where the workflow is unchanged; new crops show the preview controls. See [[Upgrading]].
 
 ## Start without finding folders
 
@@ -18,13 +18,21 @@ The PX Toolkit icon opens Project, with the active game, workspace mods, tool gr
 
 Mod Overview and Localization Coverage now live in **Explorer** by default. Problems by Type, Overrides & Conflicts and Dependencies are available there but start hidden. Custom placements are preserved. Utils, Test & Troubleshoot and Paths remain separate toolkit views. See [[Sidebar Views]].
 
+## Settings with explicit destinations
+
+**Project > Settings > All settings** opens one searchable Toolkit Settings catalogue. Choose the mod context, then each row's save destination. Shared authoring rules belong to the mod's `project.json`; private per-game paths stay in this VS Code profile. Each row names the active value's source, so a saved personal default is distinguishable from a mod override. See [[Configuration]].
+
+![Toolkit Settings showing save destinations and active value sources](images/0.6-settings-sources.png)
+
 ## Smart editing
 
 **Scope-aware completion.** Key positions offer verbs (triggers, effects, scope targets, your own scripted effects), value positions offer nouns (traits, events, on_actions, loc keys), and prefixes like `scope:`, `culture:` and `title:` complete their referents. Items valid in the current scope rank first by real vanilla frequency; the rest are annotated, never hidden.
 
 **Hover docs, merged.** Documentation from your own `script_docs` dumps and, on CK3, the bundled wiki lists, plus the supported scopes, the live scope chain at the cursor, resolved localization text, your own `#` comments above a definition, a clickable definition link and reference count, and inline `.dds` texture previews.
 
-**Navigation.** Go to definition, references and workspace symbols span the mod, parents and vanilla. Since 0.5.0, the toolkit tracks unsaved definitions and keeps symbol kinds separate. Rename changes only supported, mod-owned symbols and refuses ambiguous, stale or read-only targets. See [[Editor Features]].
+**Navigation.** Go to definition, references and workspace symbols span the mod, parents and vanilla. The toolkit tracks unsaved definitions and keeps symbol kinds separate. The preview recognizes Crozier faiths, rites, tenets and standalone laws while retaining older layouts. Rename remains limited to supported, mod-owned symbols. See [[Editor Features]].
+
+**Script colors.** Bold declarations, references, variables, scope chains, conditions and actions have distinct semantic roles. GUI and localization expressions distinguish data objects and functions, including multiline bindings. Defaults follow the active theme and preserve user color overrides.
 
 ### Outlines that go all the way down
 
@@ -36,7 +44,7 @@ The same holds in `.gui` files (the nested widget tree, with declarations labele
 
 ## Validation
 
-**Structural diagnostics, instantly.** The toolkit catches the silent-failure class as you type: unbalanced braces, missing UTF-8 BOM, localization header and filename mismatches, folder-name traps, unknown event references, missing required loc. These are certain errors with no false positives, so they run live. Every code and its in-game consequence is in [[Configuration]].
+**Structural diagnostics, instantly.** The toolkit catches the silent-failure class as you type: unbalanced braces, missing UTF-8 BOM, localization header and filename mismatches, folder-name traps, unknown event references, missing required loc. These checks target structural mistakes and run live. Every code and its in-game consequence is in [[Configuration]].
 
 **tiger, integrated.** Semantic validation is delegated to [tiger](https://github.com/amtep/tiger), as `ck3-tiger` or `vic3-tiger` depending on the game. Run it from the status bar, `Ctrl+Alt+V`, or on every save. Reports land in the native Problems panel with the tiger error key, so `# px:ignore` suppression works on them too. The toolkit downloads and updates the binary, generates a conf, snapshots a baseline so a legacy mod only surfaces *new* problems, and runs tiger's unused-definition scan. Your dependency mods are passed to tiger as `load_mod` entries, so a submod's references into its parents resolve instead of coming back unknown.
 
@@ -56,7 +64,7 @@ Every onward `trigger_event` is a step-into link, so you can walk a whole chain 
 
 **Show Event Graph** draws your events, on_actions and decisions as an interactive graph where **left to right means "happens after"**: every card's column is its distance from the chain's start, cycles draw as return arcs, and each event card grows a row per phase (trigger, immediate, options, after) so an edge attaches to the option that fires it. Select a card and everything outside its neighborhood dims: blue is what it fires, orange is what fires it, and **Chain** cuts the graph to one card's story at an adjustable depth.
 
-The inspector shows the selected event as a structured editor that reads as words, not script: localized title, description and options edit in place (written back BOM-correct), values turn into typed inputs when clicked, and edits collect as pending changes you save in one go. The query box completes on your mod's real event ids, and the graph exports as SVG. The full tour is on [[Event Graph]].
+The inspector shows the selected event as a structured editor: localized title, description and options edit in place, values become typed inputs, and changes wait for Save. The preview preserves current editor text and unrelated statements, refuses stale forms and reports failed saves. Source links open the exact line. The query box completes on your mod's real event ids, and the graph exports as SVG. The full tour is on [[Event Graph]].
 
 ## Vanilla knowledge built in
 
@@ -68,7 +76,7 @@ When a matching `.info` format doc exists in the game directory for the file you
 
 ### Vanilla examples one click away
 
-Inside an `.info` doc, another title-bar button lists the vanilla files in the same folder, so you can jump from the schema straight into real working examples.
+Inside an `.info` doc, a title-bar button lists vanilla files from the same folder. In the prerelease, Explorer also offers **PX: Copy Vanilla File to Focus Mod** and **PX: Create Vanilla Folder Path in Focus Mod**. The second creates only the folder path; existing mod files and vanilla sources remain intact.
 
 ![The Vanilla examples picker listing every vanilla file in the same folder](images/vanilla-examples-picker.png)
 
@@ -78,7 +86,7 @@ Inside an `.info` doc, another title-bar button lists the vanilla files in the s
 
 ![The Examples Wiki searching for "faith": category tabs, ranked results with usage counts, and the faith event-target article listing triggers and effects in faith scope](images/examples-wiki.png)
 
-The Project panel's **Wiki** row opens the same knowledge as a hub: the image guidelines, every diagnostic code's explanation page, the mod report, Steam's result codes and BBCode tags, a curated Modding Tools list of what other modders built for the game, and a launcher for the Examples Wiki, all searchable by title and body text. A game switch at the top of its sidebar reads another game's pages without changing the workspace.
+The Project panel's **Wiki** row opens the same knowledge as a hub: the image guidelines, every diagnostic code's explanation page, the mod report, Steam's result codes and BBCode tags, a curated Modding Tools list of what other modders built for the game, and a launcher for the Examples Wiki, all searchable by title and body text. In the prerelease, its game switch also reloads Examples for the selected game without changing workspace settings. Foreign-game references omit workspace variables. CK3 image guidance and workspace-only reports retain their scope. **Launch Options (CK3)** reads the installed format reference.
 
 ![The wiki front page: a Contents sidebar and a card per reference page](images/wiki-hub.png)
 
@@ -86,11 +94,13 @@ The Project panel's **Wiki** row opens the same knowledge as a hub: the image gu
 
 The Create group of the Project panel opens a creator per kind: **Trait**, **Dynasty Legacy**, **Culture**, **Tradition**, the **Dynasty Tree** and the **Coat of Arms Designer**. Each one is a form over the keys the game's own docs describe, with a picker wherever the index knows the values, the value vanilla writes most as every placeholder, and a preview drawn from the game's own art and text: a trait's tooltip, a legacy row with its five perk tiles, the culture window header, a family tree.
 
-They write ordinary script. Open something you already have and only the lines you changed are written back, so comments and formatting survive; the localization lands in the loc file named after the script file; the whole save is one undo step. ck3-tiger stays the validator. See [[Content Creators]].
+They write ordinary script. The preview preserves current unsaved sources, comments and unrelated content, rejects stale input and reports failed saves. Localization follows the selected mod's author defaults and existing layout. Picture imports share DDS reference and mip controls. Validate with a tool that supports your game build, then test in the game. See [[Content Creators]].
 
 ## Publish to the Steam Workshop
 
 The Workshop panel puts your mod's Workshop item on one page, through the running Steam client: title, description, tags, the preview gallery, required DLC and items, translations, changenote and live statistics. Every part of an upload is its own switch (mod files, details, requirements, each translation, changenote), pre-upload checks run before anything reaches Steam, and uploads always confirm first. The listing lives as files in `.px-toolkit/workshop` inside the mod, in Steam's BBCode with highlighting, completion and a live preview, and the changenote comes from your changelog, your last commit or a box you type in, whichever you pick. A first publish starts private and writes the item id back where the game's tooling expects it. See [[Steam Workshop]].
+
+The prerelease can prepare an older listing from a local ZIP with its own saved mod files and version. Gallery preparation keeps smaller upload files in `previews/` and full-size originals in `preview-originals/`. Creating a local legacy version does not publish it. The live listing remains separate.
 
 ## Start the game from the editor
 
@@ -122,17 +132,21 @@ On CK3 the same command opens the **Coat of Arms Designer**, which adds the game
 
 ## DDS textures and images
 
-Hover any `.dds` path and the texture is decoded and shown inline, mod-first, with its dimensions and encoding named, so you see the file the game will actually load. Click a `.dds` file and it opens in a zoomable viewer with an alpha checkerboard, format and size info, and one-click **Copy path** (as script references it), **Reveal** and **Save PNG**. DXT1/3/5, BC7 and uncompressed are supported, by a pure-TypeScript decoder with no external codecs.
+Hover a supported `.dds` path for a mod-first texture preview. Open the file for a zoomable viewer with format, dimensions and alpha background. In the prerelease, choose a stored mip level and export only that preview level to PNG. DXT1/3/5, BC7 and supported uncompressed decoding need no external codecs.
 
-![The DDS viewer: alpha checkerboard, format and size, Copy path / Reveal / Save PNG](images/dds-viewer.png)
+![DDS Preview showing a selected stored mip level](images/0.6-dds-mip-levels.png)
 
-The converter handles batches of DDS, PNG, JPEG and WebP files. Select images directly, or right-click an Explorer folder. Existing outputs trigger a skip-or-overwrite toast; source files are preserved. **Show Image Guidelines** lists sizes and formats measured from vanilla. See [[DDS and Images]].
+The converter handles batches and Explorer folders while preserving sources. The prerelease matches a reference DDS's format and exact mip count, or uses manual base-only, full or custom chains. Crozier pattern masks can need a partial chain, so inspect the intended target. **Image Guidelines (CK3)** separates community sizes from current file evidence and explains export limits. See [[DDS and Images]].
 
 ## Localization
 
-Loc text shows inline as inlay hints, a quick fix edits a key's text in place (BOM-correct, routing vanilla overrides to `localization/replace/`), and the coverage view tracks missing, orphaned and untranslated keys per language with a one-click add.
+Loc text shows inline, and coverage tracks missing, orphaned and untranslated keys. The prerelease adds create, edit and override actions that follow the selected mod. Owned keys stay in place; new keys follow author defaults, related entries and source files. New overrides use replace folders. Unsaved text and entry styles are preserved, and stale prompts require a fresh run.
 
 Translation tooling goes as far as generating a **complete standalone translation mod** for someone else's mod: descriptor with the dependency, every loc file mirrored and blanked with the original text kept as comments, a playset so it resolves when opened alone, and a `TRANSLATE.md` with a ready-made AI translation prompt. See [[Multi Mod and Translation]].
+
+## Game-version review, experimental
+
+Compare an old game version, your mod and a target version, with a separate Result folder. **Mod Compatibility** adds exact-build recipes for CK3's known faith and mask changes. These tools are off by default, need human choices and reviewed diffs, and do not certify a whole mod or its saves. See [[Game Version Compatibility]] for supported routes, recovery and the bounded Lantern gameplay result.
 
 ## And more
 

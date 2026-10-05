@@ -6,6 +6,8 @@ Install the toolkit, arrange the editor, and make a small mod change that you ca
 
 This guide lives on GitHub. The extension still has its short built-in tutorial, but does not bundle this guide or add a separate setup-guide command.
 
+The older setup screenshots remain useful for the basic workflow. The **0.5.5 prerelease for 0.6.0** adds the Settings, localization and DDS controls shown on [[Configuration]], [[Multi Mod and Translation]] and [[DDS and Images]]. [[Upgrading]] explains how to select it.
+
 ## Install the toolkit
 
 ![The actual Extensions view: 1 marks the extension ID search and 2 marks Install](images/setup-install.png)
@@ -76,7 +78,7 @@ For a first project, keep **Game mod folder (recommended)**. At the last step, c
 3. If automatic discovery misses the installation, select **Choose Game Folder** and choose its installation or game-data folder.
 4. Wait for indexing. Hover **PX Toolkit** in the Status Bar to see what loaded.
 
-The mod folder is where you edit. The game installation supplies reference files. Keep changes in your mod. If Project shows the wrong game, correct **Paradox: Game Id** in workspace settings and run the check again. Use one game per workspace.
+The mod folder is where you edit. The game installation supplies reference files. Keep changes in your mod. If Project shows the wrong game, open **Project > Settings > All settings** and inspect the Game row. In the prerelease, change its shared mod rule or personal default as appropriate, then run the check again. Use one game per workspace.
 
 Missing generated dumps do not necessarily block a first edit: bundled reference data can provide a starting point. See [[Supported Games]] and [[Configuration]] for your game's paths and available data.
 

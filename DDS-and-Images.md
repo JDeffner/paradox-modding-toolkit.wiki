@@ -1,85 +1,87 @@
 # DDS and Images
 
-Paradox interfaces use **DDS** textures. That causes two everyday problems for modders: normal image editors and VS Code cannot preview a `.dds`, so you are editing blind, and if you get a texture's size or format wrong the game usually just shows nothing, with zero error output. This page covers the tooling that fixes both.
+Use the DDS viewer to inspect a texture before replacing it. Match the specific game or parent-mod file's dimensions, format and stored mip levels. A folder's common size is a starting point, not a requirement for every asset.
 
-The toolkit ships a pure-TypeScript DDS decoder (DXT1/3/5, BC7, and uncompressed A8R8G8B8), so none of this needs external codecs.
+> **0.5.5 prerelease for 0.6.0:** reference matching, full or custom mip counts and stored-mip preview are available in this preview. The stable 0.5.0 converter writes only the base image. See [[Upgrading]] for how to select the prerelease.
 
-## Preview a texture inline (hover)
+## Preview a texture
 
-Hover any `.dds` path in your script and the texture renders right there in the hover card, with its dimensions and encoding named. Path resolution is **mod-first**: if your mod overrides a vanilla texture, you see your version, matching what the game will actually load. This is the fastest way to confirm an `icon = ...` or `texture = "gfx/..."` points where you think it does.
+Hover a supported `.dds` path in script for an inline preview with dimensions and encoding. Resolution is mod-first, so an override shows your texture. An unresolved path has no preview; unsupported formats or the preview-size limit can leave file information without an image.
 
-## Open a texture in a full preview
+Open a `.dds` file in Explorer for **DDS Preview**. If you changed its editor association, use **Open With > DDS Preview**. Zoom with the mouse wheel, drag to pan, or use fit and recenter. The pixelated toggle uses nearest-neighbour scaling to inspect pixels; the preview background can be changed in [[Configuration]].
 
-Click any `.dds` file in the Explorer to open a zoomable preview panel. No more "unsupported text encoding" dead end when you open a texture.
+**Mip level** selects a stored level and shows its dimensions. Zooming does not change the selected level. A base-only file shows **No smaller mipmaps**. The declared level count can still be shown when pixel decoding is unavailable; an invalid header shows an unknown count.
 
-![The DDS viewer: alpha checkerboard, format and size info, and the Copy path / Reveal / Save PNG bar](images/dds-viewer.png)
+![DDS Preview with the stored mip selector and the selected level's dimensions](images/0.6-dds-mip-levels.png)
 
-- Mouse-wheel zooms at the cursor (5% to 3200%), drag pans, and there are fit and recenter buttons.
-- A **pixelated toggle** switches to nearest-neighbour scaling for inspecting single pixels; off matches how the game samples the texture.
-- The **alpha checkerboard** makes transparency visible, and the corner readout names the dimensions, format and file size.
-- **Copy path** copies the path from the `gfx/` root, exactly as script references it. **Reveal** shows the file in the system file explorer. **Save PNG** decodes the texture and saves it as a `.png` for editing. Clicking the file name copies it.
+**Copy path** copies the game-relative texture path. **Reveal** opens the file's location. **Save preview PNG** exports only the displayed surface and selected level, with `.mip-N.png` suggested above level 0. It does not export or preserve a complete mip chain.
 
-## Convert several images or a folder
+The viewer decodes DXT1/3/5, BC7 and supported uncompressed textures without external codecs. For arrays and cubemaps it shows the first slice or face. Volume textures, padded uncompressed rows and malformed chains can show a mip-preview warning while retaining a decodable base image.
 
-> **Available in [0.5.0](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0):** the editor improvements described below are included in this published release.
+## Convert files or a folder
 
-Use **Utils > Convert Images...**, or the image-conversion commands under **Paradox** in the Command Palette. The file picker opens directly; select one or more images. **Convert Images to DDS...** and **Convert DDS to Images...** provide the narrower conversion paths.
+Use **Utils > Convert Images...**, or **PX: Convert Images...** in the Command Palette. The file picker accepts several images. **PX: Convert Image to DDS** and **PX: Convert DDS to Images...** provide narrower paths. Explorer's **PX:** context actions also accept files or a folder; folder conversion asks whether to include subfolders.
 
-In Explorer, select files and right-click for the **PX:** conversion actions. You can also right-click a folder. Folder conversion asks whether to include subfolders; the ordinary file picker does not have a files-versus-folders step.
+1. Select inputs and choose DDS, PNG, JPEG or WebP output.
+2. For DDS, choose an encoding or **Match reference DDS...**. For JPEG, choose a white or black background for transparent pixels.
+3. For manual DDS encoding, choose the mip policy.
+4. Choose an output folder, or **Beside source files**.
 
-1. Select the inputs, if you did not start from Explorer.
-2. Choose the output format. DDS asks for its encoding; JPEG asks for a white or black background because it cannot preserve transparency.
-3. Choose an output folder, or **Beside source files**.
+Source images are preserved. Relative folders are kept when converting a folder into a separate output directory. Existing outputs offer **Skip Existing** or **Overwrite Outputs**; dismissing the notification stops the remaining batch. Cancellation keeps outputs already written. The result separates converted, skipped and failed files and provides failure details.
 
-![The output picker offers PNG, JPEG, WebP and DDS](images/conversion-formats-current.png)
+![DDS encoding choices, including Match reference DDS](images/0.6-dds-conversion.png)
 
-If an output already exists, a notification offers **Skip Existing** or **Overwrite Outputs**. That choice applies to existing outputs in the batch. There is no overwrite question for a conflict-free batch. Dismissing the notification stops the remaining conversion; files already converted remain on disk.
+### Replace an existing texture
 
-![Only an existing output triggers the skip-or-overwrite notification](images/conversion-conflict-current.png)
+Choose **Match reference DDS...** and select the original game or parent-mod file. The reference stays read-only. Your input must already have the same dimensions; a mismatch fails without resizing or writing output.
 
-Source images are preserved, including when an output name would collide with another selected source. The result reports written, skipped and failed files. Cancel stops the remaining work; it does not roll back completed outputs. Folder hierarchies are preserved when exporting to another folder.
+Reference matching copies the compression format and exact mip count, including partial chains. It generates new mip pixels from your image. Supported references are classic DXT1, DXT5 and A8R8G8B8 single 2D textures. BC7, DX10 headers and other unsupported formats fail with an explanation, even if the viewer can display them.
 
-### DDS encoding
+### Choose the format manually
 
-- **Auto:** BC3 / DXT5 for images with transparency, BC1 / DXT1 otherwise.
-- **BC1 / DXT1:** compressed, without alpha.
-- **BC3 / DXT5:** compressed, with smooth alpha.
-- **Uncompressed (A8R8G8B8):** exact pixels, useful for small interface icons.
+| Choice | Output |
+|---|---|
+| Auto | BC3/DXT5 when any pixel has alpha below 255, otherwise BC1/DXT1. Uses uncompressed output when either dimension is not divisible by four. |
+| BC1/DXT1 | Compressed opaque color. The toolkit does not export BC1 transparency. |
+| BC3/DXT5 | Compressed color with alpha. For packed masks, use the required reference format even if the picture appears opaque. |
+| Uncompressed A8R8G8B8 | Four 8-bit channels without block-compression loss. Useful for crisp icons and other dimensions. |
 
-In the published **0.5.0** build, the converter does not generate mipmaps. Use another texture tool when the target asset needs a mipmap chain. The preview adds the controls described below.
+The toolkit's BC1/BC3 encoder requires base width and height to be multiples of four. Explicit compressed output, including a matched reference, fails for other dimensions. This is a converter limit: CK3 ships compressed exceptions such as 535×615 and 1593×849. Use another texture tool for those replacements instead of resizing the artwork or changing its required format.
 
-## Mipmaps and reference textures (0.5.2 preview)
+### Choose mip levels
 
-The **0.5.2 preview** adds a full mip chain or a custom mip-level count to image conversion and creator picture imports. The count includes the base image: a count of 2 writes the base plus one smaller level.
+![The mip policy picker with base-only, full-chain and custom-count choices](images/0.6-dds-mip-count.png)
 
-Choose a reference DDS to copy its format and mip count. The reference stays read-only, and dimension checks reject incompatible inputs. Texture array replacements must match the original dimensions, compression and mip levels.
+Manual conversion offers **No mipmaps**, **Generate full mip chain** and **Custom mip level count...**. The count includes the base image: 1 is base-only; 2 is the base plus one smaller level. A full chain ends at 1×1. A custom count applies to each image in a batch, and an excessive count fails for that image. Reference matching uses the reference count without another prompt.
 
-The DDS viewer can select stored mip levels and export the displayed level with **Save preview PNG**. This exports the displayed surface and level, not every surface in the file. Conversion rejects cubemaps, texture arrays and volume textures instead of silently exporting one surface.
+Some interface textures have mipmaps, and some 3D masks have partial chains. The toolkit filters the four channels independently. It does not apply gamma correction, alpha-weighted color filtering or normal-vector normalization. Use a specialized texture tool when the asset needs these operations.
 
-Creator picture imports use the same DDS format, reference and mipmap choices, with lossless full-chain defaults. Replacement needs confirmation, and a destination that changed after the preview is rejected. The preview also preserves PNG RGB channels under zero alpha for portrait masks. Auto chooses uncompressed output when dimensions are incompatible with BC1 or BC3.
+## CK3 portrait and clothing masks
 
-See the [preview release notes](https://github.com/JDeffner/paradox-modding-toolkit/blob/699788b/packages/vscode/CHANGELOG.md) for the exact changes.
+Inspect the target texture under `gfx/portraits/accessory_variations/textures/patterns/`. In the inspected CK3 **1.20.0.3** files, 512×512 pattern properties and normals have ten levels, but pattern masks have **two levels**, 512×512 and 256×256.
 
-## Know the sizes and formats vanilla uses
+For example, `byzantine/byzantine_silk_trim_03_masks.dds` in that folder is 512×512 DXT5 with two stored levels. Choose **Match reference DDS...** with that file. The manual equivalent is **BC3/DXT5**, then **Custom mip level count...**, then **2**. Other portrait masks can have different properties.
 
-Run **Paradox: Show Image Guidelines (sizes & formats)** for a reference of the dimensions and formats the game actually uses, measured from the vanilla CK3 1.19 files (most common size and format per folder), with the rows the measurement did not cover filled in from the community "Graphical DDS FAQ" (thanks to Sparc). Match them and your art drops into the UI without scaling artifacts.
+CK3 can assemble individual 2D textures into arrays. Members must match the target consumer's resolution, compression and mip count; inconsistent properties can produce texture-array errors and white textures. Auto cannot infer this contract. An actual multi-slice DDS array is a different resource: the converter rejects arrays, cubemaps and volumes rather than flattening them.
 
-A few concrete examples from that reference:
+PNG input retains all four channels, including RGB under zero alpha. Prefer it for packed masks. PNG color profiles are not applied, and 16-bit inputs are reduced to 8 bits per channel. JPEG is lossy and has no alpha. Other inputs use browser decoding, which can discard RGB under transparent pixels. DDS-to-image conversion exports the base image and does not retain its compression or mip chain.
 
-- **Trait icons** (`gfx/interface/icons/traits`): 120×120, uncompressed.
-- **Faith icons** (`icons/faith`): 100×100, uncompressed.
-- **Building icons** (`icons/building_types`): 150×130, uncompressed.
-- **Culture tradition cards** (`icons/culture_tradition`): 545×285, uncompressed.
-- **Event theme icons** (`icons/event_types`): 148×148, uncompressed.
-- **Event scene backgrounds** (`illustrations/event_scenes`): 1592×848, DXT1.
-- **Decision illustrations** (`illustrations/decisions`): 1100×440 (2200×880 for hi-res), DXT1.
-- **Loading screens** (`illustrations/loading_screens`): 3840×2160, DXT1.
-- **Coat-of-arms colored emblems** (`coat_of_arms/colored_emblems`): 256×256, DXT5, authored as recolor masks.
+For the bounded mask migration recipes, see [[Game Version Compatibility]].
 
-The rule of thumb straight from the vanilla data: **small icons are uncompressed, big illustrations are BC1, anything with alpha gradients is BC3.**
+## Import a creator picture
 
-The measured numbers are CK3's. The decoder, the viewer, the hover previews and the converter work the same in a Victoria 3 or EU5 workspace; only the size table is CK3-specific.
+**Custom picture** uses the same DDS encoding, reference and mip choices. The first choices are uncompressed output and a full chain; these are form defaults, not requirements for every icon. Existing DDS inputs are copied without re-encoding.
 
-## Why the exact path matters
+The importer asks before replacing a picture and refuses a destination that changed while the prompt was open. Remembered folders belong to the selected mod. Linked folders outside that mod are rejected. See [[Content Creators]].
 
-The game finds textures by **exact path**. Your mod mirrors, say, `gfx/interface/icons/traits/my_trait.dds`, and the trait's `icon` key (or the default `<trait_name>.dds` lookup) must match it precisely. A typo means an empty icon and no error in any log. Non-power-of-two sizes are fine for interface textures (vanilla is full of them). GUI files reference textures with forward slashes, for example `texture = "gfx/interface/icons/my_icon.dds"`.
+## Find asset guidance
+
+Run **Paradox: Show Image Guidelines (sizes & formats)**, or open **Wiki > Image Guidelines**. This is a CK3 reference. It separates Sparc's community **CK3 Graphical DDS FAQ** from DDS headers inspected in **CK3 1.20.0.3**. It covers icon families, illustrations, emblems, portrait textures and the converter limits above.
+
+The distinction matters. The FAQ gives 90×60 for innovation cards, while the inspected Crozier files use 180×120. Trait icons include both base-only files and seven-level chains. Culture tradition cards commonly use 545×285 uncompressed, while event scene backgrounds commonly use 1592×848 DXT1 with one level. Inspect the exact replacement rather than applying one policy to a category.
+
+These header checks establish file examples, not in-game rendering acceptance. The DDS tools also work in Victoria 3 and EU5 workspaces; the CK3 asset guidance does not establish their requirements.
+
+## Keep the path exact
+
+Mirror the game-relative path inside the mod. For example, `gfx/interface/icons/traits/my_trait.dds` must match the trait's icon reference or default name lookup. Use forward slashes in GUI references, such as `texture = "gfx/interface/icons/my_icon.dds"`. A correct DDS at the wrong path still cannot be loaded by that reference.

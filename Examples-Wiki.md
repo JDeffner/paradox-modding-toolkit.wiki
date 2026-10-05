@@ -13,6 +13,14 @@ Nothing in it is a hand-written list. The rows come from your `script_docs` dump
 
 There is one panel. Opening it again reveals the one you have, and a deep link moves it to the article it names instead of opening a second tab.
 
+### Read another game's references (0.5.5 prerelease)
+
+Open **Wiki**, choose a game in its sidebar, then select **Examples Wiki**. Labels and reference data follow that selection. An already-open Examples panel reloads for the selected game. This changes the reading context, not the workspace game or its settings.
+
+![The Wiki game selector opening references for the selected game](images/0.6-wiki-examples.png)
+
+Foreign-game references use that game's available documentation and usage data. They omit the active workspace's variables and dependency macros. Missing documentation is shown as a limitation instead of reusing the previous game's catalogue. Direct **Show Examples Wiki** and editor hover links use the workspace's game.
+
 ## What is in the catalog
 
 | Rows | Where they come from |
@@ -106,9 +114,10 @@ The **Wiki** row in the Project panel's Info group opens a second panel, the hub
 
 It holds:
 
-- **Image Guidelines**, the measured sizes and formats the game expects for thumbnails, coats of arms and interface art (see [[DDS and Images]]).
+- **Image Guidelines (CK3)**, community guidance and current shipped examples for interface art, portraits and emblems, with converter limits. It remains CK3-specific when another game is selected. See [[DDS and Images]].
+- **Launch Options (CK3)**, read from the installed `_commandline_options.info`. The page refreshes when its source changes and explains when the file is unavailable. It does not assume the same flags for other games. See [[Running the Game]].
 - **One page per diagnostic code**, each with its severity, what the toolkit saw, and what the game does with the file if you leave it. A row leads with one coloured symbol for its severity, in the theme's own Problems colours, with the word on hover.
-- **Mod Report**, the content counts, problems, localization coverage and overrides of the focused mod, built when you open it.
+- **Mod Report**, the content counts, problems, localization coverage and overrides of the focused workspace mod. It is labelled as workspace-only and does not become a foreign-game report when the Wiki game changes.
 - **Steam Error Codes**, the full table of Workshop result codes ([[Steam Workshop Error Codes]]), and **Steam BBCode**, every tag Steam renders in a description or changenote ([[Steam BBCode]]). The question-mark button in a `.bbcode` file's title bar opens the second one.
 - **Modding Tools**, the tools other modders built for the game the switch is on, curated from each game's own wiki list: validators, translators, map and history editors, audio and 3D tools, as one grid of cards, each wearing its type as an icon, with chips above the grid filtering by type. A tool that serves several games is one card. Tools the toolkit does the job of are left out, so the page never sends you to install something you already have, and an "Add a tool" section says how to tell the maintainer about one that fills a gap.
 - **Credits**, the same page as [[Credits]], every project the toolkit builds on as the same kind of card grid.
@@ -116,7 +125,7 @@ It holds:
 
 ![The Modding Tools page: cards by type with the filter chips above them](images/wiki-modding-tools.png)
 
-**A game switch** sits at the top of the hub's sidebar, the toolkit's own dropdown. It picks the game the pages are shown for, so you can read another game's Modding Tools without changing your workspace, and it starts on the workspace's own game.
+**A game switch** sits at the top of the hub's sidebar and starts on the workspace game. In the prerelease it changes game-specific labels, Modding Tools and Examples references. Common pages remain shared; CK3 image guidance and workspace reports keep their explicit scope.
 
 The search box reads titles *and* the text of every page, so searching `UTF-8` finds the encoding diagnostic whose code you would otherwise have to know.
 

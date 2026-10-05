@@ -1,6 +1,6 @@
 # Event Graph
 
-Your events, on_actions and decisions as one picture, laid out so that **left to right means "happens after"**, with an inspector that edits the event without making you read script. Open it with **Paradox: Show Event Graph**, `Ctrl+Alt+G`, or the graph icon on the editor title of an events, on_action or decisions file.
+Your events, on_actions and decisions as one picture, laid out so that **left to right means "happens after"**, with an inspector that edits the event without making you read script. Open it with **PX: Show Event Graph**, `Ctrl+Alt+G`, or the graph icon on the editor title of an events, on_action or decisions file.
 
 Works for all three games. The query box at the top takes an event id (`namespace.123`), an on_action or decision name, or a whole namespace, and completes on your mod's real ids as you type, from the same index that draws the graph.
 
@@ -50,9 +50,17 @@ Only the value keeps the mono face, which is also what marks it as editable:
 - a **free value** is plain text that turns into an input when clicked, with a tag naming the type that belongs in it (number, yes / no, event id, loc key),
 - every **"Add ..."** is one muted button that expands into its picker on demand, completing from the game's real trigger and effect vocabulary for the block you are in.
 
-The localized **title, description and option texts** edit the same way and write back BOM-correct. **+ Add option** scaffolds a new option straight into the file, localization key included. Settings, Options and References start folded, with enough in each header (the option's text, the keys it sets) to read without unfolding.
+The localized **title, description and option texts** edit the same way and write back BOM-correct. **+ Add option** queues a new option with its localization key for Save. Settings, Options and References start folded, with enough in each header (the option's text, the keys it sets) to read without unfolding.
 
 **Nothing reaches disk until you save.** Edits collect as pending changes drawn over the graph and the inspector, each changed row marked "unsaved". The **Changes** button lists them; **Save** writes them; undo and redo step through them. Close without saving and the files are untouched.
+
+### Save behavior in the 0.5.5 prerelease
+
+Saves use current editor text and preserve comments, operators, formatting and neighboring statements. They use the exact selected event source when the same ID exists in several files. Stale forms, read-only sources, duplicate new events and malformed destinations are refused.
+
+Queued options keep their order. Failed editor edits, disk saves or localization writes are reported. Retry completes the pending work without adding a second copy of an event or option or replacing localization already saved. If a source changed since the form loaded, reopen it before applying the draft.
+
+Node, inspector-field and simulation source links open the exact line. Context actions continue to use the selected node rather than an unrelated active editor.
 
 ## The chains it sees
 

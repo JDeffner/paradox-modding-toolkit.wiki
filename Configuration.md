@@ -1,28 +1,39 @@
 # Configuration
 
-## Toolkit Settings (0.5.2 preview)
+> **0.5.5 prerelease for 0.6.0:** Toolkit Settings and the shared/private storage described below are preview features. Stable 0.5.0 uses the older native Settings workflow. See [[Upgrading]].
 
-In the **0.5.2 preview**, open **Project > Settings > All settings** for a dedicated Toolkit Settings tab. Search settings, filter by category or changed values, choose a sort order, and select User, Workspace or a supported folder scope before saving.
+## Toolkit Settings
 
-The tab uses VS Code's native settings storage. Drafts remain when switching views. Failed or stale saves report the problem rather than replacing a newer value. Each setting has a reset action. Detected paths, setup and validation actions stay close to the settings they affect.
+Open **Project > Settings > All settings**, or **Paradox: Toolkit Settings**. The tab starts with the complete catalogue. Search, category and changed-value filters narrow the list; choosing a mod changes the context you inspect without hiding unrelated settings.
 
-The native VS Code Settings UI remains available. The reference below also applies to the published **0.5.0** release unless a feature is marked as preview.
+Each row shows its **save destination** and the source of the **active value**. Choose the destination on that row before saving. Drafts survive context and view changes. Reset removes the value at the selected destination and shows the inherited fallback. Failed or stale saves report the problem and preserve your draft.
 
-Settings live under the `px.` prefix and are grouped in the VS Code Settings UI under **Setup**, **Mods**, **Validation** and **Editor**. The default answer to "what do I need to configure?" is: nothing. Open your mod folder(s), run **Paradox: Run Setup & Health Check** once (see [[Getting Started]]), and everything below is optional.
+![Toolkit Settings showing shared mod rules, private paths and the active source](images/0.6-settings-sources.png)
 
-**Paradox: Extension Settings** (also in the Project panel's overflow menu) opens exactly these settings with the Workspace scope selected, which is where paths and toggles usually belong.
+Question-mark help works with hover or keyboard focus. **Details** opens longer explanations. Setup, browse and validation actions remain beside their settings. Native VS Code Settings remains available for editor preferences and older configurations.
 
-> Coming from the old `ck3.*` settings? Every one of them moved to `px.*` in 0.3.0. See [[Upgrading]].
+## Where settings are saved
 
-## Project controls (0.5.0)
+| Kind | Destination | Examples |
+|---|---|---|
+| Shared mod rules | **This mod · Shared**, in `.px-toolkit/project.json` | Game selection, character-history quotation defaults, ignored diagnostics, descriptor requirement and a relative Workshop changelog path. |
+| Personal paths | **Personal defaults**, **This workspace · Private**, or an available folder **· Private** | Game data, generated documentation, Tiger, projects, dependencies, excluded mods, Workshop listing and coat-of-arms library. |
+| Editor preferences | Personal defaults, workspace or a supported folder in native VS Code settings | Scope hints, suggestion verbosity, hover detail and preview background. |
+| Calendar and localization policy | `.px-toolkit/calendar.json` and `.px-toolkit/localization.json` | Display eras and months; language, localization file templates and entry style. |
 
-**Project > Settings** puts scope inlay hints, suggestion verbosity and hover detail beside the mod controls. Values update immediately, including when changed elsewhere. The controls update an existing workspace override; otherwise they use user settings. **I've never created a mod** in the tutorial turns on scope hints. Ordinary creation keeps the current preference.
+Private paths are stored per game in User `px.machinePaths`, with separate workspace and folder bindings. They stay in this VS Code profile and are not copied by Settings Sync. Commit shared mod files when collaborators need those rules; do not put local installation paths in them. A mod's shared value wins over its personal default. [[Custom Calendars]] and [[Multi Mod and Translation]] explain the dedicated files.
 
-**All settings** and the game header open native Settings filtered to the toolkit. Recent VS Code builds can show it briefly as a pop-up before the toolkit moves it into an editor tab. This does not change `workbench.editor.useModal`. Setting that VS Code preference to `off` removes the pop-up for other affected editors too, not only the toolkit.
+Older `px.*` settings remain readable. **Paradox: Upgrade Toolkit Settings** moves them to the appropriate storage and reports conflicts. See [[Upgrading]] before moving a project between machines.
+
+## Project controls
+
+**Project > Settings** also puts scope inlay hints, suggestion verbosity and hover detail beside the mod controls. Changes apply immediately. An existing workspace override is kept; otherwise the choice uses user settings. **I've never created a mod** in the tutorial enables scope hints. Ordinary mod creation keeps your preference.
+
+The setting names below identify the controls and legacy/native configuration keys. In the prerelease, use Toolkit Settings to select their save destination.
 
 ## Setup
 
-`px.gameId` picks the game. The three paths describe whichever game is **active**, are honored whenever you set them, and are auto-detected per game when left empty. All four are machine-scoped, so Settings Sync does not copy one computer's paths onto another.
+`px.gameId` picks the workspace game. Shared mod rules can pin it; otherwise descriptor detection and personal defaults apply. Game, documentation and validator paths describe that game. Leave a path empty for detection, or set a private per-game value through Toolkit Settings.
 
 | Setting | Type / default | Meaning |
 |---|---|---|
@@ -31,18 +42,18 @@ Settings live under the `px.` prefix and are grouped in the VS Code Settings UI 
 | `px.logsPath` | string, empty | Folder holding the `script_docs` dump files (`triggers.log`, `effects.log`, `event_targets.log`, `modifiers.log`). Empty means auto-detect per game: `Documents/Paradox Interactive/<game>/logs` for CK3, `<game>/docs` for Victoria 3 and EU5. |
 | `px.tigerPath` | string, empty | Your own tiger binary (`ck3-tiger` or `vic3-tiger`, matching the active game). Empty means the copy installed by **Paradox Tiger: Download or Update Binary**. |
 
-Your own dumps match the engine vocabulary to your exact game version; bundled snapshots are used until you produce them. Launch the game with `-debug_mode`, run `script_docs` in the console (`` ` ``), then run **Paradox: Reload Game Data (script_docs)**.
+Your own dumps match the engine vocabulary to your exact game version; bundled snapshots are used until you produce them. Launch the game with `-debug_mode`, run `script_docs` in the console (`` ` ``), then run **Paradox: Reload Game Data**.
 
 Games without a tiger build (EU5) skip tiger integration entirely.
 
 ## Mods
 
-Every workspace folder that is a mod of the active game is detected and indexed on its own. These settings cover the cases workspace folders cannot express. The paths are machine-scoped; `px.locLanguage` is not.
+Every workspace folder that is a mod of the active game is detected and indexed on its own. Private path bindings cover the cases workspace folders cannot express. `px.locLanguage` selects the indexed and displayed language; per-mod localization authoring defaults are separate.
 
 | Setting | Type / default | Meaning |
 |---|---|---|
-| `px.modPath` | string, empty | A mod folder that is **not** part of the workspace. Usually leave it empty. Features follow the file you are editing, and the sidebar views follow it too (or a mod you pin with **Paradox: Pick Focus Mod**). |
-| `px.modProjectsDir` | string, empty | The folder holding your mod projects, the layout that keeps git history, notes and the Workshop listing outside the mod folder. Each mod gets a subfolder there, with the mod content in `<project>/mod` and the Workshop listing in `<project>/workshop`, so git history and notes sit next to the mod instead of inside what gets uploaded. The game finds the mod through a link in its own mod folder (a `<name>.mod` path file, or a folder link for the metadata games). **Paradox: New Mod** offers this layout and the default one, where the mod sits in the game's own mod folder; it asks for this folder the first time you pick the projects layout. |
+| `px.modPath` | string, empty | A mod folder that is **not** part of the workspace. Usually leave it empty. Features follow the file you are editing, and the sidebar views follow it too (or a mod you pin with **Paradox: Pick Focus Mod (for the sidebar views)**). |
+| `px.modProjectsDir` | string, empty | The folder holding your mod projects, the layout that keeps git history, notes and the Workshop listing outside the mod folder. Each mod gets a subfolder there, with the mod content in `<project>/mod` and the Workshop listing in `<project>/workshop`, so git history and notes sit next to the mod instead of inside what gets uploaded. The game finds the mod through a link in its own mod folder (a `<name>.mod` path file, or a folder link for the metadata games). **Paradox: New Mod (project folder + launcher link)** offers this layout and the default one, where the mod sits in the game's own mod folder; it asks for this folder the first time you pick the projects layout. |
 | `px.parentMods` | array of paths, `[]` | Read-only dependency mods (absolute paths, load order, base first) for submods and compatibility patches. Their definitions resolve in completion, hover and navigation, but they are never validated or edited. Do not list mods you edit; open those as workspace folders instead. A shareable per-mod alternative is `<mod>/.px-toolkit/playset.json` with `{ "parents": ["path/to/parent"] }`. |
 | `px.excludedMods` | array of paths, `[]` | Workspace mod folders to skip entirely: no indexing, completion, hover, navigation, diagnostics or views. Easiest via the per-mod switches in the Project view, or **Paradox: Exclude Workspace Mods from Indexing**, which shows a checklist of the detected mods. |
 | `px.locLanguage` | string, `english` | Localization language to index and display (matches `l_<language>` yml files), e.g. `english`, `french`, `german`. |
@@ -51,7 +62,7 @@ Every workspace folder that is a mod of the active game is detected and indexed 
 
 | Setting | Type / default | Meaning |
 |---|---|---|
-| `px.tigerRunOn` | enum, `manual` | `manual` (run via **Paradox Tiger: Run Validation** or the status-bar item) or `save` (debounced, on every save of a mod script file). |
+| `px.tigerRunOn` | enum, `manual` | `manual` (run via **PX: Validate Mod** or the status-bar item) or `save` (debounced, on every save of a mod script file). |
 | `px.diagnostics.ignore` | array of codes, `[]` | Diagnostic codes to suppress everywhere. Applies to the toolkit's own structural and localization codes (e.g. `missing-bom`, `unknown-event`) and to tiger report keys (e.g. `unknown-field`). |
 | `px.diagnostics.ignorePatterns` | array of globs, `[]` | Globs matched against workspace-relative paths; all diagnostics (ours and tiger's) in matching files are suppressed. `*` matches within a path segment, `**` across segments, so `common/**/vendor/*.txt` and `*.generated.txt` both work. A pattern with no slash also matches the basename, gitignore-style. Matching is case-insensitive. |
 | `px.diagnostics.vanilla` | boolean, `false` | Diagnose files under `px.gamePath` (vanilla game content). Off by default: the toolkit only ever diagnoses your mod's files. |
@@ -68,8 +79,11 @@ Every workspace folder that is a mod of the active game is detected and indexed 
 | `px.enableForWorkspace` | boolean, `true` | Escape hatch: set it to `false` to stop this workspace's txt/yml files from being switched to the Paradox language modes. |
 | `px.sidebar.hidden` | array of command ids, `[]` | Rows to hide from the Project panel, e.g. `px.imageGuidelines`. A group whose rows are all hidden disappears with them. Easiest via **Paradox: Customize Project Panel Rows**, a checklist of Project tool rows only (View, Create, Publish and Info). Utils, Test & Troubleshoot and Paths are not listed. Because the list holds what you hid rather than what you keep, rows added by a later version always show up. See [[Sidebar Views]]. |
 | `px.workshop.dir` | string, empty | Where a mod's Steam Workshop listing lives as files. Empty resolves to `.px-toolkit/workshop` inside the mod, or to an existing `workshop` folder next to it. See the section below and [[Steam Workshop]]. |
-| `px.workshop.changelog` | string, `changelog` | Where the Workshop panel looks for changenotes. See the section below. |
+| `px.workshop.changelog` | string, `changelog` | Where the Workshop panel looks for changenotes. A shared mod rule uses a safe relative path; Personal defaults provide the fallback. See the section below. |
 | `px.coaLibraryDir` | string, empty | Folder where the Coat of Arms Designer stores designs as script files, outside any mod, so a design survives the mod it was drawn for. Empty means `Documents/Paradox Interactive/<game folder>/px-toolkit/coat_of_arms`; the folder is created on the first save, and the designer's folder button writes this setting from a picker. Each file holds one `NAME = { … }` definition, the same text the designer's copy button puts on the clipboard. See [[Content Creators]]. |
+| `px.texturePreview.background` | string, `checkerboard` | Background for DDS previews and texture hovers: `checkerboard`, `dark`, `light` or a six-digit hex color. Exported PNGs retain their transparency. |
+| `px.experimentalFeatures` | boolean, `false` | Enable experimental Compatch and Mod Compatibility tools. Saved sessions and files remain when disabled. See [[Game Version Compatibility]]. |
+| `px.characterHistory.quoteNames`, `px.characterHistory.quoteCultures`, `px.characterHistory.quoteReligions` | boolean, `true` | Quotation defaults for new Dynasty Tree fields. Shared defaults belong to the selected mod; existing per-field choices are preserved. |
 | `px.trace.server` | enum, `off` | `off`, `messages` or `verbose`. Traces the LSP conversation for bug reports. |
 | `px.trace.perf` | boolean, `false` | Log how long the server spends on each request, file rescan, index change and indexing phase to the *Paradox Modding Toolkit* output channel. Turn it on when reporting a slow save or slow completion, then paste the `perf …` lines into the report. |
 
@@ -83,7 +97,7 @@ A mod declares its own display calendar in `<mod>/.px-toolkit/calendar.json`, wh
 "px.calendar": { "epoch": 4000, "after": "AD", "before": "BC" }
 ```
 
-`epoch` is the script year displayed as year 1 of the later era, `after` labels years from the epoch on, `before` labels the years underneath it (omit `before` for a single-era calendar, and give the two eras different labels). An optional `months` array of twelve strings gives the engine's months your own names: `["Narvinye", "Nenime", …]`. **Paradox: Generate Calendar Localization** writes the matching game-side loc, era math plus date-format overrides, into the mod.
+`epoch` is the script year displayed as year 1 of the later era, `after` labels years from the epoch on, `before` labels the years underneath it (omit `before` for a single-era calendar, and give the two eras different labels). An optional `months` array of twelve strings gives the engine's months your own names: `["Narvinye", "Nenime", …]`. **Paradox: Generate Calendar Localization (Display Calendar)** writes the matching game-side loc, era math plus date-format overrides, into the mod.
 
 The setting is **window-scoped**, which decides where it goes. VS Code reads a `.vscode/settings.json` only when that exact folder is the one you opened, so a calendar declared inside a mod subfolder (`<project>/mod/.vscode/settings.json`) is ignored and every calendar feature silently stays off. When the toolkit finds such a stray declaration it warns once per workspace and offers **Move Into Mod**, which writes the calendar file where it counts, alongside a button that opens the ignored settings file.
 
@@ -105,9 +119,9 @@ Markdown is converted to Steam BBCode on the way up ([[Steam BBCode]] lists what
 
 ### The per-mod config folder, `.px-toolkit/`
 
-One folder per mod holds everything the toolkit keeps beside your content, on every game: `playset.json` (parent mods), `schema.json` (folder-to-kind overrides), `calendar.json` (the display calendar), `tiger-baseline.json`, the generated tiger conf (`ck3-tiger.conf`, `vic3-tiger.conf`), the GUI preview values, `workshop.json` and, by default, the `workshop/` listing folder.
+One folder per mod holds its portable rules and local tool artifacts: `project.json`, `localization.json`, `playset.json` (parent mods), `schema.json` (folder-to-kind overrides), `calendar.json`, `tiger-baseline.json`, the generated tiger conf, GUI preview values, `workshop.json` and, by default, the `workshop/` listing folder. Personal machine paths live outside it in User settings.
 
-It replaces the per-game `.ck3modding/`, `.vic3modding/` and `.eu5modding/` folders. Existing folders keep working and are renamed the first time the toolkit writes to them. A toolkit upload always leaves `.px-toolkit/` out, so your validator settings and listing drafts stay local. See [[Multi Mod and Translation]] for what each file does, and [[Upgrading]] for the rename.
+It replaces the older per-game config folders. The prerelease resolves each artifact independently and upgrades compatible older storage without deleting the legacy files. A toolkit upload leaves `.px-toolkit/` out, so these rules and tool artifacts are not mod payload. See [[Multi Mod and Translation]] for what each file does, and [[Upgrading]] for the rename.
 
 ## Launch configurations
 
@@ -119,9 +133,9 @@ Thirteen chords are bound out of the box, all rebindable like any VS Code shortc
 
 | Key | Command | When |
 |---|---|---|
-| `Ctrl+Alt+T` | Localization: Edit Key at Cursor | in a script or loc file |
+| `Ctrl+Alt+T` | PX: Edit Key at Cursor | in a script or loc file |
 | `Ctrl+Alt+J` | Localization: Go to Script Usage | in a loc file |
-| `Ctrl+Alt+V` | Tiger: Run Validation | in a script, loc or `.gui` file |
+| `Ctrl+Alt+V` | PX: Validate Mod | in a script, loc or `.gui` file |
 | `Ctrl+Alt+G` | Show Event Graph | in a Paradox workspace |
 | `Ctrl+Alt+R` | Show Mod Report | in a Paradox workspace |
 | `Ctrl+Alt+S` | Simulate Event | in a script file |

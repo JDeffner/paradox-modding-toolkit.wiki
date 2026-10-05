@@ -68,3 +68,7 @@ Named configurations show up in the Run and Debug dropdown next to the presets, 
 - **The Map Editor entry is game-specific.** See the table above.
 
 Once the game is running, see [[Editor Features]] for the error.log watcher and what it turns the game's complaints into.
+
+## Installed launch reference (0.5.5 prerelease)
+
+Open **Wiki > Launch Options (CK3)** to read the installed game's `_commandline_options.info`. Changes to the source or configured game path refresh the page. If the source is unavailable, the page says so. Victoria 3 and EU5 have no verified equivalent source in this preview; CK3 options are not assumed for them.

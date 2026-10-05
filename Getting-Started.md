@@ -1,6 +1,6 @@
 # Getting Started
 
-> **Available in [0.5.0](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0):** the editor improvements described below are included in this published release.
+> **Versions:** the basic setup below works in stable 0.5.0. New Settings, localization and DDS controls described elsewhere are part of the 0.5.5 prerelease for 0.6.0. See [[Upgrading]] to select it.
 
 You can create your first mod without knowing where its folder belongs. If you already have a project, open it and keep your existing tools and layout.
 
@@ -45,7 +45,7 @@ Choose the mod itself, or a project with its content in a `mod/` subfolder. Then
 
 ### Keep projects outside Documents
 
-Choose **Mod projects folder** during creation if you want git history, notes and Workshop listing files outside the content uploaded to the game. The toolkit asks for the folder once and stores it in `px.modProjectsDir`.
+Choose **Mod projects folder** during creation if you want git history, notes and Workshop listing files outside the content uploaded to the game. The toolkit asks for the folder once. In the 0.5.5 prerelease, it saves this as a private per-game path in User `px.machinePaths`; older builds use `px.modProjectsDir`.
 
 ```text
 Mod projects/
@@ -92,10 +92,14 @@ Refresh your game data after patches:
 1. Launch the game with `-debug_mode`, or use **Paradox: Launch Game (debug mode)**.
 2. Open the in-game console and run `script_docs`.
 3. Where supported, also run `DumpDataTypes` on CK3 or `dump_data_types` on Victoria 3 and EU5.
-4. Return to VS Code and run **Paradox: Reload Game Data (script_docs)**.
+4. Return to VS Code and run **Paradox: Reload Game Data**.
 
 CK3 and Victoria 3 have bundled reference snapshots; your generated data matches your installed patch. EU5 needs your generated data for the engine vocabulary. See [[Supported Games]] for dump locations and [[Running the Game]] for launch options.
 
 ## Find the tools
 
-**PX Toolkit** holds Project, Utils, Test & Troubleshoot and Paths. Mod Overview and Localization Coverage are in **Explorer** by default. Project's **package icon** opens All Tools; its **...** menu holds Project row customization. **Project > Settings** controls scope hints, suggestion verbosity and hover detail. See [[Sidebar Views]] and [[Configuration]].
+**PX Toolkit** holds Project, Utils, Test & Troubleshoot and Paths. Mod Overview and Localization Coverage are in **Explorer** by default. Project's **package icon** opens All Tools; its **...** menu holds Project row customization. **Project > Settings** controls scope hints, suggestion verbosity and hover detail. In the prerelease, **All settings** opens the Toolkit Settings tab with each value's save destination and active source. See [[Sidebar Views]] and [[Configuration]].
+
+## Prerelease notifications
+
+In [the project Discord](https://discord.gg/DfEJ2H9hj4), open **Channels & Roles** and opt into **Paradox Toolkit Prereleases** for preview notices. **Paradox Toolkit** remains the stable-release notification role. Installing a preview and joining its notification role are separate choices.

@@ -1,12 +1,12 @@
 # Editor Features
 
-> **0.5.2 preview:** CK3 faiths and individual laws are indexed for completion, hover, navigation and typed references, including unsaved edits. Rename remains unavailable for these definitions while indirect references are incomplete. The preview also refreshes scope annotations when game data or schema context changes.
+> **0.5.5 prerelease for 0.6.0:** semantic colors distinguish script roles and GUI expressions; Crozier faiths, rites, tenets and standalone laws are recognized alongside older layouts. The preview also adds adaptive localization and vanilla imports. See [[Upgrading]] for availability.
 
 A guided tour of what the toolkit does while you edit. This is not an exhaustive reference (the project is in beta and behavior is still moving), it is meant to show you what is there and when it helps.
 
-Everything here works across your mod, any read-only parent mods, and the vanilla game files, and it is derived from the game's own data so it tracks your patch. Command names below are shown as they appear in the palette; the categories are **Paradox**, **Paradox Tiger** and **Paradox Localization**.
+Everything here works across your mod, any read-only parent mods, and the vanilla game files, and it is derived from the game's own data so it tracks your patch. Command names below use their palette labels, including the **PX:** actions added to editor and Explorer context menus.
 
-> **Available in [0.5.0](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0):** the editor improvements described below are included in this published release.
+> The basic editor workflow is available in stable 0.5.0. Sections labelled prerelease describe the new controls; their current command labels can differ from older builds.
 
 ## At the cursor
 
@@ -34,9 +34,19 @@ Scripted triggers and effects declared **inline in an event file** are indexed t
 
 **Signature help for `$PARAM$`s.** When you call a scripted effect or trigger, signature help shows its parameters, and completing the call inserts its parameter block ready to fill (paramless ones offer a `yes|no` choice).
 
-**Inline localization.** Loc text shows as inlay hints next to keys, a quick-fix lets you edit a key's text in place (writing BOM-correct yml, and routing vanilla-key overrides to `localization/replace/`), and you can jump between script and loc in both directions (`Ctrl+Alt+T` and `Ctrl+Alt+J`). When editing a translation, a reference-language overlay shows the source text.
+**Inline localization.** Loc text shows as inlay hints next to keys. Create, edit and override actions use the selected mod and preserve current editor text. In the prerelease, new entries follow related keys, source files and author defaults; existing owned entries stay in place. New vanilla or dependency overrides use a replace folder. Jump between script and localization with `Ctrl+Alt+T` and `Ctrl+Alt+J`. See [[Multi Mod and Translation]] for destination rules.
 
 **Mod descriptor support.** The launcher descriptor gets its own highlighting, hover docs and completion for every key, with a ready-to-fill example value (for example `supported_version` offers your installed game version, and `tags = { }` offers the launcher's category list). A mod folder missing its descriptor gets an error with a one-click **Paradox: Create descriptor.mod** fix.
+
+## Script colors (0.5.5 prerelease)
+
+Semantic colors distinguish declarations, definition references, runtime variables, scope-chain segments, conditions and actions. Declarations are bold. The defaults use VS Code theme colors related to the toolkit's tooltip glyphs, and user color overrides are retained.
+
+![Script colors distinguishing a declaration, conditions, actions and references](images/0.6-script-colors.png)
+
+Inside GUI and localization `[ ... ]` expressions, data objects, functions and types also have distinct roles. Completion, hover and signature help follow multiline GUI bindings. Colors describe the recognized role; they do not establish that an expression is valid in the game.
+
+CK3 indexing accepts older nested faiths and laws as well as Crozier's standalone faiths, rites, tenets, laws and law groups. Faiths and individual laws participate in completion, hover, navigation and typed references, including unsaved edits. Rename remains unavailable where indirect references are incomplete.
 
 ## Outline, folding and sticky scroll
 
@@ -75,15 +85,15 @@ Descriptors get their own checks. Anything deeper than structure is tiger's job,
 
 [tiger](https://github.com/amtep/tiger) is the deep validator. The toolkit auto-downloads it (at your request), and runs `ck3-tiger` or `vic3-tiger` depending on the active game. EU5 has no tiger build, so the toolkit says so instead of pretending.
 
-- Run it from the **tiger item in the status bar**, with `Ctrl+Alt+V`, or via **Paradox Tiger: Run Validation**. Set `px.tigerRunOn` to `save` to run it on every save (debounced). It is `manual` by default.
+- Run it from the **tiger item in the status bar**, with `Ctrl+Alt+V`, or via **PX: Validate Mod**. Set `px.tigerRunOn` to `save` to run it on every save (debounced). It is `manual` by default.
 - Reports land as native VS Code Problems, carrying both severity *and* confidence, with every report location mapped into the editor.
-- **Dependency mods reach tiger.** Your `px.parentMods` and the other mods of a multi-mod workspace are declared to tiger as `load_mod` entries, so a submod's references into its parents resolve instead of coming back "unknown". This is automatic when the mod has no tiger conf of its own; when it does, that conf stays in charge (regenerate it, or add `load_mod` blocks yourself). **Paradox Tiger: Generate ck3-tiger.conf** writes the blocks into the conf it creates.
-- Adopting tiger on an existing mod with hundreds of warnings? **Paradox Tiger: Create Baseline** snapshots today's reports and shows only *new* ones from then on. **Toggle New-Problems-Only Filter** turns the filter on and off, and it tells you honestly when there is no baseline yet instead of pretending problems are filtered.
+- **Dependency mods reach tiger.** Your `px.parentMods` and the other mods of a multi-mod workspace are declared to tiger as `load_mod` entries, so a submod's references into its parents resolve instead of coming back "unknown". This is automatic when the mod has no tiger conf of its own; when it does, that conf stays in charge (regenerate it, or add `load_mod` blocks yourself). **Paradox Tiger: Generate tiger.conf** writes the blocks into the conf it creates.
+- Adopting tiger on an existing mod with hundreds of warnings? **Paradox Tiger: Create Baseline (snapshot current problems)** snapshots today's reports and shows only *new* ones from then on. **Toggle New-Problems-Only Filter** turns the filter on and off, and it tells you honestly when there is no baseline yet instead of pretending problems are filtered.
 - **Paradox Tiger: Find Unused Definitions** is a one-shot scan for content nothing references.
 
 ## Simulate an event
 
-**Paradox: Simulate Event** (command palette, right-click in a script file, the "Simulate" CodeLens above every event declaration, or from a selected node in the event graph) opens a static walkthrough of an event: its blocks laid out in firing order (trigger, immediate, every option, after), the title, description and option names resolved through your localization, and each block printed back as readable script.
+**PX: Simulate Event** (command palette, right-click in a script file, the "Simulate" CodeLens above every event declaration, or from a selected node in the event graph) opens a static walkthrough of an event: its blocks laid out in firing order (trigger, immediate, every option, after), the title, description and option names resolved through your localization, and each block printed back as readable script.
 
 ![Simulate Event walking an event beside its source](images/event-simulator.png)
 
@@ -97,9 +107,15 @@ Applicable toolkit actions appear directly in editor and Explorer context menus 
 
 A mod script `.txt` file without a UTF-8 BOM gets a warning; localization files without one get an error. The **Save as UTF-8 with BOM** quick fix opens the affected document's native encoding picker. Choose **Save with Encoding**, then **UTF-8 with BOM**. This uses the current editor text, including unsaved changes. Other script extensions are not covered by the `.txt` warning.
 
+## Import from vanilla (0.5.5 prerelease)
+
+In Explorer, right-click a vanilla file for **PX: Copy Vanilla File to Focus Mod**. It copies to the same game-relative path in the focused editable mod. An existing destination remains intact and can be opened or compared.
+
+For a folder, **PX: Create Vanilla Folder Path in Focus Mod** creates only that path and its parents. It does not copy the folder's content. Check Project's focused mod before using either action. Vanilla stays read-only, and a linked destination outside the mod is refused.
+
 ## Workflow commands
 
-- **Paradox: New Content (event, decision, …)** scaffolds events, decisions, interactions and on_action hooks that are correct by construction: right folder, BOM'd loc stubs, namespace declared, and on_action hooks written as appends (never overwriting a vanilla on_action).
+- **PX: New Content (event, decision, …)** scaffolds events, decisions, interactions and on_action hooks that are correct by construction: right folder, BOM'd loc stubs, namespace declared, and on_action hooks written as appends (never overwriting a vanilla on_action).
 - **Paradox: Launch Game (debug mode)** starts the game, and **Paradox: Toggle error.log Watcher** streams script errors from the running game into the editor as squiggles as they happen, including the multi-line `Script system error!` blocks (the `Error:` line becomes the message, the location line supplies file and line). **Paradox: Clear Game Problems (error.log)** clears them when you are done.
 
   Launching also sits on the **Run button** in the editor title of a script file. Its dropdown holds **Run Code**, **Launch Game (debug mode)**, **Launch Map Editor** and **Launch with Options…**.
@@ -111,12 +127,12 @@ A mod script `.txt` file without a UTF-8 BOM gets a warning; localization files 
   ![The Launch with Options quick pick: debug mode, Map Editor, Continue Last Save, Skip to 1066 Lobby, Benchmark, vanilla and Custom options, each with its flags](images/launch-options-picker.png)
 
 - **Translation:** scaffold a whole language with **Paradox Localization: Add Language (scaffold files)**, then work through it with the coverage-driven **Translate Missing Keys (one by one)** loop. To translate someone else's mod, **New Translation Mod** (see [[Multi Mod and Translation]]).
-- **Paradox: Show Dependencies of Definition at Cursor** lists what references a definition and what it references.
-- **Paradox: Open Format Docs (.info) for This File** opens Paradox's own folder schema doc for whatever you are editing, side by side (CK3 only, the other games ship no `.info` docs).
+- **PX: Show Dependencies of Definition at Cursor** lists what references a definition and what it references.
+- **PX: Open Format Docs (.info) for This File** opens Paradox's own folder schema doc for whatever you are editing, side by side (CK3 only, the other games ship no `.info` docs).
 
 ![Editing opinion modifiers with the vanilla _opinions.info format doc open beside it](images/info-docs-side-by-side.png)
 
-- **Paradox: Open Vanilla Examples**, from inside an `.info` doc, lists the vanilla files in the same folder so you can jump from the schema straight into working examples.
+- **PX: Open Vanilla Examples**, from inside an `.info` doc, lists the vanilla files in the same folder so you can jump from the schema straight into working examples.
 - **Paradox: Show Examples Wiki** browses every name the toolkit knows, with vanilla example code inline, and **Paradox: Open Wiki** opens the hub that holds it next to the image guidelines and the diagnostic pages. Both are in [[Examples Wiki]].
 
 ## Color picker
@@ -135,7 +151,7 @@ Where the file lives is on [[Multi Mod and Translation]].
 
 **Skeletons measured from the game.** Typing at the top of a script file offers the skeleton of that folder's definition kind (`new event`, `new decision`: 119 kinds for Crusader Kings III, 93 for Victoria 3), and an empty line inside a definition offers its common child blocks (`option block`). A skeleton is the shape the game's own files write most: the keys present in at least half of the vanilla definitions of that kind, in their usual order, with the most written value or number pre-filled as a tabstop.
 
-**Paradox: Insert Snippet (definition skeleton, block)** (`Ctrl+Alt+I`, or the palette) lists the skeletons together with the engine's own block examples that fit the cursor. Bare LSP clients get the same items as plain text ([[Outside VS Code]]).
+**PX: Insert Snippet (definition skeleton, block)** (`Ctrl+Alt+I`, or the palette) lists the skeletons together with the engine's own block examples that fit the cursor. Bare LSP clients get the same items as plain text ([[Outside VS Code]]).
 
 A deliberately conservative formatter handles indentation only (it will not reflow your script). To silence a specific diagnostic on one line, drop a `# px:ignore <code>` comment on it (or `# px:ignore-next-line <code>` above it); a bare `# px:ignore` silences the whole line, and a trailing `-- reason` documents why. This works for both the toolkit's structural checks and tiger's reports. Full details and the code list are in [[Configuration]].
 

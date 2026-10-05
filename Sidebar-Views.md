@@ -32,7 +32,7 @@ The **package icon** in Project's title bar opens **All Tools**. The **...** men
 
 ![Project row customization lists only View, Create, Publish and Info actions](images/project-customize-current.png)
 
-Selecting the active game header or **All settings** opens native Settings filtered to the toolkit, with Workspace scope selected. On VS Code builds that use modal Settings, it can briefly appear as a pop-up before the toolkit moves it into a tab. The toolkit does not change your global modal preference.
+In the **0.5.5 prerelease**, selecting the active game header or **All settings** opens **Toolkit Settings**. Choose the mod context and then each row's shared, private or native destination. The complete catalogue remains visible. Stable 0.5.0 opens native Settings instead. See [[Configuration]].
 
 ## Utils, Test & Troubleshoot and Paths
 
@@ -40,7 +40,7 @@ Selecting the active game header or **All settings** opens native Settings filte
 
 **Test & Troubleshoot** contains the validator baseline, unused-definition scan, generated validator configuration and binary update where supported. It also has controls for the validator's new-problems-only filter, watching the game log and vanilla diagnostics. **Clear Game Problems** appears when there are game-log problems to clear. The validator itself can be run from its status-bar item. EU5 has no tiger commands.
 
-**Paths** shows the actual game, script-docs, mod, mod-projects, Workshop-listing and validator paths, including whether each was configured, detected, downloaded or is missing. Auto-detected values are useful here because native Settings shows the configured value, which can be empty. Select a path row to browse for a replacement.
+**Paths** shows the actual game, script-docs, mod, mod-projects, Workshop-listing and validator paths, including whether each was configured, detected, downloaded or is missing. In the prerelease, choices use private per-game paths in this VS Code profile. Auto-detected values are useful here because native Settings shows the configured value, which can be empty. Select a path row to browse for a replacement.
 
 ## Mod views in Explorer
 
@@ -84,11 +84,11 @@ The translation launchers sit in this view's title bar, next to the numbers they
 
 **What it shows:** for the definition at your cursor, what references it and what it references, grouped by kind.
 
-**How to use it:** run **Paradox: Show Dependencies of Definition at Cursor**, then click any entry to jump to the site. The title bar has **Show for Cursor**, **Clear the Dependencies View** and an info note saying what the view answers; each row offers **Show Dependencies of This**, **Find All References** and **Copy Name**.
+**How to use it:** run **PX: Show Dependencies of Definition at Cursor**, then click any entry to jump to the site. The title bar has **Show for Cursor**, **Clear the Dependencies View** and an info note saying what the view answers; each row offers **Show Dependencies of This**, **Find All References** and **Copy Name**.
 
 ## Event Graph
 
-**What it shows:** your events, on_actions and decisions wired to each other, laid out so left to right means "happens after", with an inspector that edits events as words rather than script. Open it with **Paradox: Show Event Graph** (`Ctrl+Alt+G`), the Mod Overview title bar, or the button on the editor title of an events / on_action / decisions file.
+**What it shows:** your events, on_actions and decisions wired to each other, laid out so left to right means "happens after", with an inspector that edits events as words rather than script. Open it with **PX: Show Event Graph** (`Ctrl+Alt+G`), the Mod Overview title bar, or the button on the editor title of an events / on_action / decisions file.
 
 **Why you care:** event chains get tangled fast, and a picture of who triggers whom (plus a place to edit the events themselves) beats scrolling files.
 
@@ -100,7 +100,7 @@ It is a full workbench with its own page: **[[Event Graph]]** covers the time-ax
 
 **Why you care:** GUI files nest deeply and reuse templates; a structural tree is far easier to navigate than raw text.
 
-**How to use it:** open a `.gui` file and run **Paradox: Show GUI Widget Tree** (`Ctrl+Alt+W`, or the tree icon on the editor title). Click a node to jump to its source; the widget's line also flashes in the editor with a range highlight and an overview-ruler mark. Filter by name, and it refreshes on save.
+**How to use it:** open a `.gui` file and run **PX: Show GUI Widget Tree** (`Ctrl+Alt+W`, or the tree icon on the editor title). Click a node to jump to its source; the widget's line also flashes in the editor with a range highlight and an overview-ruler mark. Filter by name, and it refreshes on save.
 
 ![Focus subtree pins one branch of the widget tree](images/gui-tree-focus-subtree.png)
 

@@ -1,10 +1,18 @@
 # Steam Workshop
 
-## Legacy listings (0.5.2 preview)
+## Local legacy versions (0.5.5 prerelease for 0.6.0)
 
-The **0.5.2 preview** can create an independent Workshop listing for a specific game version, initialized from the main item. The first upload sends the current mod files to the new item. Later updates change that legacy item's Workshop information. Saved versions appear in the upload view with a fixed game version and a distinct color.
+The version menu beside Upload switches between the live listing and saved legacy versions. **Create legacy version** opens an inline form for a fixed supported game version. Choose the current project files or **Files from a ZIP archive**, then **Create local legacy version**. Local preparation does not publish a Workshop item.
 
-The preview reports DLC query failures instead of treating unknown requirements as empty. It detects stalled uploads and lets you stop waiting. If Steam's completion state is uncertain, the toolkit reports that uncertainty and does not retry the upload automatically. Messages for a different selected item and stale listing downloads are rejected.
+For a ZIP, include one mod with its descriptor; an enclosing folder is accepted. The archive must already work with the chosen game version. The toolkit validates it, extracts and saves its mod files and mod version separately from the live project, and rejects damaged or unsafe archives. This does not downgrade your scripts.
+
+![The inline Create legacy version form with Files from a ZIP archive selected](images/0.6-local-publication.png)
+
+A legacy listing starts from the live listing's information. Its first publish creates a separate item and sends the chosen content: saved ZIP files, or the project's current mod files for the non-archive choice. The upload confirmation identifies that source. Later uploads change that legacy item's Workshop information only. The live item remains separate.
+
+This preview's archive and gallery checks cover local preparation. They do not constitute a live Steam upload acceptance check.
+
+The preview also reports DLC query failures, detects stalled uploads and lets you stop waiting. Uncertain Steam completion is reported without an automatic retry. Stale listing downloads and replies for a different selected item are rejected.
 
 ## Publishing workflow
 
@@ -16,7 +24,7 @@ All three games are supported. Crusader Kings III keeps the item id in `descript
 
 ## Open the panel
 
-**Paradox: Open Steam Workshop Panel**, or the **Steam Workshop Panel** row in the Project panel's Publish group (0.5.0 layout) ([[Sidebar Views]]). The panel opens on the focused mod; with several mods in the workspace, a dropdown in the toolbar switches between them. **Paradox: Open Steam Workshop Page** opens the item in the Steam client when Steam is installed, else in the browser, and the panel's external-link button does the same.
+**PX: Open Steam Workshop Panel**, or the **Steam Workshop Panel** row in the Project panel's Publish group (0.5.0 layout) ([[Sidebar Views]]). The panel opens on the focused mod; with several mods in the workspace, a dropdown in the toolbar switches between them. **Paradox: Open Steam Workshop Page** opens the item in the Steam client when Steam is installed, else in the browser, and the panel's external-link button does the same.
 
 The panel asks Steam once per mod, not on every keystroke. The circular arrow re-queries. The line beside it reads `asking Steam…` or `Steam unreachable`, with the reason in a tooltip.
 
@@ -28,7 +36,7 @@ Above about 1160px the cards sit in two columns: **Details**, **Description** an
 
 ## What the panel shows
 
-The **Details** card puts what your mod says next to what Steam says: the preview image (the mod's, or the item's current one when the mod has none) with a Change button and a chip that turns red when the image is too large; **Title**, **Mod version** and **Game version**, all editable; **Visibility**; **Tags** as chips; a **Files** row naming the listing folder; the item id, or "not on the Workshop yet"; the created and last-updated dates; and a `BANNED by Steam` note if that ever applies.
+The **Details** card shows the thumbnail, title, mod and game versions, visibility and tags. The live listing's versions are editable; a legacy listing keeps its chosen game version. **Files** names the listing folder. The card also shows the item ID, creation and update dates, and any Steam ban status. The prerelease tag picker uses each game's harvested Steam Workshop groups, including CK3 compatibility-version tags.
 
 **Statistics** appears once Steam answers: subscribers, favorites, page visits, votes up, votes down and comments. A counter Steam does not return is left out, not shown as zero.
 
@@ -98,7 +106,7 @@ The description, translations and gallery are text and images you will edit, rev
 
 `px.workshop.dir` sets the location, resolved against the mod's content folder (absolute paths work too). Empty, it means `.px-toolkit/workshop` inside the mod, which uploads leave out; an existing `workshop` folder beside the mod, the `<project>/mod` plus `<project>/workshop` layout of [[Getting Started]], is picked up when it is there.
 
-**Paradox: Move Workshop Listing** (command palette) moves the folder between the two layouts in either direction, and creates the files at the target for a mod that only has drafts in `workshop.json`. An explicit `px.workshop.dir` is cleared afterwards, since both places are what the empty default resolves to. A mod that sits directly in the game's mod folder is offered no sibling: `../workshop` there would be one folder shared by every installed mod. **Paradox: Move Mod**, which converts a whole mod between the game folder and the mod projects layout, carries the listing along.
+**Paradox: Move Workshop Listing** (command palette) moves the folder between the two layouts in either direction, and creates the files at the target for a mod that only has drafts in `workshop.json`. An explicit `px.workshop.dir` is cleared afterwards, since both places are what the empty default resolves to. A mod that sits directly in the game's mod folder is offered no sibling: `../workshop` there would be one folder shared by every installed mod. **Paradox: Move Mod (between game folder and project folder)**, which converts a whole mod between the game folder and the mod projects layout, carries the listing along.
 
 Old root language folders (`german/` rather than `translations/german/`) are still read and move on the next save. A listing that still holds a `description.md` is converted to `description.bbcode` once, with a notice.
 
@@ -123,6 +131,14 @@ The **Requirements** card is what the item declares it needs, saved to `dependen
 The `previews/` folder beside the listing is the item's gallery: images in file-name order plus `videos.txt` with YouTube ids. While the folder exists, a previews upload replaces the item's gallery; without it, Steam's gallery is left alone.
 
 Add images from the panel or drop files into the folder. Video tiles lead the gallery, as on Steam, and open on YouTube. Drag a tile to reorder; the order is saved to `previews/order.txt`, and files not listed follow by name. The card's help covers the formats, the 1 MB limit and the ordering.
+
+### Oversized gallery images (0.5.5 prerelease)
+
+Before uploading an oversized gallery image, the toolkit asks to create a smaller local copy. Upload-ready files stay in the selected listing's `previews/` folder. Full-size originals move to `preview-originals/`, outside the upload gallery. Their order is kept, and later uploads reuse the smaller files. Repeated names in `order.txt` do not duplicate conversion or archiving.
+
+![The Workshop gallery and its local upload-ready image files](images/0.6-workshop-gallery.png)
+
+Declining preparation or a conversion failure stops submission. Inspect the smaller files before continuing. This concerns the gallery; the separate main thumbnail still has its own size checks.
 
 ## Changenotes
 
@@ -166,7 +182,7 @@ Markdown converts to Steam BBCode on the way ([[Steam BBCode]] lists what each c
 - Syntax highlighting for tags, parameters, headings, inline styles, `[code]` and `[noparse]` blocks, and bare links, with bracket matching and auto-closing.
 - Tag completion on `[`, with snippets that place the closing tag and the cursor, and a closer list after `[/`. The set is what Steam renders: `h1` to `h3`, `b`, `i`, `u`, `strike`, `spoiler`, `url`, `img`, `list`, `olist`, `*`, `quote`, `code`, `noparse`, `hr`, tables and `previewyoutube`.
 - A live preview, to the side (`Ctrl+K V`) or in place (`Ctrl+Shift+V`), with the same renderer and styles as the panel. **Paradox: Show BBCode Source** on the preview tab jumps back to the file.
-- **Paradox: Edit BBCode as Markdown** opens the same file as Markdown, named `<file>.bbcode.md`; a save converts it back and writes the `.bbcode`, and no second file appears. **Convert to Markdown File** is the one that writes a real second file.
+- **PX: Edit BBCode as Markdown** opens the same file as Markdown, named `<file>.bbcode.md`; a save converts it back and writes the `.bbcode`, and no second file appears. **Convert to Markdown File** is the one that writes a real second file.
 - A **?** button in the title bar opens the Steam BBCode page in the Wiki hub. [[Steam BBCode]] is the same list here, with how the markup works and the Markdown mapping.
 - A blue `BB` file icon in the Explorer.
 

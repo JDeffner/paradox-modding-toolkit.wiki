@@ -1,13 +1,13 @@
 # Supported Games
 
-The toolkit covers three Jomini-engine games. CK3 is the game it grew up on and is where every feature exists; the other two get the same language core, and this page says exactly where they stop.
+The toolkit covers three Jomini-engine games. CK3 has the broadest toolset. Victoria 3 and EU5 share the language core, with the differences below.
 
 ## What each game gets
 
 | | Crusader Kings III | Victoria 3 | Europa Universalis V |
 |---|---|---|---|
 | Language support (completion, hover, navigation, references, rename, diagnostics) | full | full | full |
-| Folder schema | 156 entries, verified against a live install | 72 entries, verified against a live install | 518 entries, **community-sourced and not yet verified against a live install** |
+| Folder schema | verified from vanilla, including Crozier layouts in the prerelease | verified from vanilla | **community-sourced, not yet verified against a live install** |
 | Engine vocabulary before you dump `script_docs` | bundled wiki tables + dump snapshot | bundled dump snapshot | none yet |
 | Deep validation | ck3-tiger, auto-download | vic3-tiger, auto-download | none exists yet |
 | Sidebar views, event graph, event simulator, mod report, coverage | yes | yes | yes |
@@ -20,6 +20,8 @@ The toolkit covers three Jomini-engine games. CK3 is the game it grew up on and 
 | [[Steam Workshop]] panel and publishing | yes | yes | yes |
 | [[Custom Calendars]] in the editor (hints, hover, Insert Date) | yes | yes | yes |
 | Generate Calendar Localization (the game side) | yes | no | no |
+| DDS conversion and stored-mip preview (0.5.5 prerelease) | yes; asset guidance is CK3-specific | yes; no verified asset-size guide | yes; no verified asset-size guide |
+| Built-in game-version migration recipes (experimental) | exact 1.19.0.6 → 1.20.0.2/.3 faith and mask routes | none | none |
 
 **No CK3 behavior was traded away for the other two games.** Same schema, same bundled wiki data, same tiger integration, byte-identical completion ranking.
 
@@ -36,7 +38,7 @@ The toolkit covers three Jomini-engine games. CK3 is the game it grew up on and 
 
 The ladder ends in CK3, so **existing CK3 workspaces are unaffected**. Set `px.gameId` to `ck3`, `vic3` or `eu5` explicitly if detection ever guesses wrong. The Project view names the active game with an "auto-detected" or "set manually" badge, and clicking that row changes the setting.
 
-One game per window. `px.gamePath`, `px.logsPath` and `px.tigerPath` always describe the **active** game and are honored whenever you set them; leave them empty and each game is detected on its own (Steam library, Documents).
+One game per workspace window. In the 0.5.5 prerelease, shared project rules can pin the game, and private paths are stored per game in User `px.machinePaths`. Leave them empty for Steam and Documents detection. The Wiki game switch changes its reference-reading context without changing this workspace selection. See [[Configuration]] and [[Examples Wiki]].
 
 ## Dumping your own game data
 
@@ -51,6 +53,12 @@ The bundled snapshots get you started, but your own dump matches your exact game
 Note the folder difference: Vic3 and EU5 write `script_docs` to `docs/`, not to `logs/`. Auto-detection knows this per game. **Run Setup & Health Check** names the right console command for whichever game is active, and puts the dump at the top of its report when it is missing.
 
 The dump format differs too: CK3 emits the classic block format, Vic3 and EU5 emit markdown (`## name`, `**Supported Scopes**`) with two different `modifiers.log` shapes. All three are parsed. You do not have to care, but it is why "just point it at the logs folder" was not enough.
+
+## CK3 Crozier (0.5.5 prerelease)
+
+Bundled CK3 script documentation and GUI data types come from **1.20.0.2**, generated without mods. Your own dumps override them and should match your installed build. Indexing recognizes standalone faiths, rites, tenets, laws and law groups while retaining older nested layouts.
+
+Deep validation still requires a Tiger build compatible with the target game. Installed Tiger 1.19 cannot certify Crozier. The bounded recipe routes and Lantern 1.20.0.3 gameplay result are described on [[Game Version Compatibility]]; no arbitrary whole-mod or save conversion is claimed. Victoria 3 and EU5 gameplay acceptance was outside this preview's release checks.
 
 ## Victoria 3
 
@@ -99,7 +107,7 @@ CK3 mods carry a `descriptor.mod`; Victoria 3 and EU5 mods carry `.metadata/meta
 
 ## Calendars
 
-The [[Custom Calendars]] editor features (inlay hints, hover, **Paradox: Insert Date**) are engine-level and work on all three games. **Paradox: Generate Calendar Localization** is CK3 only: it overrides the engine's date-format loc keys, and only CK3's key names have been verified against the game's files and binary. On Victoria 3 and EU5 the command says so and writes nothing.
+The [[Custom Calendars]] editor features (inlay hints, hover, **PX: Insert Date (Display Calendar)**) are engine-level and work on all three games. **Paradox: Generate Calendar Localization (Display Calendar)** is CK3 only: it overrides the engine's date-format loc keys, and only CK3's key names have been verified against the game's files and binary. On Victoria 3 and EU5 the command says so and writes nothing.
 
 ## Per-game file names
 
@@ -109,7 +117,7 @@ The [[Custom Calendars]] editor features (inlay hints, hover, **Paradox: Insert 
 | Victoria 3 | `.px-toolkit/` | `.px-toolkit/vic3-tiger.conf` | `vic3-script` | `vic3-game` |
 | EU5 | `.px-toolkit/` | none | `eu5-script` | `eu5-game` |
 
-The config folder is the same on every game since 0.4.0; the per-game `.ck3modding/`, `.vic3modding/` and `.eu5modding/` folders are still read and are renamed on the first write ([[Upgrading]]). Descriptor checks use the source `px-descriptor` in every game.
+The config folder is the same on every game since 0.4.0. The prerelease resolves compatible legacy artifacts independently and preserves their files during upgrade ([[Upgrading]]). Descriptor checks use the source `px-descriptor` in every game.
 
 ## Not supported
 

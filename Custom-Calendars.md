@@ -48,6 +48,8 @@ Script year 4031 reads `1 TA` and 4030 reads `1 SA`, but the Second Age counts b
 
 ## The setting, and where it has to live
 
+In the **0.5.5 prerelease**, **Upgrade Toolkit Settings** can import older scoped calendar declarations into the mod's `calendar.json`, while preserving the old files and reporting conflicts. Toolkit Settings keeps this calendar separate from personal paths. See [[Upgrading]].
+
 `px.calendar` is still there as the fallback for a mod with no calendar file, and it takes the same shape. The file wins wherever both exist.
 
 The setting is window-scoped: VS Code reads it from the folder you actually open, or from your `.code-workspace` file, and nowhere else. That matters in the mod projects layout, where you often open the project folder and the mod sits one level down. A `px.calendar` in `<project>/mod/.vscode/settings.json` is read by nobody, and every date feature stays quietly off. The toolkit looks for that case once per workspace and offers **Move Into Mod**, which writes the declaration to `<mod>/.px-toolkit/calendar.json` where it counts, next to a button that opens the ignored settings file.
@@ -58,7 +60,7 @@ The setting is window-scoped: VS Code reads it from the folder you actually open
 
 **Hover** a date for the full card: the script form, the display form, and the rule in force, named after where it came from (`.px-toolkit/calendar.json` or the setting). Useful when you inherit a file and want to check which calendar the mod is on.
 
-**Paradox: Insert Date (Display Calendar)** goes the other way. Type the date the way the mod shows it and the command inserts the script date the game logic needs:
+**PX: Insert Date (Display Calendar)** goes the other way. Type the date the way the mod shows it and the command inserts the script date the game logic needs:
 
 | You type | Inserted |
 |---|---|
@@ -81,7 +83,7 @@ The declaration above teaches the editor your calendar. **Paradox: Generate Cale
 - `localization/<lang>/px_calendar_l_<lang>.yml` holds the era math as two new keys, `PX_CAL_YEAR` and `PX_CAL_ERA`, built from the engine's own `Select_int32` and `Subtract_int32` datafunctions.
 - `localization/replace/<lang>/px_calendar_dates_l_<lang>.yml` overrides the engine's date-format keys (`GAME_DATE_STRING`, `GAME_DATE_STRING_SHORT`, `GAME_DATE_STRING_LONG`) with the vanilla formats, routing the raw `$YEAR$` through those two keys. Declare custom `months` and the engine's `CW_DATE_*` month names are overridden here too, long and abbreviated form both.
 
-These are the only calendar files the command touches, and the names are fixed. Change the calendar, run the command again, confirm the overwrite prompt, and both files regenerate in place.
+These two calendar paths remain fixed. In the prerelease, regeneration uses the configured entry style and preserves unrelated entries, comments and unsaved editor text in those files. Localization destination templates do not redirect calendar output. Changed inputs or a destination created during the preview require a fresh run. Change the calendar and regenerate through this command, rather than editing its generated keys by hand.
 
 Four things to know before you run it:
 

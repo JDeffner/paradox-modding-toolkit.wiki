@@ -4,6 +4,12 @@ The language server is standard LSP over `--stdio`. Everything that is not a web
 
 This page is the orientation. The setup reference that ships with the server and is updated alongside it is [`packages/server/README.md`](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/packages/server/README.md).
 
+## Preview packages and CLI tools
+
+The 0.5.5 extension prerelease prepares server 0.3.8 and protocol 0.2.8 for the `next` npm channel. Ordinary installs use stable `latest`. [[npm Packages]] gives the explicit preview install commands.
+
+The `pxtk` CLI, local MCP tools and portable agent plugin are maintained in the separate `paradox-toolkit-cli` project. They are not installed by the VS Code extension or the standalone LSP package. See [[Embedding]] for their shared contract and saved-file boundary.
+
 ## What you get
 
 Ranked completion, hover docs, go-to-definition, find references, rename, document and workspace symbols, folding, formatting, semantic tokens, inlay hints, and the structural and localization diagnostics, for all three games.
@@ -11,6 +17,8 @@ Ranked completion, hover docs, go-to-definition, find references, rename, docume
 Completion also offers block templates, in every client. When an engine token's `script_docs` `usage:` example qualifies, completing the token inserts the block that example shows (`if = { limit = { … } … }`) instead of the bare name. An example that marks fields `# optional` offers two, the required fields and every field.
 
 A host that wants a snippet list of its own asks `paradox/snippets`: the measured skeleton of the folder's definition kind, that kind's child blocks, and the engine tokens legal at the cursor ([[Protocol Reference]]).
+
+In the preview, bare LSP localization quick fixes read the mod's `localization.json` defaults and existing layout. They preserve current target buffers with versioned edits, reject new-file collisions and use disabled actions to explain unsupported or ambiguous destinations when the client supports them. Client edit capabilities determine which fixes can be offered.
 
 The display calendar needs no settings plumbing either. A mod that declares one in `<mod>/.px-toolkit/calendar.json` gets its date inlay hints and hovers in any client, because the server reads the file itself; the `calendar` initialization option is the fallback ([[Custom Calendars]]).
 

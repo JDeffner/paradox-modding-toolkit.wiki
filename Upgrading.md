@@ -1,5 +1,27 @@
 # Upgrading
 
+## Previewing 0.6.0 with 0.5.5
+
+**As of 2026-10-05, the 0.5.5 prerelease candidate for the upcoming 0.6.0 update is prepared but not yet published.** The latest stable release remains **0.5.0**. When the prerelease is published on the Marketplace, select **Switch to Pre-Release Version** on the extension's VS Code page. If you have a candidate VSIX, use **Extensions > ... > Install from VSIX...**, then reload the window. Check the installed version before reporting a preview problem. Use **Switch to Release Version** to return to stable.
+
+The preview adds a searchable Toolkit Settings tab, adaptive localization destinations, reference-matched DDS conversion, Crozier symbol support, safer creator and graph saves, local legacy Workshop ZIP preparation and experimental game-version review. These changes are documented on their feature pages. Province Painter and Artifact Creator are not included.
+
+### Upgrade settings storage
+
+On trusted startup, the toolkit upgrades compatible older settings. You can also run **Paradox: Upgrade Toolkit Settings**. It separates shared mod rules from local paths:
+
+- `.px-toolkit/project.json` holds the mod's game selection, authoring and validation rules, and relative Workshop changelog override.
+- User `px.machinePaths` holds personal paths per game, with private workspace and folder bindings.
+- `.px-toolkit/calendar.json` holds the display calendar, including older scoped calendar declarations.
+
+Legacy files are preserved. Old setting values are removed only after the new values are written and verified. Conflicts or invalid inputs are reported; resolve them before retrying. Check **Project > Settings > All settings** for the active value and its source. Reset a shared rule to use its personal fallback.
+
+Per-mod localization destinations live in `.px-toolkit/localization.json`, edited with **PX: Configure Localization Defaults**. See [[Configuration]] and [[Multi Mod and Translation]].
+
+### Enable experimental tools separately
+
+Compatch, Mod Compatibility and Compatibility Patch remain off by default. Enable **Experimental features** only when you want to test them. Completing a route or applying a file is not a whole-mod compatibility certificate. [[Game Version Compatibility]] states the exact CK3 routes and validation limits.
+
 Two upgrades are worth reading before you hit them: the 0.3.0 rename of the whole product, and the 0.4.0 config-folder rename. The 0.4.0 one is short, so it comes first.
 
 ## Coming from 0.3.x to 0.4.0

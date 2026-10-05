@@ -1,6 +1,8 @@
 # The npm packages
 
-Two packages let you use the toolkit's engine without VS Code and without the release tarballs: **`@px-lsp/server`** (the language server) and **`@px-lsp/protocol`** (the wire contract and shared helpers). They version independently of the extension and of each other: **`@px-lsp/server` 0.3.1** and **`@px-lsp/protocol` 0.2.1** ship with the toolkit's 0.4.0 release. Each package bumps only when it changes, and each ships its own `CHANGELOG.md`.
+Two packages provide the toolkit's engine without VS Code: **`@px-lsp/server`** (the language server) and **`@px-lsp/protocol`** (the wire contract and shared helpers). They version independently of the extension and each other, and each ships its own `CHANGELOG.md`.
+
+> The **0.5.5 prerelease for 0.6.0** prepares server **0.3.8** and protocol **0.2.8**. Preview publication uses npm's **`next`** channel; **`latest`** remains the stable channel. Check the published package version before relying on a preview API. See [[Upgrading]].
 
 Who this page is for: you are wiring the server into an editor we do not document, embedding it in your own application (a mod manager, a web tool, a custom editor), or writing a client that talks the custom `paradox/*` protocol. For neovim, Zed or Helix as a plain editor, [[Outside VS Code]] plus the [server README](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/packages/server/README.md) already cover it.
 
@@ -9,10 +11,19 @@ Who this page is for: you are wiring the server into an editor we do not documen
 The full language server: parser, index, scope engine, all features, the per-game profiles and the bundled fallback data for CK3 and Victoria 3.
 
 ```bash
-npm install -g @px-lsp/server
+pnpm add -g @px-lsp/server
 px-lsp --version   # prints the server version
 px-lsp             # runs the server over stdio
 ```
+
+To opt into the published preview packages:
+
+```bash
+pnpm add -g @px-lsp/server@next
+pnpm add @px-lsp/protocol@next
+```
+
+Use [[Embedding]] and [[Protocol Reference]] for the preview contract. These mirrors include source provenance so you can compare them with the version you installed.
 
 Three things the bin does for you:
 
@@ -128,7 +139,7 @@ Do not set the `client` capability object: it is how the VS Code client announce
 
 ## Versioning and support
 
-- The packages version independently of the extension and of each other; a package bumps only when it changes. Current: `@px-lsp/server` 0.3.1 and `@px-lsp/protocol` 0.2.1, both shipping with the toolkit's 0.4.0 release. First release: 0.1.0 for both.
+- The packages version independently of the extension and each other. The preview versions above are separate from the extension's 0.5.5 version. A package bumps only when it changes; 0.1.0 was the first release of each.
 - Wire-contract changes are treated as API changes: they bump `@px-lsp/protocol` and land in the [[Protocol Reference]] in the same release. Additions are backward-compatible; a rename or a removal is called out in the package changelog.
 - License: GPL-3.0-or-later. The server package bundles third-party data with its own terms (`THIRD-PARTY-NOTICES.md`, `data/ck3/wikidocs/ATTRIBUTION.md`).
 - Something broken or missing? [Open an issue](https://github.com/JDeffner/paradox-modding-toolkit/issues).

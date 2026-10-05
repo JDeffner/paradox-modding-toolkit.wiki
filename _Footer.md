@@ -1,4 +1,4 @@
-**Wiki notice:** This wiki is mainly AI-generated, with limited human review and moderation. Pages primarily describe the latest preview version of the toolkit and may contain errors or differ from stable and older releases.
+**Wiki notice:** This wiki is mainly AI-generated, with limited human review and moderation. Pages include the 0.5.5 prerelease for the upcoming 0.6.0 update. Stable 0.5.0 and older releases can differ.
 
 [Repository](https://github.com/JDeffner/paradox-modding-toolkit) · [Releases](https://github.com/JDeffner/paradox-modding-toolkit/releases) · [Changelog](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/packages/vscode/CHANGELOG.md) · [Report a bug](https://github.com/JDeffner/paradox-modding-toolkit/issues) · [[Credits]]
 

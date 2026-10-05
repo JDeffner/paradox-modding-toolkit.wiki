@@ -31,6 +31,7 @@
 - [[npm Packages]]
 - [[Embedding]]
 - [[Protocol Reference]]
+- [[Game Version Compatibility]]
 - [[Upgrading]]
 - [[Contributing]]
 - [[Credits]]
