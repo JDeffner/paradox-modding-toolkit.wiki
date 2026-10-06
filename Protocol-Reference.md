@@ -1,6 +1,6 @@
 # px-lsp wire protocol
 
-> **Prepared 0.5.5 preview of 0.6.0:** This reference mirrors the local release candidate prepared on 2026-10-05. That candidate is not yet published. The canonical [docs/PROTOCOL.md](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/docs/PROTOCOL.md) on main and stable 0.5.0 can differ.
+> **0.5.5 prerelease of 0.6.0:** This reference mirrors [docs/PROTOCOL.md at v0.5.5](https://github.com/JDeffner/paradox-modding-toolkit/blob/v0.5.5/docs/PROTOCOL.md). Stable 0.5.0 can differ.
 
 The contract between the px-lsp language server (`@px-lsp/server`)
 and any client — the bundled VSCode extension, neovim, or an embedding
@@ -312,7 +312,7 @@ The host's version-1 `MachineSettings` also accepts `patches: Record<projectId, 
 
 Exact build identifiers have two to four numeric components without leading zeros. The mod root is writable; source and target roots are read-only references for the current transition. Intermediate transitions can require distinct reference folders. A data-only advisory has no preparation function. Recipes produce frozen per-step plans, and the host applies a step before inspecting the next. Missing human decisions or required manual work pause progress. Manual completion can record work done outside an advisory or recipe; it does not certify the detector or target game. The host checks completed progress against route, catalog and artifact identity and completed entries' declared inputs. Changes used only by future entries preserve earlier completion; changed completed inputs reopen the route.
 
-The compiled SDK, snapshots and prepared-plan types are in `@px-lsp/server/migrations`. See the [author guide](https://github.com/JDeffner/paradox-modding-toolkit/blob/main/packages/server/migrations/README.md) and [embedding boundary](Embedding#mod-compatibility).
+The compiled SDK, snapshots and prepared-plan types are in `@px-lsp/server/migrations`. See the [author guide](https://github.com/JDeffner/paradox-modding-toolkit/blob/v0.5.5/packages/server/migrations/README.md) and [embedding boundary](Embedding#mod-compatibility).
 
 ## Custom methods: client → server
 

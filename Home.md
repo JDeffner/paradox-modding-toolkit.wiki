@@ -15,7 +15,7 @@ Two more things worth knowing up front:
 
 ## Beta notice
 
-The latest stable release is **[0.5.0](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0)**. **As of 2026-10-05, the 0.5.5 prerelease candidate for the upcoming 0.6.0 update is prepared but not yet published.** These pages label its preview behavior; [[Upgrading]] explains local VSIX testing and how to select the prerelease when published.
+The latest stable release is **[0.5.0](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.0)**. **[0.5.5 is available as an opt-in prerelease](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.5) of the upcoming 0.6.0 update.** These pages label its preview behavior; [[Upgrading]] explains how to select the prerelease or test a local VSIX. Read the [brief release notes](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.5) or the [detailed changelog](https://github.com/JDeffner/paradox-modding-toolkit/blob/v0.5.5/packages/vscode/CHANGELOG.md).
 
 The preview adds shared and private Settings destinations, localization that follows the mod's layout, DDS reference matching and mip controls, Crozier-aware editing, safer creator saves and local legacy Workshop ZIP preparation. Experimental game-version tools are off by default; their scope and acceptance limits are on [[Game Version Compatibility]]. See the [releases page](https://github.com/JDeffner/paradox-modding-toolkit/releases) for published builds and patch notes.
 

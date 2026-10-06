@@ -110,6 +110,8 @@ See [[Editor Features]] for the hover cards themselves.
 
 ## The Wiki hub
 
+Toolkit-owned articles show the date of their source file's last committed edit. Dates are included when the extension is built; opening the Toolkit does not contact GitHub. Local development builds identify uncommitted changes, and missing history shows an unavailable date. The live Mod Report and installed Launch Options use their own source information.
+
 The **Wiki** row in the Project panel's Info group opens a second panel, the hub for the toolkit's reference pages. **Paradox: Open Wiki** does the same from the palette. Its front page is a set of cards, and a Home row and crumb lead back to it from any page.
 
 It holds:

@@ -2,7 +2,7 @@
 
 ## Previewing 0.6.0 with 0.5.5
 
-**As of 2026-10-05, the 0.5.5 prerelease candidate for the upcoming 0.6.0 update is prepared but not yet published.** The latest stable release remains **0.5.0**. When the prerelease is published on the Marketplace, select **Switch to Pre-Release Version** on the extension's VS Code page. If you have a candidate VSIX, use **Extensions > ... > Install from VSIX...**, then reload the window. Check the installed version before reporting a preview problem. Use **Switch to Release Version** to return to stable.
+**[0.5.5 is available as an opt-in prerelease](https://github.com/JDeffner/paradox-modding-toolkit/releases/tag/v0.5.5) of the upcoming 0.6.0 update.** The latest stable release remains **0.5.0**. Select **Switch to Pre-Release Version** on the extension's VS Code page. If you have a candidate VSIX, use **Extensions > ... > Install from VSIX...**, then reload the window. Check the installed version before reporting a preview problem. Use **Switch to Release Version** to return to stable.
 
 The preview adds a searchable Toolkit Settings tab, adaptive localization destinations, reference-matched DDS conversion, Crozier symbol support, safer creator and graph saves, local legacy Workshop ZIP preparation and experimental game-version review. These changes are documented on their feature pages. Province Painter and Artifact Creator are not included.
 
